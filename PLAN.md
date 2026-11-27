@@ -1,0 +1,99 @@
+# Galaxy A23 5G (a23xq): mainline Linux + UEFI plan
+
+Next project after the Wonderful Kernel work. Goal: run native Linux
+(Fedora, Arch, Void, NixOS, or a mobile UI such as postmarketOS with
+Phosh/Plasma Mobile) on the A23 5G, and a UEFI firmware that can boot
+generic ARM64 Linux ISOs. Windows is a curiosity only (see below).
+
+## Rules
+
+- Push to **blueskychan-dev** on GitHub, **not** wonderful-mobile.
+- Plain commit messages. No AI or co-author lines.
+- Commit and push only when asked. Experiments go on branches.
+- Start after the Wonderful work is finished (next up there: update to 5.4.302 LTS).
+
+## Device facts
+
+| Item | Value |
+|---|---|
+| Model | SM-A236B / SM-A236E (a23xq), Samsung Galaxy A23 5G |
+| SoC | Qualcomm SM6375 (Snapdragon 695), Kryo 660 (2x A78 + 6x A55), codename holi/blair |
+| GPU | Adreno 619 |
+| RAM | ~7.4 GB on the test unit (models with 4/6/8 GB exist) |
+| Storage | UFS |
+| Panel/touch | Varies by unit. Vendor modules seen: novatek_ts_nt36523, lxs_ts, ovt_td4150_spi |
+| Wi-Fi/BT | Qualcomm WCN (vendor module qca_cld3_wlan); exact chip TBD |
+| Audio | Qualcomm (bolero/wcd937x) + tas256x amp |
+| Bootloader | Unlocked. Download mode (Odin) and TWRP available, so recovery is safe |
+| Android kernel | Samsung msm-5.4 (5.4.254); source in ~/Development/stock_kernel |
+
+## Phases
+
+### 0. Survey (read-only, over adb)
+- [x] Dump live device tree: `/sys/firmware/fdt` -> dtc -> a23xq-stock.dts
+- [x] Partition layout (`/dev/block/by-name`), boot image header version and size limits
+- [x] Panel ID and timings, touch controller, charger/fuel gauge, PMICs (from the stock DT and dmesg)
+- [x] Wi-Fi/BT chip and firmware file names (`/vendor/firmware*`)
+- [x] Back up the stock firmware blobs needed later (modem, adsp, cdsp, wlan, gpu zap shader)
+- [x] Save everything in the project repo under `docs/` (see docs/SURVEY.md)
+
+### 1. First mainline boot
+- [x] Start from upstream `sm6375.dtsi` and the Sony Xperia 10 IV (pdx225) dts
+- [x] `sm6375-samsung-a23xq.dts`: memory, reserved memory, simple-framebuffer from the bootloader splash
+- [x] Package as an Android boot image that Samsung's bootloader accepts (header version, dtb placement, AVB/vbmeta)
+- [x] Logs without UART: USB gadget (ECM/NCM networking or ACM serial), pstore/ramoops for the previous boot
+- [x] Goal: shell over USB networking with a minimal initramfs (2026-11-28)
+
+### 2. Core hardware
+- [ ] UFS storage, USB (dwc3) host and gadget
+- [ ] CPU frequency (cpufreq-hw), thermal, regulators (RPMh)
+- [ ] Power key and volume keys, battery/charger, fuel gauge
+- [ ] Goal: boots a real rootfs from UFS or USB
+
+### 3. Display, touch, GPU
+- [ ] DPU/DSI display path; panel driver for this unit's panel, written from the Samsung timings
+- [ ] Touchscreen driver (match the controller from phase 0)
+- [ ] Adreno 619 via the upstream msm DRM driver + zap shader firmware
+- [ ] Goal: graphical session
+
+### 4. Distros
+- [ ] postmarketOS device package first (Phosh or Plasma Mobile)
+- [ ] Arch Linux ARM, Fedora aarch64, Void aarch64 rootfs using the same kernel and dtb
+- [ ] NixOS: same kernel and dtb in a flake/module (fits ~/Development/nixos-config)
+
+### 5. Extras (hardest, may never be complete)
+- [ ] Wi-Fi/BT (ath10k/ath11k-snoc + firmware), audio, sensors
+- [ ] Modem: data and calls (remoteproc, qrtr, rmtfs, ModemManager)
+- [ ] Cameras
+
+## UEFI
+
+- Approach: Project Mu / EDK2 for SM6375, packaged as a boot image so
+  Samsung's bootloader starts it like a kernel. Prior work: Renegade
+  Project, edk2-msm, the WOA phone projects.
+- From UEFI: GRUB or systemd-boot -> generic ARM64 Linux ISOs from USB-C or UFS.
+  UEFI passes the device tree. ISOs only boot properly once mainline supports the board (phase 2-3).
+- Windows on Arm: no Qualcomm drivers for SM6375 (UFS, USB, display, GPU),
+  so at best a basic screen without storage or USB. Not a goal.
+
+## Safety
+
+- Keep a stock `boot` backup and TWRP. Test images go only to the `boot` partition.
+- Odin/Download mode is always available for recovery.
+- Don't touch modem/efs/persist partitions. Back up efs before any experiments.
+
+## Links
+
+- Upstream SM6375 support: `arch/arm64/boot/dts/qcom/sm6375*.dts*` in mainline Linux
+- postmarketOS wiki: https://wiki.postmarketos.org
+- Qualcomm CLO msm-5.4 (reference): https://git.codelinaro.org/clo/la/kernel/msm-5.4
+- Project Mu: https://microsoft.github.io/mu/
+
+## Status log
+
+- 2026-11-28: plan written.
+- 2026-11-28: phase 0 survey done (docs/SURVEY.md). Panel TD4375 + DSC, touch ovt_tcm_spi, WCN3988, SM5714 charger.
+- 2026-11-28: backed up efs, sec_efs, modemst1/2, fsg, fsc, persist, boot (Wonderful), vendor_boot, dtbo, vbmeta to backup/partitions/. docs/ redacted (scripts/redact.sh).
+- 2026-11-28: phase 1 image built (mainline 7.4-rc4, branch a23xq in ~/Development/linux-mainline). Header v2 boot image with dtb in boot: out/boot-mainline.img. Not flashed yet.
+- 2026-11-28: ABL hangs with a mainline dtb (v2 and v3 both). Boots our kernel only with the stock dtb appended (Mu-Silicium recipe). Next: port Mu-Silicium UEFI (base: gta9pwifiPkg, SM6375) to a23xq, then GRUB -> mainline. See docs/SURVEY.md "Boot tests".
+- 2026-11-28: **FIRST MAINLINE BOOT.** dtb-swap shim (shim/) boots 7.4-rc4 with the mainline dtb. 8 CPUs, 7 GB RAM, simpledrm console on screen, USB NCM + telnet shell, ramoops. Log: docs/dmesg-mainline-first-boot.txt. Phase 1 done.
