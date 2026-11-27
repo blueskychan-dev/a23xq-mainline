@@ -45,7 +45,7 @@ generic ARM64 Linux ISOs. Windows is a curiosity only (see below).
 - [x] Goal: shell over USB networking with a minimal initramfs (2026-11-28)
 
 ### 2. Core hardware
-- [ ] UFS storage, USB (dwc3) host and gadget
+- [~] UFS storage (read-only verified 2026-11-28: HS-G3 rate B, 1 lane, all 6 LUNs + GPT), USB (dwc3) gadget works; host mode TODO
 - [ ] CPU frequency (cpufreq-hw), thermal, regulators (RPMh)
 - [ ] Power key and volume keys, battery/charger, fuel gauge
 - [ ] Goal: boots a real rootfs from UFS or USB
@@ -97,3 +97,4 @@ generic ARM64 Linux ISOs. Windows is a curiosity only (see below).
 - 2026-11-28: phase 1 image built (mainline 7.4-rc4, branch a23xq in ~/Development/linux-mainline). Header v2 boot image with dtb in boot: out/boot-mainline.img. Not flashed yet.
 - 2026-11-28: ABL hangs with a mainline dtb (v2 and v3 both). Boots our kernel only with the stock dtb appended (Mu-Silicium recipe). Next: port Mu-Silicium UEFI (base: gta9pwifiPkg, SM6375) to a23xq, then GRUB -> mainline. See docs/SURVEY.md "Boot tests".
 - 2026-11-28: **FIRST MAINLINE BOOT.** dtb-swap shim (shim/) boots 7.4-rc4 with the mainline dtb. 8 CPUs, 7 GB RAM, simpledrm console on screen, USB NCM + telnet shell, ramoops. Log: docs/dmesg-mainline-first-boot.txt. Phase 1 done.
+- 2026-11-28: UFS works on mainline: new qcom,sm6375-qmp-ufs-phy (= SC7280 tables, verified register-by-register against downstream yupik no-G4, 1 lane, no MULTI_LANE_CTRL1) + ufshc/phy nodes. KM8L9001JM 128 GB, HS-G3 rate B. dtbo reads back identical to the Android backup. Devices forced read-only by /init.

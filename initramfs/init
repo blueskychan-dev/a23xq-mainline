@@ -21,6 +21,19 @@ if ls /sys/fs/pstore/* >/dev/null 2>&1; then
 	log "pstore from previous boot: $(ls /tmp/pstore | tr '\n' ' ')"
 fi
 
+# Safety: mark every UFS block device read-only as soon as it shows up.
+# (Phase 2 bring-up: nothing on the phone's storage may be written.)
+( for i in $(seq 1 300); do
+	for b in /sys/block/sd*; do
+		[ -e "$b" ] || continue
+		n=${b##*/}
+		[ "$(cat $b/ro)" = 1 ] && continue
+		blockdev --setro /dev/$n 2>/dev/null
+		for p in $b/$n*; do [ -e "$p" ] && blockdev --setro /dev/${p##*/} 2>/dev/null; done
+	done
+	sleep 0.1
+done ) &
+
 # Wait for the USB device controller
 i=0
 while [ -z "$(ls /sys/class/udc 2>/dev/null)" ] && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done
