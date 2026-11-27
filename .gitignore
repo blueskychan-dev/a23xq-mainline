@@ -1,3 +1,6 @@
 backup/
 out/
 *.img
+shim/*.o
+shim/*.elf
+shim/*.bin
