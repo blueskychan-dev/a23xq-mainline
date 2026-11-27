@@ -1,0 +1,7 @@
+/dts-v1/;
+/plugin/;
+/* No-op overlay: lets the bootloader find a matching dtbo entry without changing the mainline dtb */
+/ {
+	qcom,msm-id = <507 0x10000>;
+	qcom,board-id = <0x10008 0x0a>;
+};
