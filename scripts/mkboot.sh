@@ -32,6 +32,9 @@ mkdir -p "$R"/{bin,sbin,proc,sys,dev,tmp,etc}
 cp "$BB/bin/busybox" "$R/bin/busybox"
 ln -s busybox "$R/bin/sh"   # the rest are linked by /init (busybox --install)
 install -m 755 initramfs/init "$R/init"
+# Static e2fsprogs (mkfs.ext4, e2fsck, tune2fs) for the userdata rootfs
+E2FS=${E2FS:-$(nix build --no-link --print-out-paths 'nixpkgs#pkgsCross.aarch64-multiplatform.pkgsStatic.e2fsprogs.bin')}
+for t in mke2fs mkfs.ext4 e2fsck fsck.ext4 tune2fs dumpe2fs resize2fs; do cp "$E2FS/bin/$t" "$R/sbin/$t"; done
 (cd "$R" && find . | sort | cpio -o -H newc --owner=0:0 --quiet) > "$OUT/initramfs.cpio"
 
 echo "== kernel"
