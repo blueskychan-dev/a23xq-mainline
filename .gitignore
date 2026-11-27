@@ -4,3 +4,4 @@ out/
 shim/*.o
 shim/*.elf
 shim/*.bin
+tools/

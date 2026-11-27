@@ -104,20 +104,34 @@ if [ "$(blkid /dev/sda35 2>/dev/null | sed -n 's/.*LABEL="\([^"]*\)".*/\1/p')" =
 	if [ -e /tmp/stay ]; then
 		say "button pressed: staying in initramfs (telnet 172.16.42.1)"
 	else
-		mkdir -p /newroot
-		if mount -t ext4 -o rw /dev/sda35 /newroot && [ -x /newroot/sbin/init ]; then
-			say "switching to a23root"
+		# /.a23root on the partition names the root directory: "arch" -> sda35:/arch.
+		# No file (or "/") -> the partition root itself (Alpine rescue system).
+		mkdir -p /part /newroot
+		mount -t ext4 -o rw /dev/sda35 /part
+		sel=$(head -n1 /part/.a23root 2>/dev/null | tr -d ' \r')
+		case "$sel" in ""|/) sel=. ;; esac
+		ok=
+		if [ "$sel" = . ]; then
+			umount /part && mount -t ext4 -o rw /dev/sda35 /newroot && [ -x /newroot/sbin/init ] && ok=1
+		elif [ -x "/part/$sel/sbin/init" ] && mount --bind "/part/$sel" /newroot; then
+			mkdir -p /newroot/mnt/a23part
+			mount --move /part /newroot/mnt/a23part
+			ok=1
+		fi
+		if [ -n "$ok" ]; then
+			say "switching to a23root ($sel)"
 			killall telnetd udhcpd 2>/dev/null
 			# keep the previous boot log for the rootfs
 			[ -d /tmp/pstore ] && mkdir -p /newroot/var/lib/pstore-last && cp /tmp/pstore/* /newroot/var/lib/pstore-last/ 2>/dev/null
+			# the USB gadget and usb0 address stay up; the rootfs takes over usb0 config
 			umount /sys/fs/pstore /sys/kernel/config /dev/pts /tmp 2>/dev/null
 			mount --move /dev /newroot/dev 2>/dev/null
 			mount --move /sys /newroot/sys
 			mount --move /proc /newroot/proc
 			exec switch_root /newroot /sbin/init
 		fi
-		say "a23root mount or /sbin/init failed: staying in initramfs"
-		umount /newroot 2>/dev/null
+		say "a23root ($sel): mount or /sbin/init failed, staying in initramfs"
+		umount /newroot /part 2>/dev/null
 	fi
 fi
 

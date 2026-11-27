@@ -39,7 +39,7 @@ for t in mke2fs mkfs.ext4 e2fsck fsck.ext4 tune2fs dumpe2fs resize2fs; do cp "$E
 
 echo "== kernel"
 "$SRC/scripts/config" --file "$BUILD/.config" --set-str INITRAMFS_SOURCE "$PROJ/$OUT/initramfs.cpio"
-nix shell "${NIXPKGS[@]}" -c bash -c "cd '$SRC' && source ../build-a23xq.env && kmake olddefconfig >/dev/null && kmake Image qcom/sm6375-samsung-a23xq.dtb 2>&1 | grep -E 'error|warning: ' || true"
+nix shell "${NIXPKGS[@]}" -c bash -c "cd '$SRC' && source ../build-a23xq.env && kmake O='$BUILD' olddefconfig >/dev/null && kmake O='$BUILD' Image qcom/sm6375-samsung-a23xq.dtb 2>&1 | grep -E 'error|warning: ' || true"
 IMAGE=$BUILD/arch/arm64/boot/Image
 DTB=$BUILD/arch/arm64/boot/dts/qcom/sm6375-samsung-a23xq.dtb
 [ "$IMAGE" -nt "$OUT/initramfs.cpio" ] || { echo "kernel build failed"; exit 1; }
