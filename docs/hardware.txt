@@ -1,0 +1,241 @@
+# modules
+Module                  Size  Used by
+machine_dlkm          163840  0 
+wlan                 9207808  0 
+camera               4050944  24 
+novatek_ts_nt36523    634880  0 
+ovt_td4150_spi        593920  0 
+hdm                    20480  0 [permanent]
+rdbg                   36864  0 
+tcp_westwood           20480  0 
+nfc_stm_sec           192512  1 
+wcd937x_slave_dlkm     20480  0 
+native_dlkm           204800  0 
+tas256x_dlkm          188416  2 machine_dlkm
+bt_fm_slim             36864  1 
+rx_macro_dlkm         139264  0 
+stub_dlkm              20480  1 
+sec_audio_sysfs        45056  2 machine_dlkm,tas256x_dlkm
+dropdump               53248  0 
+va_macro_dlkm         131072  0 
+tx_macro_dlkm         155648  0 
+tcp_htcp               20480  0 
+wcd937x_dlkm          126976  2 machine_dlkm
+fingerprint            49152  3 
+platform_dlkm        3395584  49 native_dlkm
+sec_tsp_dumpkey        24576  0 
+swr_ctrl_dlkm          61440  3 rx_macro_dlkm,va_macro_dlkm,tx_macro_dlkm
+mbhc_dlkm              69632  1 wcd937x_dlkm
+rmnet_shs             163840  0 
+pinctrl_lpi_dlkm       32768  11 
+rmnet_offload          28672  0 
+adsp_loader_dlkm       20480  1 platform_dlkm
+bolero_cdc_dlkm        73728  5 machine_dlkm,rx_macro_dlkm,va_macro_dlkm,tx_macro_dlkm
+wcd9xxx_dlkm           45056  13 wcd937x_dlkm
+swr_dlkm               45056  3 wcd937x_slave_dlkm,wcd937x_dlkm,swr_ctrl_dlkm
+btpower                40960  1 bt_fm_slim
+fingerprint_sysfs      20480  1 fingerprint
+q6_dlkm              1699840  11 machine_dlkm,native_dlkm,tas256x_dlkm,va_macro_dlkm,platform_dlkm,swr_ctrl_dlkm,pinctrl_lpi_dlkm,bolero_cdc_dlkm,wcd9xxx_dlkm
+lxs_ts                626688  0 
+sec_cmd                32768  3 novatek_ts_nt36523,ovt_td4150_spi,lxs_ts
+sec_secure_touch       20480  3 novatek_ts_nt36523,ovt_td4150_spi,lxs_ts
+apr_dlkm              241664  3 platform_dlkm,adsp_loader_dlkm,q6_dlkm
+sec_common_fn         122880  4 novatek_ts_nt36523,ovt_td4150_spi,sec_tsp_dumpkey,lxs_ts
+q6_notifier_dlkm       20480  2 pinctrl_lpi_dlkm,apr_dlkm
+ssg_iosched            28672  6 
+rmnet_core            225280  3 rmnet_shs,rmnet_offload
+q6_pdr_dlkm            20480  1 q6_notifier_dlkm
+blk_sec_stats          20480  1 ssg_iosched
+rmnet_ctl              20480  1 rmnet_core
+sec_tsp_log            40960  5 novatek_ts_nt36523,ovt_td4150_spi,lxs_ts,sec_cmd,sec_common_fn,[permanent]
+snd_event_dlkm         20480  5 machine_dlkm,pinctrl_lpi_dlkm,bolero_cdc_dlkm,q6_dlkm,apr_dlkm
+wcd_core_dlkm          40960  5 machine_dlkm,rx_macro_dlkm,va_macro_dlkm,tx_macro_dlkm,wcd937x_dlkm
+
+# input
+cat: /proc/bus/input/devices: Permission denied
+
+# panel
+BOE_5b6220
+5b 62 20
+
+# power_supply
+ac
+battery
+hl7132-charger
+otg
+pogo
+sec-direct-charger
+sm5714-charger
+sm5714-fuelgauge
+sm5714-otg
+usb
+wireless
+
+# regulators
+CAM0_s2mpb03-l1
+CAM0_s2mpb03-l2
+CAM0_s2mpb03-l3
+CAM0_s2mpb03-l4
+CAM0_s2mpb03-l5
+CAM0_s2mpb03-l6
+CAM0_s2mpb03-l7
+display_panel_avdd
+display_panel_ibb
+gcc_camss_top_gdsc
+gcc_ufs_phy_gdsc
+gcc_usb30_prim_gdsc
+gcc_vcodec0_gdsc
+gcc_venus_gdsc
+gpu_cx_gdsc
+gpu_gx_gdsc
+hlos1_vote_mm_snoc_mmu_tbu_nrt_gdsc
+hlos1_vote_mm_snoc_mmu_tbu_rt_gdsc
+hlos1_vote_turing_mmu_tbu0_gdsc
+hlos1_vote_turing_mmu_tbu1_gdsc
+hsphy@162b000
+lcd_bl_en
+lcd_rst
+lcd_vddi
+lcd_vsn
+lcd_vsp
+mdss_core_gdsc
+pm6125_l10
+pm6125_l11
+pm6125_l12
+pm6125_l14
+pm6125_l15
+pm6125_l16
+pm6125_l17_level
+pm6125_l18
+pm6125_l19
+pm6125_l1_level
+pm6125_l2
+pm6125_l20
+pm6125_l21
+pm6125_l22
+pm6125_l23
+pm6125_l24
+pm6125_l3
+pm6125_l4
+pm6125_l5
+pm6125_l6
+pm6125_l7
+pm6125_l8
+pm6125_l9
+pm6125_s5
+pm6125_s6
+pm6125_s7
+pm6125_s8_level
+pm6125_s8_level_ao
+pmr735a_l1
+pmr735a_l2
+pmr735a_l3
+pmr735a_l4
+pmr735a_l5
+pmr735a_l6
+pmr735a_l7
+pmr735a_s1_floor_level
+pmr735a_s1_level
+pmr735a_s1_level_ao
+pmr735a_s2_floor_level
+pmr735a_s2_level
+pmr735a_s2_level_ao
+refgen
+regulator-dummy
+touch_avdd_stub
+tsp_rst
+
+# i2c/spi
+/sys/bus/i2c/devices:
+18-0008
+18-0009
+18-004c
+30-0056
+31-0051
+32-0028
+33-000c
+33-0011
+33-0051
+33-0052
+33-0058
+34-0008
+35-0020
+35-0025
+35-0033
+35-0049
+35-005e
+35-0071
+35-0074
+i2c-18
+i2c-30
+i2c-31
+i2c-32
+i2c-33
+i2c-34
+i2c-35
+
+/sys/bus/spi/devices:
+spi0.0
+spi0.1
+spi0.2
+
+# sound
+ 0 [holimtpsndcard ]: holi-mtp-snd-ca - holi-mtp-snd-card
+                      holi-mtp-snd-card
+
+# wlan
+POWER DEBUG STATS
+=================
+cumulative_sleep_time_ms: 2064453
+cumulative_total_on_time_ms: 88315
+deep_sleep_enter_counter: 1278
+last_deep_sleep_enter_tstamp_ms: 0
+debug_register_fmt: 0
+num_debug_register: 10
+debug_registers[0]: 0x0
+debug_registers[1]: 0xcee9
+debug_registers[2]: 0x217
+debug_registers[3]: 0x1fc3b1
+debug_registers[4]: 0x535
+debug_registers[5]: 0x24b
+debug_registers[6]: 0x0
+debug_registers[7]: 0x0
+debug_registers[8]: 0x3bf7
+debug_registers[9]: 0xe
+dummy0
+epdg0
+epdg1
+epdg2
+epdg3
+epdg4
+epdg5
+epdg6
+epdg7
+epdg8
+epdg9
+erspan0
+gre0
+gretap0
+ip6_vti0
+ip6gre0
+ip6tnl0
+ip_vti0
+lo
+p2p0
+rmnet_data0
+rmnet_data1
+rmnet_data10
+rmnet_data2
+rmnet_data3
+rmnet_data4
+rmnet_data5
+rmnet_data6
+rmnet_data7
+rmnet_data8
+rmnet_data9
+rmnet_ipa0
+sit0
+swlan0
+tunl0
+wifi-aware0
+wlan0

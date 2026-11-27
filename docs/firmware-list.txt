@@ -1,0 +1,1333 @@
+/vendor/firmware:
+total 24931
+-rw-r--r-- 1 root root   644876 2008-12-31 22:00 Data.msc
+-rw-r--r-- 1 root root    32768 2008-12-31 22:00 a619_gmu.bin
+-rw-r--r-- 1 root root    32456 2008-12-31 22:00 a630_sqe.fw
+-rw-r--r-- 1 root root    55256 2008-12-31 22:00 a660_gmu.bin
+-rw-r--r-- 1 root root    40496 2008-12-31 22:00 a660_sqe.fw
+-rw-r--r-- 1 root root      148 2008-12-31 22:00 a660_zap.b00
+-rw-r--r-- 1 root root     6560 2008-12-31 22:00 a660_zap.b01
+-rw-r--r-- 1 root root     1976 2008-12-31 22:00 a660_zap.b02
+-rw-r--r-- 1 root root    14264 2008-12-31 22:00 a660_zap.elf
+-rw-r--r-- 1 root root     6708 2008-12-31 22:00 a660_zap.mdt
+-rw-r--r-- 1 root root   214788 2008-12-31 22:00 apbtfw11.tlv
+-rw-r--r-- 1 root root     4924 2008-12-31 22:00 apnv11.b71
+-rw-r--r-- 1 root root     4912 2008-12-31 22:00 apnv11.bin
+-rw-r--r-- 1 root root   214788 2008-12-31 22:00 crbtfw21.tlv
+-rw-r--r-- 1 root root     4806 2008-12-31 22:00 crnv21.b71
+-rw-r--r-- 1 root root     4747 2008-12-31 22:00 crnv21.bin
+-rw-r--r-- 1 root root    34736 2008-12-31 22:00 dax_param.bin
+-rw-r--r-- 1 root root      692 2008-12-31 22:00 evass-lt.b00
+-rw-r--r-- 1 root root     7376 2008-12-31 22:00 evass-lt.b01
+-rw-r--r-- 1 root root      296 2008-12-31 22:00 evass-lt.b02
+-rw-r--r-- 1 root root        8 2008-12-31 22:00 evass-lt.b03
+-rw-r--r-- 1 root root        8 2008-12-31 22:00 evass-lt.b04
+-rw-r--r-- 1 root root        8 2008-12-31 22:00 evass-lt.b05
+-rw-r--r-- 1 root root       12 2008-12-31 22:00 evass-lt.b06
+-rw-r--r-- 1 root root       24 2008-12-31 22:00 evass-lt.b07
+-rw-r--r-- 1 root root        8 2008-12-31 22:00 evass-lt.b08
+-rw-r--r-- 1 root root   402028 2008-12-31 22:00 evass-lt.b09
+-rw-r--r-- 1 root root   101032 2008-12-31 22:00 evass-lt.b10
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass-lt.b11
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass-lt.b12
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass-lt.b13
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass-lt.b14
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass-lt.b15
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass-lt.b16
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass-lt.b17
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass-lt.b18
+-rw-r--r-- 1 root root     4096 2008-12-31 22:00 evass-lt.b19
+-rw-r--r-- 1 root root  1556096 2008-12-31 22:00 evass-lt.mbn
+-rw-r--r-- 1 root root     8068 2008-12-31 22:00 evass-lt.mdt
+-rw-r--r-- 1 root root      692 2008-12-31 22:00 evass.b00
+-rw-r--r-- 1 root root     7376 2008-12-31 22:00 evass.b01
+-rw-r--r-- 1 root root      296 2008-12-31 22:00 evass.b02
+-rw-r--r-- 1 root root        8 2008-12-31 22:00 evass.b03
+-rw-r--r-- 1 root root        8 2008-12-31 22:00 evass.b04
+-rw-r--r-- 1 root root        8 2008-12-31 22:00 evass.b05
+-rw-r--r-- 1 root root       12 2008-12-31 22:00 evass.b06
+-rw-r--r-- 1 root root       24 2008-12-31 22:00 evass.b07
+-rw-r--r-- 1 root root        8 2008-12-31 22:00 evass.b08
+-rw-r--r-- 1 root root   402012 2008-12-31 22:00 evass.b09
+-rw-r--r-- 1 root root   101032 2008-12-31 22:00 evass.b10
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass.b11
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass.b12
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass.b13
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass.b14
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass.b15
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass.b16
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass.b17
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 evass.b18
+-rw-r--r-- 1 root root     4096 2008-12-31 22:00 evass.b19
+-rw-r--r-- 1 root root  1556080 2008-12-31 22:00 evass.mbn
+-rw-r--r-- 1 root root     8068 2008-12-31 22:00 evass.mdt
+-rw-r--r-- 1 root root      212 2008-12-31 22:00 ipa_fws.b00
+-rw-r--r-- 1 root root     6656 2008-12-31 22:00 ipa_fws.b01
+-rw-r--r-- 1 root root    14408 2008-12-31 22:00 ipa_fws.b02
+-rw-r--r-- 1 root root      128 2008-12-31 22:00 ipa_fws.b03
+-rw-r--r-- 1 root root      840 2008-12-31 22:00 ipa_fws.b04
+-rw-r--r-- 1 root root    33736 2008-12-31 22:00 ipa_fws.elf
+-rw-r--r-- 1 root root     6868 2008-12-31 22:00 ipa_fws.mdt
+-rw-r--r-- 1 root root    86016 2008-12-31 22:00 lx891rs_a23xq_ltps.bin
+-rw-r--r-- 1 root root     2060 2008-12-31 22:00 multical.bin
+drwxr-xr-x 2 root shell    4096 2008-12-31 22:00 nfc
+-rw-r--r-- 1 root root   139264 2008-12-31 22:00 nt36672_a23_csot.bin
+-rw-r--r-- 1 root root   139264 2008-12-31 22:00 nt36672_a23_csot_mp.bin
+-rw-r--r-- 1 root root    65540 2008-12-31 22:00 ois_mcu_stm32g_fw.bin
+-rw-r--r-- 1 root root   151428 2008-12-31 22:00 td4375_a23xq_boe.bin
+-rw-r--r-- 1 root root   154250 2008-12-31 22:00 td4375_a23xq_tianma.bin
+-rw-r--r-- 1 root root     7376 2008-12-31 22:00 vpu20_1v.b01
+-rw-r--r-- 1 root root      300 2008-12-31 22:00 vpu20_1v.b02
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_1v.b03
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_1v.b04
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_1v.b05
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_1v.b06
+-rw-r--r-- 1 root root       24 2008-12-31 22:00 vpu20_1v.b07
+-rw-r--r-- 1 root root       16 2008-12-31 22:00 vpu20_1v.b08
+-rw-r--r-- 1 root root   939392 2008-12-31 22:00 vpu20_1v.b09
+-rw-r--r-- 1 root root    42992 2008-12-31 22:00 vpu20_1v.b10
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_1v.b11
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_1v.b12
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_1v.b13
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_1v.b14
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_1v.b15
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_1v.b16
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_1v.b17
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_1v.b18
+-rw-r--r-- 1 root root       32 2008-12-31 22:00 vpu20_1v.b19
+-rw-r--r-- 1 root root  2031412 2008-12-31 22:00 vpu20_1v.mbn
+-rw-r--r-- 1 root root     8068 2008-12-31 22:00 vpu20_1v.mdt
+-rw-r--r-- 1 root root  2031412 2008-12-31 22:00 vpu20_1v_unsigned.mbn
+-rw-r--r-- 1 root root     7376 2008-12-31 22:00 vpu20_2v.b01
+-rw-r--r-- 1 root root      300 2008-12-31 22:00 vpu20_2v.b02
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_2v.b03
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_2v.b04
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_2v.b05
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_2v.b06
+-rw-r--r-- 1 root root       24 2008-12-31 22:00 vpu20_2v.b07
+-rw-r--r-- 1 root root       16 2008-12-31 22:00 vpu20_2v.b08
+-rw-r--r-- 1 root root   938784 2008-12-31 22:00 vpu20_2v.b09
+-rw-r--r-- 1 root root    42992 2008-12-31 22:00 vpu20_2v.b10
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_2v.b11
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_2v.b12
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_2v.b13
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_2v.b14
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_2v.b15
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_2v.b16
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_2v.b17
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_2v.b18
+-rw-r--r-- 1 root root       32 2008-12-31 22:00 vpu20_2v.b19
+-rw-r--r-- 1 root root  2030804 2008-12-31 22:00 vpu20_2v.mbn
+-rw-r--r-- 1 root root     8068 2008-12-31 22:00 vpu20_2v.mdt
+-rw-r--r-- 1 root root  2030804 2008-12-31 22:00 vpu20_2v_unsigned.mbn
+-rw-r--r-- 1 root root     7376 2008-12-31 22:00 vpu20_4v.b01
+-rw-r--r-- 1 root root      300 2008-12-31 22:00 vpu20_4v.b02
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_4v.b03
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_4v.b04
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_4v.b05
+-rw-r--r-- 1 root root       20 2008-12-31 22:00 vpu20_4v.b06
+-rw-r--r-- 1 root root       24 2008-12-31 22:00 vpu20_4v.b07
+-rw-r--r-- 1 root root       16 2008-12-31 22:00 vpu20_4v.b08
+-rw-r--r-- 1 root root   939584 2008-12-31 22:00 vpu20_4v.b09
+-rw-r--r-- 1 root root    42992 2008-12-31 22:00 vpu20_4v.b10
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_4v.b11
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_4v.b12
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_4v.b13
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_4v.b14
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_4v.b15
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_4v.b16
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_4v.b17
+-rw-r--r-- 1 root root        0 2008-12-31 22:00 vpu20_4v.b18
+-rw-r--r-- 1 root root       32 2008-12-31 22:00 vpu20_4v.b19
+-rw-r--r-- 1 root root  2031604 2008-12-31 22:00 vpu20_4v.mbn
+-rw-r--r-- 1 root root     8068 2008-12-31 22:00 vpu20_4v.mdt
+-rw-r--r-- 1 root root  2031604 2008-12-31 22:00 vpu20_4v_unsigned.mbn
+drwxr-xr-x 3 root shell    4096 2008-12-31 22:00 wlan
+-rw-r--r-- 1 root root  3980804 2008-12-31 22:00 wlanmdsp.mbn
+lrw-r--r-- 1 root root       34 2008-12-31 22:00 wlanmdsp.otaupdate -> /data/vendor/firmware/wlanmdsp.mbn
+
+/vendor/firmware/nfc:
+total 184
+-rw-r--r-- 1 root root 187024 2008-12-31 22:00 st21nfc_fw.bin
+
+/vendor/firmware/wlan:
+total 4
+drwxr-xr-x 2 root shell 4096 2008-12-31 22:00 qca_cld
+
+/vendor/firmware/wlan/qca_cld:
+total 64
+-rw-r--r-- 1 root root 15211 2008-12-31 22:00 WCNSS_qcom_cfg.ini
+-rw-r--r-- 1 root root 26328 2008-12-31 22:00 bdwlan.bin
+-rw-r--r-- 1 root root 19348 2008-12-31 22:00 regdb.bin
+lrw-r--r-- 1 root root    32 2008-12-31 22:00 wlan_mac.bin -> /mnt/vendor/persist/wlan_mac.bin
+
+/vendor/firmware-modem:
+total 32
+dr-xr-x--- 4 root system 16384 2011-07-06 00:30 image
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 verinfo
+
+/vendor/firmware-modem/image:
+total 89696
+-r--r----- 1 root system      512 2026-09-08 09:11 efs1.bin
+-r--r----- 1 root system      512 2026-09-08 09:11 efs2.bin
+-r--r----- 1 root system      512 2026-09-08 09:11 efs3.bin
+-r--r----- 1 root system     1204 2026-09-08 09:20 modem.b00
+-r--r----- 1 root system     8144 2026-09-08 09:20 modem.b01
+-r--r----- 1 root system    10544 2026-09-08 16:20 modem.b02
+-r--r----- 1 root system     9312 2026-09-08 16:20 modem.b03
+-r--r----- 1 root system   245056 2026-09-08 16:20 modem.b04
+-r--r----- 1 root system   180624 2026-09-08 16:20 modem.b05
+-r--r----- 1 root system   255168 2026-09-08 16:20 modem.b06
+-r--r----- 1 root system    58624 2026-09-08 16:20 modem.b07
+-r--r----- 1 root system   146476 2026-09-08 16:20 modem.b08
+-r--r----- 1 root system   393316 2026-09-08 16:20 modem.b09
+-r--r----- 1 root system  2733212 2026-09-08 16:20 modem.b10
+-r--r----- 1 root system    37184 2026-09-08 16:20 modem.b11
+-r--r----- 1 root system    24576 2026-09-08 16:20 modem.b12
+-r--r----- 1 root system  4552656 2026-09-08 16:20 modem.b13
+-r--r----- 1 root system   262144 2026-09-08 16:20 modem.b14
+-r--r----- 1 root system  3784704 2026-09-08 16:20 modem.b15
+-r--r----- 1 root system  2338488 2026-09-08 16:20 modem.b17
+-r--r----- 1 root system   695472 2026-09-08 16:20 modem.b18
+-r--r----- 1 root system  2879488 2026-09-08 16:20 modem.b19
+-r--r----- 1 root system  9889160 2026-09-08 16:20 modem.b20
+-r--r----- 1 root system 14689060 2026-09-08 16:20 modem.b21
+-r--r----- 1 root system       45 2026-09-08 16:20 modem.b22
+-r--r----- 1 root system  8155684 2026-09-08 16:20 modem.b23
+-r--r----- 1 root system   109952 2026-09-08 16:20 modem.b25
+-r--r----- 1 root system 38199360 2026-09-08 16:20 modem.b26
+-r--r----- 1 root system  1153169 2026-09-08 16:20 modem.b27
+-r--r----- 1 root system    90112 2026-09-08 16:20 modem.b28
+-r--r----- 1 root system     4008 2026-09-08 16:20 modem.b29
+-r--r----- 1 root system    81988 2026-09-08 16:20 modem.b30
+-r--r----- 1 root system     4984 2026-09-08 16:20 modem.b31
+-r--r----- 1 root system      176 2026-09-08 16:20 modem.b32
+-r--r----- 1 root system   470856 2026-09-08 16:20 modem.b33
+-r--r----- 1 root system      284 2026-09-08 16:20 modem.b34
+-r--r----- 1 root system     9348 2026-09-08 16:20 modem.mdt
+dr-xr-x--- 4 root system    16384 2011-07-06 00:30 modem_pr
+-r--r----- 1 root system      562 2026-09-08 09:11 modemr.jsn
+dr-xr-x--- 2 root system    16384 2011-07-05 17:30 strait
+
+/vendor/firmware-modem/image/modem_pr:
+total 32
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 mcfg
+dr-xr-x--- 2 root system 16384 2011-07-06 00:30 so
+
+/vendor/firmware-modem/image/modem_pr/mcfg:
+total 16
+dr-xr-x--- 4 root system 16384 2011-07-05 17:30 configs
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs:
+total 32
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 mcfg_hw
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 mcfg_sw
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_hw:
+total 80
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 generic
+-r--r----- 1 root system    32 2026-09-08 09:20 mbn_hw.dig
+-r--r----- 1 root system    32 2026-09-08 09:20 mbn_hw.dig_backup
+-r--r----- 1 root system   120 2026-09-08 09:20 mbn_hw.txt
+-r--r----- 1 root system    61 2026-09-08 09:20 oem_hw.txt
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_hw/generic:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 common
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_hw/generic/common:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Strait
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_hw/generic/common/Strait:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 STANDALONE
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_hw/generic/common/Strait/STANDALONE:
+total 16
+dr-xr-x--- 4 root system 16384 2011-07-05 17:30 LA
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_hw/generic/common/Strait/STANDALONE/LA:
+total 32
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 DSDS
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 SS
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_hw/generic/common/Strait/STANDALONE/LA/DSDS:
+total 32
+-r--r----- 1 root system 28236 2026-09-08 09:20 mcfg_hw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_hw/generic/common/Strait/STANDALONE/LA/SS:
+total 32
+-r--r----- 1 root system 21116 2026-09-08 09:20 mcfg_hw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw:
+total 80
+dr-xr-x--- 8 root system 16384 2011-07-05 17:30 generic
+-r--r----- 1 root system    32 2026-09-08 09:20 mbn_sw.dig
+-r--r----- 1 root system    32 2026-09-08 09:20 mbn_sw.dig_backup
+-r--r----- 1 root system  3697 2026-09-08 09:20 mbn_sw.txt
+-r--r----- 1 root system    50 2026-09-08 09:20 oem_sw.txt
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic:
+total 96
+dr-xr-x---  6 root system 16384 2011-07-05 17:30 APAC
+dr-xr-x---  5 root system 16384 2011-07-05 17:30 China
+dr-xr-x--- 17 root system 16384 2011-07-05 17:30 EU
+dr-xr-x---  5 root system 16384 2011-07-05 17:30 Korea
+dr-xr-x--- 11 root system 16384 2011-07-05 17:30 NA
+dr-xr-x---  3 root system 16384 2011-07-05 17:30 common
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/APAC:
+total 64
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 DCM
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 KDDI
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Rakuten
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 SBM
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/APAC/DCM:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/APAC/DCM/Commercial:
+total 32
+-r--r----- 1 root system 19920 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/APAC/KDDI:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/APAC/KDDI/Commercial:
+total 32
+-r--r----- 1 root system 19668 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/APAC/Rakuten:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/APAC/Rakuten/Commercial:
+total 16
+-r--r----- 1 root system 16292 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/APAC/SBM:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/APAC/SBM/Commercial:
+total 32
+-r--r----- 1 root system 24328 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China:
+total 48
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 CMCC
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 CT
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 CU
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China/CMCC:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China/CMCC/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Volte_OpenMkt
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China/CMCC/Commercial/Volte_OpenMkt:
+total 32
+-r--r----- 1 root system 18376 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China/CT:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China/CT/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 VoLTE_OpenMkt
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China/CT/Commercial/VoLTE_OpenMkt:
+total 48
+-r--r----- 1 root system 33440 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China/CU:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China/CU/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 VoLTE
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/China/CU/Commercial/VoLTE:
+total 32
+-r--r----- 1 root system 20276 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU:
+total 240
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Bouygues
+dr-xr-x--- 4 root system 16384 2011-07-05 17:30 DT
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 EE
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Elisa
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 H3G
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Orange
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 SFR
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Swisscom
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 TDC
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 TIM
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Tele2
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Telefonica
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Telenor
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Telia
+dr-xr-x--- 6 root system 16384 2011-07-05 17:30 Vodafone
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Bouygues:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Bouygues/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 France
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Bouygues/Commercial/France:
+total 16
+-r--r----- 1 root system 15644 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT:
+total 32
+dr-xr-x--- 10 root system 16384 2011-07-05 17:30 Commercial
+dr-xr-x---  3 root system 16384 2011-07-05 17:30 VoLTE
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/Commercial:
+total 128
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Austria
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 CZ
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Croatia
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Greece
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Hungary
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 NL
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 PL
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Slovakia
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/Commercial/Austria:
+total 16
+-r--r----- 1 root system 16196 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/Commercial/CZ:
+total 16
+-r--r----- 1 root system 14332 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/Commercial/Croatia:
+total 16
+-r--r----- 1 root system 14252 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/Commercial/Greece:
+total 16
+-r--r----- 1 root system 14252 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/Commercial/Hungary:
+total 16
+-r--r----- 1 root system 14260 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/Commercial/NL:
+total 16
+-r--r----- 1 root system 16200 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/Commercial/PL:
+total 16
+-r--r----- 1 root system 14332 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/Commercial/Slovakia:
+total 16
+-r--r----- 1 root system 14324 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/VoLTE:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/DT/VoLTE/Commercial:
+total 32
+-r--r----- 1 root system 17480 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/EE:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/EE/Commercial:
+total 16
+-r--r----- 1 root system 15624 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Elisa:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Elisa/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 FI
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Elisa/Commercial/FI:
+total 16
+-r--r----- 1 root system 12476 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/H3G:
+total 16
+dr-xr-x--- 7 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/H3G/Commercial:
+total 80
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Austria
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Denmark
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Italy
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 SE
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 UK
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/H3G/Commercial/Austria:
+total 16
+-r--r----- 1 root system 15520 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/H3G/Commercial/Denmark:
+total 16
+-r--r----- 1 root system 15592 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/H3G/Commercial/Italy:
+total 16
+-r--r----- 1 root system 13620 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/H3G/Commercial/SE:
+total 16
+-r--r----- 1 root system 15608 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/H3G/Commercial/UK:
+total 16
+-r--r----- 1 root system 14400 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Orange:
+total 16
+dr-xr-x--- 7 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Orange/Commercial:
+total 80
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 France
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Poland
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Romania
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Slovakia
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Spain
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Orange/Commercial/France:
+total 16
+-r--r----- 1 root system 14332 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Orange/Commercial/Poland:
+total 16
+-r--r----- 1 root system 14108 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Orange/Commercial/Romania:
+total 16
+-r--r----- 1 root system 14252 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Orange/Commercial/Slovakia:
+total 16
+-r--r----- 1 root system 13800 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Orange/Commercial/Spain:
+total 16
+-r--r----- 1 root system 14252 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/SFR:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/SFR/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 FR
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/SFR/Commercial/FR:
+total 16
+-r--r----- 1 root system 13776 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Swisscom:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Swisscom/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Swiss
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Swisscom/Commercial/Swiss:
+total 16
+-r--r----- 1 root system 14484 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/TDC:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/TDC/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Denmark
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/TDC/Commercial/Denmark:
+total 16
+-r--r----- 1 root system 13592 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/TIM:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/TIM/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Italy
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/TIM/Commercial/Italy:
+total 16
+-r--r----- 1 root system 13592 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Tele2:
+total 16
+dr-xr-x--- 4 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Tele2/Commercial:
+total 32
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 NL
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Sweden
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Tele2/Commercial/NL:
+total 16
+-r--r----- 1 root system 13824 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Tele2/Commercial/Sweden:
+total 16
+-r--r----- 1 root system 13584 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telefonica:
+total 16
+dr-xr-x--- 5 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telefonica/Commercial:
+total 48
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 DE
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Spain
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 UK
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telefonica/Commercial/DE:
+total 16
+-r--r----- 1 root system 14440 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telefonica/Commercial/Spain:
+total 16
+-r--r----- 1 root system 16276 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telefonica/Commercial/UK:
+total 16
+-r--r----- 1 root system 14368 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telenor:
+total 16
+dr-xr-x--- 4 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telenor/Commercial:
+total 32
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Denmark
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Norway
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telenor/Commercial/Denmark:
+total 16
+-r--r----- 1 root system 14000 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telenor/Commercial/Norway:
+total 16
+-r--r----- 1 root system 13880 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telia:
+total 16
+dr-xr-x--- 4 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telia/Commercial:
+total 32
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Norway
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Sweden
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telia/Commercial/Norway:
+total 16
+-r--r----- 1 root system 14084 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Telia/Commercial/Sweden:
+total 16
+-r--r----- 1 root system 13680 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone:
+total 64
+dr-xr-x---  4 root system 16384 2011-07-05 17:30 Commercial
+dr-xr-x---  3 root system 16384 2011-07-05 17:30 M2M
+dr-xr-x---  2 root system 16384 2011-07-05 17:30 Non_VoLTE
+dr-xr-x--- 11 root system 16384 2011-07-05 17:30 VoLTE
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/Commercial:
+total 32
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Hungary
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Ireland
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/Commercial/Hungary:
+total 16
+-r--r----- 1 root system 15244 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/Commercial/Ireland:
+total 16
+-r--r----- 1 root system 15244 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/M2M:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/M2M/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Global
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/M2M/Commercial/Global:
+total 16
+-r--r----- 1 root system 15896 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/Non_VoLTE:
+total 16
+-r--r----- 1 root system 15720 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE:
+total 144
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 CZ
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Germany
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Italy
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Netherlands
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Portugal
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 SAfrica
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Spain
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Turkey
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 UK
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE/CZ:
+total 16
+-r--r----- 1 root system 15600 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE/Germany:
+total 16
+-r--r----- 1 root system 15896 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE/Italy:
+total 16
+-r--r----- 1 root system 15608 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE/Netherlands:
+total 16
+-r--r----- 1 root system 16188 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE/Portugal:
+total 16
+-r--r----- 1 root system 15760 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE/SAfrica:
+total 16
+-r--r----- 1 root system 15924 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE/Spain:
+total 16
+-r--r----- 1 root system 15740 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE/Turkey:
+total 16
+-r--r----- 1 root system 15656 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/EU/Vodafone/VoLTE/UK:
+total 16
+-r--r----- 1 root system 16120 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/Korea:
+total 48
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 KT
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 LGU
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 SKT
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/Korea/KT:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial_KT_LTE
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/Korea/KT/Commercial_KT_LTE:
+total 32
+-r--r----- 1 root system 17724 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/Korea/LGU:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/Korea/LGU/Commercial:
+total 32
+-r--r----- 1 root system 16504 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/Korea/SKT:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/Korea/SKT/Commercial:
+total 32
+-r--r----- 1 root system 16532 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA:
+total 144
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 ATT
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Bell
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 CBRS
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Dish
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Rogers
+dr-xr-x--- 4 root system 16384 2011-07-05 17:30 Sprint
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 TMO
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 USCC
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Verizon
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/ATT:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 VoLTE
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/ATT/VoLTE:
+total 32
+-r--r----- 1 root system 16844 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Bell:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Bell/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 CA
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Bell/Commercial/CA:
+total 16
+-r--r----- 1 root system 12464 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/CBRS:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/CBRS/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 US
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/CBRS/Commercial/US:
+total 16
+-r--r----- 1 root system 15136 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Dish:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Dish/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 US
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Dish/Commercial/US:
+total 16
+-r--r----- 1 root system 14156 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Rogers:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Rogers/Commercial:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 CA
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Rogers/Commercial/CA:
+total 16
+-r--r----- 1 root system 13656 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Sprint:
+total 32
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Altice
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Sprint/Altice:
+total 16
+-r--r----- 1 root system 13720 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Sprint/Commercial:
+total 16
+-r--r----- 1 root system 15816 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/TMO:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/TMO/Commercial:
+total 16
+-r--r----- 1 root system 14232 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/USCC:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/USCC/Commercial:
+total 16
+-r--r----- 1 root system 13924 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Verizon:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 hVoLTE
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/NA/Verizon/hVoLTE:
+total 16
+-r--r----- 1 root system 14052 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/common:
+total 16
+dr-xr-x--- 3 root system 16384 2011-07-05 17:30 ROW
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/common/ROW:
+total 16
+dr-xr-x--- 2 root system 16384 2011-07-05 17:30 Commercial
+
+/vendor/firmware-modem/image/modem_pr/mcfg/configs/mcfg_sw/generic/common/ROW/Commercial:
+total 16
+-r--r----- 1 root system 14388 2026-09-08 09:20 mcfg_sw.mbn
+
+/vendor/firmware-modem/image/modem_pr/so:
+total 2240
+-r--r----- 1 root system   3464 2026-09-08 09:20 28870_ff
+-r--r----- 1 root system   3464 2026-09-08 09:20 28871_ff
+-r--r----- 1 root system  11540 2026-09-08 09:20 29570_ff
+-r--r----- 1 root system  83423 2026-09-08 09:20 29618_ff
+-r--r----- 1 root system  29910 2026-09-08 09:20 29619_ff
+-r--r----- 1 root system  13532 2026-09-08 09:20 29620_ff
+-r--r----- 1 root system   1887 2026-09-08 09:20 29621_ff
+-r--r----- 1 root system  20149 2026-09-08 09:20 29622_ff
+-r--r----- 1 root system  38840 2026-09-08 09:20 29623_ff
+-r--r----- 1 root system   3707 2026-09-08 09:20 29624_ff
+-r--r----- 1 root system 303722 2026-09-08 09:20 29650_ff
+-r--r----- 1 root system  49984 2026-09-08 09:20 29653_ff
+-r--r----- 1 root system   1037 2026-09-08 09:20 29654_ff
+-r--r----- 1 root system    320 2026-09-08 09:20 29720_ff
+-r--r----- 1 root system  61073 2026-09-08 09:20 30006_ff
+-r--r----- 1 root system  12754 2026-09-08 09:20 30007_ff
+-r--r----- 1 root system   9711 2026-09-08 09:20 30008_ff
+-r--r----- 1 root system    780 2026-09-08 09:20 30009_ff
+-r--r----- 1 root system  18219 2026-09-08 09:20 30010_ff
+-r--r----- 1 root system  44141 2026-09-08 09:20 30011_ff
+-r--r----- 1 root system 392740 2026-09-08 09:20 30016_ff
+-r--r----- 1 root system 321080 2026-09-08 09:20 544_6_0.mbn
+-r--r----- 1 root system 321080 2026-09-08 09:20 544_7_0.mbn
+-r--r----- 1 root system 321104 2026-09-08 16:20 544_8_0.mbn
+
+/vendor/firmware-modem/image/strait:
+total 6064
+-r--r----- 1 root system 6193804 2026-09-08 09:18 qdsp6m.qdb
+
+/vendor/firmware-modem/verinfo:
+total 16
+-r--r----- 1 root system 377 2026-09-08 09:21 ver_info.txt
+
+/vendor/firmware_mnt/image:
+total 89504
+-r--r----- 1 root system   644783 2026-09-08 19:50 Data.msc
+-r--r----- 1 root system      148 2026-09-08 20:49 a615_zap.b00
+-r--r----- 1 root system     6560 2026-09-08 20:49 a615_zap.b01
+-r--r----- 1 root system     1984 2026-09-09 03:49 a615_zap.b02
+-r--r----- 1 root system     6708 2026-09-09 03:49 a615_zap.mdt
+-r--r----- 1 root system     1300 2026-09-08 20:49 adsp.b00
+-r--r----- 1 root system     8288 2026-09-08 20:49 adsp.b01
+-r--r----- 1 root system    85800 2026-09-09 03:49 adsp.b02
+-r--r----- 1 root system   387456 2026-09-09 03:49 adsp.b03
+-r--r----- 1 root system  1821100 2026-09-09 03:49 adsp.b04
+-r--r----- 1 root system  2230204 2026-09-09 03:49 adsp.b05
+-r--r----- 1 root system     3000 2026-09-09 03:49 adsp.b06
+-r--r----- 1 root system    17512 2026-09-09 03:49 adsp.b07
+-r--r----- 1 root system    28620 2026-09-09 03:49 adsp.b08
+-r--r----- 1 root system     4868 2026-09-09 03:49 adsp.b09
+-r--r----- 1 root system      260 2026-09-09 03:49 adsp.b10
+-r--r----- 1 root system    62848 2026-09-09 03:49 adsp.b12
+-r--r----- 1 root system    75528 2026-09-09 03:49 adsp.b13
+-r--r----- 1 root system   753664 2026-09-09 03:49 adsp.b14
+-r--r----- 1 root system  1213980 2026-09-09 03:49 adsp.b15
+-r--r----- 1 root system    24580 2026-09-09 03:49 adsp.b16
+-r--r----- 1 root system     9931 2026-09-09 03:49 adsp.b17
+-r--r----- 1 root system     7488 2026-09-09 03:49 adsp.b18
+-r--r----- 1 root system      732 2026-09-09 03:49 adsp.b19
+-r--r----- 1 root system    15568 2026-09-09 03:49 adsp.b20
+-r--r----- 1 root system    48116 2026-09-09 03:49 adsp.b21
+-r--r----- 1 root system   258920 2026-09-09 03:49 adsp.b22
+-r--r----- 1 root system   446464 2026-09-09 03:49 adsp.b23
+-r--r----- 1 root system 10427008 2026-09-09 03:49 adsp.b24
+-r--r----- 1 root system  1148910 2026-09-09 03:49 adsp.b25
+-r--r----- 1 root system    20480 2026-09-09 03:49 adsp.b26
+-r--r----- 1 root system     9128 2026-09-09 03:49 adsp.b28
+-r--r----- 1 root system   283020 2026-09-09 03:49 adsp.b29
+-r--r----- 1 root system   557056 2026-09-09 03:49 adsp.b30
+-r--r----- 1 root system    15065 2026-09-09 03:49 adsp.b31
+-r--r----- 1 root system     4628 2026-09-09 03:49 adsp.b32
+-r--r----- 1 root system      659 2026-09-09 03:49 adsp.b33
+-r--r----- 1 root system    23887 2026-09-09 03:49 adsp.b34
+-r--r----- 1 root system   233660 2026-09-09 03:49 adsp.b35
+-r--r----- 1 root system   609088 2026-09-09 03:49 adsp.b36
+-r--r----- 1 root system      260 2026-09-09 03:49 adsp.b37
+-r--r----- 1 root system     9588 2026-09-09 03:49 adsp.mdt
+-r--r----- 1 root system      403 2026-09-09 03:47 adspr.jsn
+-r--r----- 1 root system      405 2026-09-09 03:47 adsps.jsn
+-r--r----- 1 root system      555 2026-09-09 03:47 adspua.jsn
+-r--r----- 1 root system      512 2026-09-08 20:49 authhat.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 authhat.b01
+-r--r----- 1 root system    18208 2026-09-08 20:49 authhat.b02
+-r--r----- 1 root system      187 2026-09-08 20:49 authhat.b03
+-r--r----- 1 root system     3064 2026-09-08 20:49 authhat.b04
+-r--r----- 1 root system      376 2026-09-08 20:49 authhat.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 authhat.b06
+-r--r----- 1 root system     4244 2026-09-08 20:49 authhat.b07
+-r--r----- 1 root system    49300 2026-09-08 20:48 authhat.mbn
+-r--r----- 1 root system     7312 2026-09-08 20:49 authhat.mdt
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.102
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.104
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.105
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.106
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.107
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.108
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.109
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.10b
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.10c
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.10e
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.10f
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.111
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.201
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.202
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.203
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.204
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.205
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b04
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b07
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b09
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b0a
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b0b
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b0d
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b0e
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b0f
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b14
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b15
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b30
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b31
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b32
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b33
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b34
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b35
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b36
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b37
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b38
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b39
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b3a
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b3c
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b3d
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b3e
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b3f
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b41
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b42
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b44
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b45
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b46
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b47
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b48
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b49
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b4a
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b4b
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b4c
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b4d
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b4e
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b4f
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b52
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b53
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b55
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b57
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b58
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b59
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b5a
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b5b
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b5c
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b5d
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b5f
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b61
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b63
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b64
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b65
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b66
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b68
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b69
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b70
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.b71
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlan.bin
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlanu.b65
+-r--r----- 1 root system    26328 2026-09-08 19:50 bdwlanu.b69
+-r--r----- 1 root system      468 2026-09-08 20:49 cdsp.b00
+-r--r----- 1 root system     7040 2026-09-08 20:49 cdsp.b01
+-r--r----- 1 root system   235928 2026-09-09 03:49 cdsp.b02
+-r--r----- 1 root system   106620 2026-09-09 03:49 cdsp.b03
+-r--r----- 1 root system     1100 2026-09-09 03:49 cdsp.b04
+-r--r----- 1 root system  2170428 2026-09-09 03:49 cdsp.b05
+-r--r----- 1 root system    23164 2026-09-09 03:49 cdsp.b06
+-r--r----- 1 root system   447492 2026-09-09 03:49 cdsp.b08
+-r--r----- 1 root system     2712 2026-09-09 03:49 cdsp.b09
+-r--r----- 1 root system    54932 2026-09-09 03:49 cdsp.b11
+-r--r----- 1 root system     7508 2026-09-09 03:49 cdsp.mdt
+-r--r----- 1 root system      403 2026-09-09 03:42 cdspr.jsn
+-r--r----- 1 root system      512 2026-09-09 03:49 engmode.b00
+-r--r----- 1 root system     6800 2026-09-09 03:49 engmode.b01
+-r--r----- 1 root system  1107600 2026-09-09 03:49 engmode.b02
+-r--r----- 1 root system      194 2026-09-09 03:49 engmode.b03
+-r--r----- 1 root system    73504 2026-09-09 03:49 engmode.b04
+-r--r----- 1 root system      928 2026-09-09 03:49 engmode.b05
+-r--r----- 1 root system      304 2026-09-09 03:49 engmode.b06
+-r--r----- 1 root system   102283 2026-09-09 03:49 engmode.b07
+-r--r----- 1 root system     7312 2026-09-09 03:49 engmode.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 esecomm.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 esecomm.b01
+-r--r----- 1 root system   777664 2026-09-08 20:49 esecomm.b02
+-r--r----- 1 root system      197 2026-09-08 20:49 esecomm.b03
+-r--r----- 1 root system    92008 2026-09-08 20:49 esecomm.b04
+-r--r----- 1 root system      968 2026-09-08 20:49 esecomm.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 esecomm.b06
+-r--r----- 1 root system    20781 2026-09-08 20:49 esecomm.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 esecomm.mdt
+-r--r----- 1 root system      512 2026-09-09 03:49 fabrickeymaster.b00
+-r--r----- 1 root system     6800 2026-09-09 03:49 fabrickeymaster.b01
+-r--r----- 1 root system   843520 2026-09-09 03:49 fabrickeymaster.b02
+-r--r----- 1 root system      204 2026-09-09 03:49 fabrickeymaster.b03
+-r--r----- 1 root system    53632 2026-09-09 03:49 fabrickeymaster.b04
+-r--r----- 1 root system      824 2026-09-09 03:49 fabrickeymaster.b05
+-r--r----- 1 root system      304 2026-09-09 03:49 fabrickeymaster.b06
+-r--r----- 1 root system    86627 2026-09-09 03:49 fabrickeymaster.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 fabrickeymaster.mdt
+-r--r----- 1 root system      512 2026-09-09 03:49 featenabler.b00
+-r--r----- 1 root system    19928 2026-09-09 03:49 featenabler.b01
+-r--r----- 1 root system    39533 2026-09-09 03:49 featenabler.b02
+-r--r----- 1 root system      231 2026-09-09 03:49 featenabler.b03
+-r--r----- 1 root system      896 2026-09-09 03:49 featenabler.b04
+-r--r----- 1 root system      448 2026-09-09 03:49 featenabler.b05
+-r--r----- 1 root system      304 2026-09-09 03:49 featenabler.b06
+-r--r----- 1 root system     8481 2026-09-09 03:49 featenabler.b07
+-r--r----- 1 root system    20440 2026-09-09 03:49 featenabler.mdt
+-r--r----- 1 root system   191630 2026-09-09 03:48 haventkn.mbn
+-r--r----- 1 root system      512 2026-09-08 20:49 hdcpsrm.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 hdcpsrm.b01
+-r--r----- 1 root system    21533 2026-09-08 20:49 hdcpsrm.b02
+-r--r----- 1 root system      194 2026-09-08 20:49 hdcpsrm.b03
+-r--r----- 1 root system      904 2026-09-08 20:49 hdcpsrm.b04
+-r--r----- 1 root system      448 2026-09-08 20:49 hdcpsrm.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 hdcpsrm.b06
+-r--r----- 1 root system     4989 2026-09-08 20:49 hdcpsrm.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 hdcpsrm.mdt
+-r--r----- 1 root system      212 2026-09-08 20:49 ipa_fws.b00
+-r--r----- 1 root system     6656 2026-09-08 20:49 ipa_fws.b01
+-r--r----- 1 root system    14408 2026-09-09 03:49 ipa_fws.b02
+-r--r----- 1 root system      128 2026-09-09 03:49 ipa_fws.b03
+-r--r----- 1 root system      840 2026-09-09 03:49 ipa_fws.b04
+-r--r----- 1 root system     6868 2026-09-09 03:49 ipa_fws.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 loadalgota64.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 loadalgota64.b01
+-r--r----- 1 root system    48562 2026-09-08 20:49 loadalgota64.b02
+-r--r----- 1 root system      197 2026-09-08 20:49 loadalgota64.b03
+-r--r----- 1 root system    19552 2026-09-08 20:49 loadalgota64.b04
+-r--r----- 1 root system      384 2026-09-08 20:49 loadalgota64.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 loadalgota64.b06
+-r--r----- 1 root system     4265 2026-09-08 20:49 loadalgota64.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 loadalgota64.mdt
+-r--r----- 1 root system      713 2026-09-09 02:50 modemuw.jsn
+-r--r----- 1 root system      512 2026-09-08 20:49 mposauth.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 mposauth.b01
+-r--r----- 1 root system  1081008 2026-09-08 20:49 mposauth.b02
+-r--r----- 1 root system      200 2026-09-08 20:49 mposauth.b03
+-r--r----- 1 root system   388928 2026-09-08 20:49 mposauth.b04
+-r--r----- 1 root system     1552 2026-09-08 20:49 mposauth.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 mposauth.b06
+-r--r----- 1 root system   113600 2026-09-08 20:49 mposauth.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 mposauth.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 mposfsv.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 mposfsv.b01
+-r--r----- 1 root system   814496 2026-09-08 20:49 mposfsv.b02
+-r--r----- 1 root system      191 2026-09-08 20:49 mposfsv.b03
+-r--r----- 1 root system   101552 2026-09-08 20:49 mposfsv.b04
+-r--r----- 1 root system     1224 2026-09-08 20:49 mposfsv.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 mposfsv.b06
+-r--r----- 1 root system    25695 2026-09-08 20:49 mposfsv.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 mposfsv.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 mposkvn.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 mposkvn.b01
+-r--r----- 1 root system   811424 2026-09-08 20:49 mposkvn.b02
+-r--r----- 1 root system      191 2026-09-08 20:49 mposkvn.b03
+-r--r----- 1 root system   101872 2026-09-08 20:49 mposkvn.b04
+-r--r----- 1 root system     1240 2026-09-08 20:49 mposkvn.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 mposkvn.b06
+-r--r----- 1 root system    26061 2026-09-08 20:49 mposkvn.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 mposkvn.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 mposncit.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 mposncit.b01
+-r--r----- 1 root system  1114208 2026-09-08 20:49 mposncit.b02
+-r--r----- 1 root system      192 2026-09-08 20:49 mposncit.b03
+-r--r----- 1 root system   158144 2026-09-08 20:49 mposncit.b04
+-r--r----- 1 root system     1448 2026-09-08 20:49 mposncit.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 mposncit.b06
+-r--r----- 1 root system   111938 2026-09-08 20:49 mposncit.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 mposncit.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 mpostui.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 mpostui.b01
+-r--r----- 1 root system   860416 2026-09-08 20:49 mpostui.b02
+-r--r----- 1 root system      202 2026-09-08 20:49 mpostui.b03
+-r--r----- 1 root system   354592 2026-09-08 20:49 mpostui.b04
+-r--r----- 1 root system     1672 2026-09-08 20:49 mpostui.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 mpostui.b06
+-r--r----- 1 root system    36816 2026-09-08 20:49 mpostui.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 mpostui.mdt
+-r--r----- 1 root system      512 2026-09-09 03:49 proca.b00
+-r--r----- 1 root system     6800 2026-09-09 03:49 proca.b01
+-r--r----- 1 root system  1006192 2026-09-09 03:49 proca.b02
+-r--r----- 1 root system      192 2026-09-09 03:49 proca.b03
+-r--r----- 1 root system    34048 2026-09-09 03:49 proca.b04
+-r--r----- 1 root system      880 2026-09-09 03:49 proca.b05
+-r--r----- 1 root system      304 2026-09-09 03:49 proca.b06
+-r--r----- 1 root system    41156 2026-09-09 03:49 proca.b07
+-r--r----- 1 root system     7312 2026-09-09 03:49 proca.mdt
+-r--r----- 1 root system      608 2026-09-08 20:49 prov.b00
+-r--r----- 1 root system     6896 2026-09-08 20:49 prov.b01
+-r--r----- 1 root system   216560 2026-09-08 20:49 prov.b02
+-r--r----- 1 root system      288 2026-09-08 20:49 prov.b03
+-r--r----- 1 root system    85696 2026-09-08 20:49 prov.b04
+-r--r----- 1 root system      640 2026-09-08 20:49 prov.b05
+-r--r----- 1 root system      400 2026-09-08 20:49 prov.b06
+-r--r----- 1 root system    44544 2026-09-08 20:49 prov.b07
+-r--r----- 1 root system     7408 2026-09-08 20:49 prov.mdt
+-r--r----- 1 root system   316788 2026-09-08 20:48 rtic.mbn
+-r--r----- 1 root system      512 2026-09-08 20:49 sec_fr.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 sec_fr.b01
+-r--r----- 1 root system  5799144 2026-09-08 20:49 sec_fr.b02
+-r--r----- 1 root system      182 2026-09-08 20:49 sec_fr.b03
+-r--r----- 1 root system  5057244 2026-09-08 20:49 sec_fr.b04
+-r--r----- 1 root system     2864 2026-09-08 20:49 sec_fr.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 sec_fr.b06
+-r--r----- 1 root system   144043 2026-09-08 20:49 sec_fr.b07
+-r--r----- 1 root system 11023019 2026-09-08 20:48 sec_fr.mbn
+-r--r----- 1 root system     7312 2026-09-08 20:49 sec_fr.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 securefp.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 securefp.b01
+-r--r----- 1 root system  3338825 2026-09-08 20:49 securefp.b02
+-r--r----- 1 root system      192 2026-09-08 20:49 securefp.b03
+-r--r----- 1 root system  6065556 2026-09-08 20:49 securefp.b04
+-r--r----- 1 root system     1928 2026-09-08 20:49 securefp.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 securefp.b06
+-r--r----- 1 root system    89759 2026-09-08 20:49 securefp.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 securefp.mdt
+-r--r----- 1 root system      308 2026-09-09 03:49 skeymast.b00
+-r--r----- 1 root system     6800 2026-09-09 03:49 skeymast.b01
+-r--r----- 1 root system  1117719 2026-09-09 03:49 skeymast.b02
+-r--r----- 1 root system      151 2026-09-09 03:49 skeymast.b03
+-r--r----- 1 root system    47204 2026-09-09 03:49 skeymast.b04
+-r--r----- 1 root system      644 2026-09-09 03:49 skeymast.b05
+-r--r----- 1 root system      152 2026-09-09 03:49 skeymast.b06
+-r--r----- 1 root system    53818 2026-09-09 03:49 skeymast.b07
+-r--r----- 1 root system     7108 2026-09-09 03:49 skeymast.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 skm.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 skm.b01
+-r--r----- 1 root system   206242 2026-09-08 20:49 skm.b02
+-r--r----- 1 root system      179 2026-09-08 20:49 skm.b03
+-r--r----- 1 root system    76920 2026-09-08 20:49 skm.b04
+-r--r----- 1 root system      552 2026-09-08 20:49 skm.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 skm.b06
+-r--r----- 1 root system    43610 2026-09-08 20:49 skm.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 skm.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 skpm.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 skpm.b01
+-r--r----- 1 root system  1080672 2026-09-08 20:49 skpm.b02
+-r--r----- 1 root system      180 2026-09-08 20:49 skpm.b03
+-r--r----- 1 root system    98984 2026-09-08 20:49 skpm.b04
+-r--r----- 1 root system     1016 2026-09-08 20:49 skpm.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 skpm.b06
+-r--r----- 1 root system   102479 2026-09-08 20:49 skpm.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 skpm.mdt
+-r--r----- 1 root system      308 2026-09-08 20:49 smplap32.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 smplap32.b01
+-r--r----- 1 root system   257156 2026-09-08 20:49 smplap32.b02
+-r--r----- 1 root system      204 2026-09-08 20:49 smplap32.b03
+-r--r----- 1 root system  1475900 2026-09-08 20:49 smplap32.b04
+-r--r----- 1 root system     1212 2026-09-08 20:49 smplap32.b05
+-r--r----- 1 root system      152 2026-09-08 20:49 smplap32.b06
+-r--r----- 1 root system    42991 2026-09-08 20:49 smplap32.b07
+-r--r----- 1 root system     7108 2026-09-08 20:49 smplap32.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 smplap64.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 smplap64.b01
+-r--r----- 1 root system   306016 2026-09-08 20:49 smplap64.b02
+-r--r----- 1 root system      248 2026-09-08 20:49 smplap64.b03
+-r--r----- 1 root system  1485648 2026-09-08 20:49 smplap64.b04
+-r--r----- 1 root system     2424 2026-09-08 20:49 smplap64.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 smplap64.b06
+-r--r----- 1 root system    78789 2026-09-08 20:49 smplap64.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 smplap64.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 soter64.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 soter64.b01
+-r--r----- 1 root system    52845 2026-09-08 20:49 soter64.b02
+-r--r----- 1 root system      194 2026-09-08 20:49 soter64.b03
+-r--r----- 1 root system     2112 2026-09-08 20:49 soter64.b04
+-r--r----- 1 root system      648 2026-09-08 20:49 soter64.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 soter64.b06
+-r--r----- 1 root system     6984 2026-09-08 20:49 soter64.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 soter64.mdt
+-r--r----- 1 root system      512 2026-09-09 03:49 sshdcpapp.b00
+-r--r----- 1 root system     6800 2026-09-09 03:49 sshdcpapp.b01
+-r--r----- 1 root system    84984 2026-09-09 03:49 sshdcpapp.b02
+-r--r----- 1 root system      198 2026-09-09 03:49 sshdcpapp.b03
+-r--r----- 1 root system    11492 2026-09-09 03:49 sshdcpapp.b04
+-r--r----- 1 root system      616 2026-09-09 03:49 sshdcpapp.b05
+-r--r----- 1 root system      304 2026-09-09 03:49 sshdcpapp.b06
+-r--r----- 1 root system    11473 2026-09-09 03:49 sshdcpapp.b07
+-r--r----- 1 root system     7312 2026-09-09 03:49 sshdcpapp.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 tz_hdm.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 tz_hdm.b01
+-r--r----- 1 root system  1037456 2026-09-08 20:49 tz_hdm.b02
+-r--r----- 1 root system      191 2026-09-08 20:49 tz_hdm.b03
+-r--r----- 1 root system   165264 2026-09-08 20:49 tz_hdm.b04
+-r--r----- 1 root system     1176 2026-09-08 20:49 tz_hdm.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 tz_hdm.b06
+-r--r----- 1 root system   105933 2026-09-08 20:49 tz_hdm.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 tz_hdm.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 tz_iccc.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 tz_iccc.b01
+-r--r----- 1 root system    42616 2026-09-08 20:49 tz_iccc.b02
+-r--r----- 1 root system      200 2026-09-08 20:49 tz_iccc.b03
+-r--r----- 1 root system     1800 2026-09-08 20:49 tz_iccc.b04
+-r--r----- 1 root system      392 2026-09-08 20:49 tz_iccc.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 tz_iccc.b06
+-r--r----- 1 root system     9105 2026-09-08 20:49 tz_iccc.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 tz_iccc.mdt
+-r--r----- 1 root system      512 2026-09-08 20:49 tz_kg.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 tz_kg.b01
+-r--r----- 1 root system  1172496 2026-09-08 20:49 tz_kg.b02
+-r--r----- 1 root system      186 2026-09-08 20:49 tz_kg.b03
+-r--r----- 1 root system   204616 2026-09-08 20:49 tz_kg.b04
+-r--r----- 1 root system     1376 2026-09-08 20:49 tz_kg.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 tz_kg.b06
+-r--r----- 1 root system   123432 2026-09-08 20:49 tz_kg.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 tz_kg.mdt
+-r--r----- 1 root system      512 2026-09-09 03:49 vaultkeeper.b00
+-r--r----- 1 root system     6800 2026-09-09 03:49 vaultkeeper.b01
+-r--r----- 1 root system  1189712 2026-09-09 03:49 vaultkeeper.b02
+-r--r----- 1 root system      199 2026-09-09 03:49 vaultkeeper.b03
+-r--r----- 1 root system    91680 2026-09-09 03:49 vaultkeeper.b04
+-r--r----- 1 root system     1424 2026-09-09 03:49 vaultkeeper.b05
+-r--r----- 1 root system      304 2026-09-09 03:49 vaultkeeper.b06
+-r--r----- 1 root system   118287 2026-09-09 03:49 vaultkeeper.b07
+-r--r----- 1 root system     7312 2026-09-09 03:49 vaultkeeper.mdt
+-r--r----- 1 root system      692 2026-09-08 20:49 venus.b00
+-r--r----- 1 root system     7376 2026-09-08 20:49 venus.b01
+-r--r----- 1 root system      292 2026-09-09 03:49 venus.b02
+-r--r----- 1 root system       20 2026-09-09 03:49 venus.b03
+-r--r----- 1 root system       20 2026-09-09 03:49 venus.b04
+-r--r----- 1 root system       20 2026-09-09 03:49 venus.b05
+-r--r----- 1 root system       20 2026-09-09 03:49 venus.b06
+-r--r----- 1 root system       24 2026-09-09 03:49 venus.b07
+-r--r----- 1 root system       16 2026-09-09 03:49 venus.b08
+-r--r----- 1 root system   689472 2026-09-09 03:49 venus.b09
+-r--r----- 1 root system    56144 2026-09-09 03:49 venus.b10
+-r--r----- 1 root system       32 2026-09-09 03:49 venus.b19
+-r--r----- 1 root system     8068 2026-09-09 03:49 venus.mdt
+-r--r----- 1 root system   194705 2026-09-08 20:48 widevine.mbn
+-r--r----- 1 root system  3980540 2026-09-08 20:49 wlanmdsp.mbn
+-r--r----- 1 root system      512 2026-09-08 20:49 wsm.b00
+-r--r----- 1 root system     6800 2026-09-08 20:49 wsm.b01
+-r--r----- 1 root system  1079408 2026-09-08 20:49 wsm.b02
+-r--r----- 1 root system      187 2026-09-08 20:49 wsm.b03
+-r--r----- 1 root system   116032 2026-09-08 20:49 wsm.b04
+-r--r----- 1 root system      896 2026-09-08 20:49 wsm.b05
+-r--r----- 1 root system      304 2026-09-08 20:49 wsm.b06
+-r--r----- 1 root system    49211 2026-09-08 20:49 wsm.b07
+-r--r----- 1 root system     7312 2026-09-08 20:49 wsm.mdt

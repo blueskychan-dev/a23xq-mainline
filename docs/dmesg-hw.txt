@@ -1,0 +1,589 @@
+[  477.908904] [binder][0x83693308e][00:51:13.500489] wlan: [4044:I:HDD] __wlan_hdd_bus_suspend: starting bus suspend
+[  477.909009] [binder][0x836933890][00:51:13.500596] wlan: [4044:I:PMO] pmo_core_enable_wow_in_fw: Prevent link down, non-drv wow is enabled
+[  477.909066] [binder][0x8369339ae][00:51:13.500611] wlan: [4044:I:PMO] pmo_core_enable_wow_in_fw: system suspend wow
+[  477.909109] [binder][0x836934023][00:51:13.500697] wlan: [4044:I:WMI] send_wow_enable_cmd_tlv: suspend type: WOW_IFACE_PAUSE_DISABLED flag is 0x20
+[  477.910375] [binder][0x836939f06][00:51:13.501962] wlan: [4044:I:HDD] __wlan_hdd_bus_suspend: bus suspend succeeded
+[  477.939298] 5e94400.qcom,mdss_dsi_phy0-gdsc  0          0        0        0
+[  477.939373] display_panel_avdd[0] 3000000 uV
+[  477.946458] pm6125_s5[2] 984000 uV, mode=4
+[  477.946478] soc:bt_wcn3990-qcom,bt-vdd-smps  1     984000   984000        1
+[  477.946488] c800000.qcom,icnss-vdd-smps      1     984000   984000        0
+[  477.946508] pm6125_l2[2] 1304000 uV, mode=4
+[  477.946519] soc:bt_wcn3990-qcom,bt-vdd-core  1    1304000  1304000        1
+[  477.946527] c800000.qcom,icnss-vdd-1.3-rfa   1    1304000  1304000        0
+[  477.946538] pm6125_l4[1] 1200000 uV, mode=4
+[  477.946579] 5e94000.qcom,mdss_dsi_ctrl0-vdda-1p2 0    1100000  1200000        0
+[  477.946586] 4807000.ufsphy_mem-vdda-pll      0    1100000  1300000        0
+[  477.946593] 4804000.ufshc-qcom,vddp-ref-clk  1    1200000  1200000      100
+[  477.946618] pm6125_l9[3] 1800000 uV, mode=2
+[  477.946644] soc:bt_wcn3990-qcom,bt-vdd-io    1    1700000  1900000        1
+[  477.946657] pm6125_l11[1] 1800000 uV, mode=4
+[  477.946668] 4804000.ufshc-vccq2              1    1800000  1800000     1000
+[  477.946679] pm6125_l12[1] 1800000 uV, mode=4
+[  477.946707] pm6125_l16[2] 1800000 uV, mode=4
+[  477.946718] soc:bt_wcn3990-qcom,bt-vdd-xtal  1    1700000  1900000        1
+[  477.946724] c800000.qcom,icnss-vdd-1.8-xo    1    1800000  1800000        0
+[  477.946746] pm6125_l23[2] 3000000 uV, mode=4
+[  477.946757] soc:bt_wcn3990-qcom,bt-vdd-pa    1    3000000  3312000        1
+[  477.946763] c800000.qcom,icnss-vdd-3.3-ch0   1    3000000  3312000        0
+[  477.946790] pmr735a_l2[1] 640000 uV, mode=4
+[  477.946802] c800000.qcom,icnss-vdd-cx-mx     1     640000   640000        0
+[  477.978407] PM: pm_system_irq_wakeup: 171 triggered WLAN_CE_2
+[  477.997602] [soft_i][0x95f375aa6][00:55:32.709584] wlan: [0:E:QDF] htc_rx_completion_handler: Received initial wake up
+[  478.008424] [binder][0x95f3a85ed][00:55:32.720402] wlan: [4044:I:HDD] wlan_hdd_bus_resume: starting bus resume
+[  478.008619] [binder][0x95f3a94f3][00:55:32.720601] wlan: [4044:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  478.008994] [soft_i][0x95f3ab0c0][00:55:32.720973] wlan: [0:F:WMA] WLAN triggered wakeup: BPF_ALLOW (39), vdev: 0 (STA)
+[  478.009257] [binder][0x95f3ac4d0][00:55:32.721239] wlan: [4044:I:HDD] wlan_hdd_bus_resume: bus resume succeeded
+[  478.009291] [soft_i][0x95f3ac763][00:55:32.721273] wlan: [0:I:WMA] wma_log_pkt_ipv4: Pkt_len: 76, src_port: 5228, dst_port: 32996
+[  478.009600] [kworke][0x95f3ade9a][00:55:32.721583] wlan: [10106:I:HDD] hdd_resume_wlan: WLAN being resumed by OS
+[  478.010195] [kworke][0x95f3b0b1d][00:55:32.722177] wlan: [10106:I:HDD] hdd_send_igmp_offload_params: Failed to enable igmp offload
+[  478.010212] [kworke][0x95f3b0c9b][00:55:32.722196] wlan: [10106:I:HDD] hdd_disable_igmp_offload: Failed to enable igmp offload
+[  478.015747] [soft_i][0x95f3cab65][00:55:32.727727] wlan: [0:I:HTT] htt_get_first_packet_after_wow_wakeup: First packet after WOW Wakeup rcvd
+[  478.029154] msm-dwc3 4e00000.ssusb: dwc3-msm PM resume
+[  478.029207] msm-dwc3 4e00000.ssusb: unknown dwc3 event
+[  478.029224] msm-dwc3 4e00000.ssusb: dwc3_resume_work: dwc3 resume work
+[  478.029241] dwc3_resume_work: set cc_state to default value(0)
+[  478.029255] msm-dwc3 4e00000.ssusb: dwc3_resume_work : max_speed = 3, typec_orientation = 1
+[  478.039888] ufs_sec_wb_ctrl: write booster is already disabled
+[  478.039908] msm-dwc3 4e00000.ssusb: idle state
+[  478.039928] msm-dwc3 4e00000.ssusb: Cable disconnected
+[  478.059538] Resume caused by IRQ 171, WLAN_CE_2
+[  478.110309] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(0), pd_max charge power(0)
+[  478.232479] [kworke][0x95f7c2a25][00:55:32.944457] wlan: [10108:I:HDD] hdd_suspend_wlan: WLAN being suspended by OS
+[  478.232855] [kworke][0x95f7c450a][00:55:32.944816] wlan: [10108:I:HDD] hdd_send_igmp_offload_params: Failed to enable igmp offload
+[  478.232877] [kworke][0x95f7c485f][00:55:32.944860] wlan: [10108:I:HDD] hdd_enable_igmp_offload: Failed to enable igmp offload
+[  478.236912] msm-dwc3 4e00000.ssusb: unknown dwc3 event
+[  478.236936] msm-dwc3 4e00000.ssusb: dwc3-msm PM suspend
+[  478.256889] Modules linked in: machine_dlkm(F) wlan(FO) camera(F) novatek_ts_nt36523(F) ovt_td4150_spi(F) hdm(F) rdbg(F) tcp_westwood(F) nfc_stm_sec(F) wcd937x_slave_dlkm(F) native_dlkm(F) tas256x_dlkm(F) bt_fm_slim(F) rx_macro_dlkm(F) stub_dlkm(F) sec_audio_sysfs(F) dropdump(F) va_macro_dlkm(F) tx_macro_dlkm(F) tcp_htcp(F) wcd937x_dlkm(F) fingerprint(F) platform_dlkm(F) sec_tsp_dumpkey(F) swr_ctrl_dlkm(F) mbhc_dlkm(F) rmnet_shs(FO) pinctrl_lpi_dlkm(F) rmnet_offload(FO) adsp_loader_dlkm(F) bolero_cdc_dlkm(F) wcd9xxx_dlkm(F) swr_dlkm(F) btpower(F) fingerprint_sysfs(F) q6_dlkm(F) lxs_ts(F) sec_cmd(F) sec_secure_touch(F) apr_dlkm(F) sec_common_fn(F) q6_notifier_dlkm(F) ssg_iosched(F) rmnet_core(FO) q6_pdr_dlkm(F) blk_sec_stats(F) rmnet_ctl(FO) sec_tsp_log(F) snd_event_dlkm(F) wcd_core_dlkm(F)
+[  478.257837] [binder][0x95f83984d][00:55:32.969819] wlan: [4044:I:HDD] __wlan_hdd_bus_suspend: starting bus suspend
+[  478.258052] [binder][0x95f83a865][00:55:32.970034] wlan: [4044:I:PMO] pmo_core_enable_wow_in_fw: Prevent link down, non-drv wow is enabled
+[  478.258071] [binder][0x95f83a9f9][00:55:32.970055] wlan: [4044:I:PMO] pmo_core_enable_wow_in_fw: system suspend wow
+[  478.258126] [binder][0x95f83ae16][00:55:32.970109] wlan: [4044:I:WMI] send_wow_enable_cmd_tlv: suspend type: WOW_IFACE_PAUSE_DISABLED flag is 0x20
+[  478.278061] [binder][0x95f89846c][00:55:32.990034] wlan: [4044:I:HDD] __wlan_hdd_bus_suspend: bus suspend succeeded
+[  478.309546] 5e94400.qcom,mdss_dsi_phy0-gdsc  0          0        0        0
+[  478.309619] display_panel_avdd[0] 3000000 uV
+[  478.315921] pm6125_s5[2] 984000 uV, mode=4
+[  478.315941] soc:bt_wcn3990-qcom,bt-vdd-smps  1     984000   984000        1
+[  478.315950] c800000.qcom,icnss-vdd-smps      1     984000   984000        0
+[  478.315968] pm6125_l2[2] 1304000 uV, mode=4
+[  478.315981] soc:bt_wcn3990-qcom,bt-vdd-core  1    1304000  1304000        1
+[  478.315989] c800000.qcom,icnss-vdd-1.3-rfa   1    1304000  1304000        0
+[  478.315999] pm6125_l4[1] 1200000 uV, mode=4
+[  478.316042] 5e94000.qcom,mdss_dsi_ctrl0-vdda-1p2 0    1100000  1200000        0
+[  478.316050] 4807000.ufsphy_mem-vdda-pll      0    1100000  1300000        0
+[  478.316058] 4804000.ufshc-qcom,vddp-ref-clk  1    1200000  1200000      100
+[  478.316080] pm6125_l9[3] 1800000 uV, mode=2
+[  478.316108] soc:bt_wcn3990-qcom,bt-vdd-io    1    1700000  1900000        1
+[  478.316118] pm6125_l11[1] 1800000 uV, mode=4
+[  478.316131] 4804000.ufshc-vccq2              1    1800000  1800000     1000
+[  478.316140] pm6125_l12[1] 1800000 uV, mode=4
+[  478.316167] pm6125_l16[2] 1800000 uV, mode=4
+[  478.316180] soc:bt_wcn3990-qcom,bt-vdd-xtal  1    1700000  1900000        1
+[  478.316188] c800000.qcom,icnss-vdd-1.8-xo    1    1800000  1800000        0
+[  478.316206] pm6125_l23[2] 3000000 uV, mode=4
+[  478.316219] soc:bt_wcn3990-qcom,bt-vdd-pa    1    3000000  3312000        1
+[  478.316290] c800000.qcom,icnss-vdd-3.3-ch0   1    3000000  3312000        0
+[  478.316312] pmr735a_l2[1] 640000 uV, mode=4
+[  478.316326] c800000.qcom,icnss-vdd-cx-mx     1     640000   640000        0
+[  478.385504] PMIC input: KPDPWR status=0x00, KPDPWR_ON=0
+[  478.402437] [binder][0x97eff499b][00:56:00.480238] wlan: [4044:I:HDD] wlan_hdd_bus_resume: starting bus resume
+[  478.402654] [binder][0x97eff5ab1][00:56:00.480464] wlan: [4044:I:PMO] pmo_core_psoc_send_host_wakeup_ind_to_fw: Host wakeup indication sent to fw
+[  478.406968] [soft_i][0x97f009d0b][00:56:00.484763] wlan: [0:F:WMA] Non-WLAN triggered wakeup: UNSPECIFIED (-1)
+[  478.407287] [binder][0x97f00b5af][00:56:00.485091] wlan: [4044:I:HDD] wlan_hdd_bus_resume: bus resume succeeded
+[  478.407564] [kworke][0x97f00caa8][00:56:00.485370] wlan: [10108:I:HDD] hdd_resume_wlan: WLAN being resumed by OS
+[  478.408030] [kworke][0x97f00edaf][00:56:00.485837] wlan: [10108:I:HDD] hdd_send_igmp_offload_params: Failed to enable igmp offload
+[  478.408051] [kworke][0x97f00ef58][00:56:00.485860] wlan: [10108:I:HDD] hdd_disable_igmp_offload: Failed to enable igmp offload
+[  478.431997] msm-dwc3 4e00000.ssusb: dwc3-msm PM resume
+[  478.432040] msm-dwc3 4e00000.ssusb: unknown dwc3 event
+[  478.432187] msm-dwc3 4e00000.ssusb: dwc3_resume_work: dwc3 resume work
+[  478.432204] dwc3_resume_work: set cc_state to default value(0)
+[  478.432219] msm-dwc3 4e00000.ssusb: dwc3_resume_work : max_speed = 3, typec_orientation = 1
+[  478.441591] ufs_sec_wb_ctrl: write booster is already disabled
+[  478.441627] msm-dwc3 4e00000.ssusb: idle state
+[  478.441654] msm-dwc3 4e00000.ssusb: Cable disconnected
+[  478.509244] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=120
+[  478.509283] [SDE_0] dsi_display_prepare : ++
+[  478.509342] [drm:dsi_ctrl_isr_configure] [msm-dsi-info]: dsi-ctrl-0: IRQ 258 registered
+[  478.509491] [drm:dsi_panel_power_on] [msm-dsi-info]: timing_check: panel power on
+[  478.510276] [drm:dsi_pwr_enable_vregs] [msm-dsi-info]: [0][lcd_vddi] post_on_sleep: 1 ms
+[  478.511429] [drm:dsi_pwr_enable_vregs] [msm-dsi-info]: [1][tsp_rst] post_on_sleep: 1 ms
+[  478.512574] [drm:dsi_pwr_enable_vregs] [msm-dsi-info]: [2][lcd_vsp] post_on_sleep: 2 ms
+[  478.514772] [drm:dsi_pwr_enable_vregs] [msm-dsi-info]: [3][lcd_vsn] post_on_sleep: 12 ms
+[  478.526909] [drm:dsi_pwr_enable_vregs] [msm-dsi-info]: aot_reset_regulator(_late) -> dsi_panel_reset_regulator
+[  478.528070] [drm:dsi_phy_hw_v4_0_enable] [msm-dsi-info]: DSI_0: motto_swing:0xcc, cal_sel:1
+[  478.529840] [SDE_0] dsi_panel_prepare : ++
+[  478.529871] [drm:dsi_panel_reset_regulator] [msm-dsi-info]: name [lcd_rst] at 4(th)(0~4) enable:1
+[  478.544395] [drm:dsi_panel_reset_regulator] [msm-dsi-info]: [lcd_vsn] post_on_sleep: 10 ms
+[  478.554502] [SDE_0] dsi_panel_prepare : --
+[  478.554519] [SDE_0] dsi_display_prepare : --
+[  478.554527] [SDE_0] dsi_display_enable : ++
+[  478.554532] [SDE_0] dsi_panel_enable : ++
+[  478.554538] [SDE_0] ss_panel_on_pre : +
+[  478.554595] [SDE_0] ss_set_panel_state : set panel state 1
+[  478.554627] [SDE_0] samsung_panel_on_pre : +++
+[  478.560192] [SDE_0] samsung_panel_on_pre : ---
+[  478.560197] [SDE_0] ss_panel_on_pre : -
+[  478.560202] [SDE_0] dsi_panel_enable : tx on_cmd +
+[  478.567661] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(0), pd_max charge power(0)
+[  478.624439] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(0), pd_max charge power(0)
+[  478.668093] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(0), pd_max charge power(0)
+[  478.695354] [SDE_0] dsi_panel_enable : tx on_cmd -
+[  478.695371] [SDE_0] ss_panel_on_post : +
+[  478.695611] [SDE_0] ss_set_panel_state : set panel state 2
+[  478.695627] [SDE_0] ss_panel_on_post : -
+[  478.695632] [SDE_0] dsi_panel_enable : --
+[  478.695874] [SDE_0] dsi_display_enable : --
+[  478.705825] [SDE_0] dsi_display_post_enable : ++
+[  478.705847] [SDE_0] dsi_display_post_enable : --
+[  479.158006] bt_ioctl: BT_CMD_PWR_CTRL pwr_cntrl: 0
+[  479.433769] sm5714-charger sm5714-charger: chg_vbuspok_isr: irq=228
+[  479.593745] dwc3_max_speed_setting : speed_setting = 0
+[  479.594623] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=4
+[  479.594637] sm5714-charger sm5714-charger: [start] cable_type(1->4), op_mode(5), op_status(0x0)
+[  479.594648] sm5714-charger: sm5714_charger_oper_push_event: event_type=5, enable=1
+[  479.596468] sm5714-charger sm5714-charger: [end] op_mode(5), op_status(0x20)
+[  479.596501] [hl7132_psy_set_property]:: charger is already disabled!!
+[  479.596635] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=0
+[  479.596721] sec_direct_chg_set_direct_charge: charger_mode is same(Charging-Off)
+[  479.596754] sec_direct_chg_set_switching_charge: charger_mode(Charging-Off->Charging-On)
+[  479.596767] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=1100
+[  479.596780] sm5714-charger sm5714-charger: charger_mode changed [0] -> [4]
+[  479.597166] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(1)
+[  479.598020] sm5714-charger sm5714-charger: chg_set_wdt_enable: wdt enable(1)
+[  479.598583] sm5714-charger sm5714-charger: chg_set_wdt_tmr_reset: wdt kick
+[  479.600064] msm-dwc3 4e00000.ssusb: dwc3_resume_work: dwc3 resume work
+[  479.600086] dwc3_resume_work: set cc_state to default value(0)
+[  479.600128] msm-dwc3 4e00000.ssusb: dwc3_resume_work : max_speed = 3, typec_orientation = 1
+[  479.600248] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x01],0x0E[0x00],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  479.600322] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x00],0x16[0xFF],0x17[0x01],0x18[0x07],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  479.600359] msm-dwc3 4e00000.ssusb: idle state
+[  479.600384] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  479.600422] msm-dwc3 4e00000.ssusb: b_sess_vld
+[  479.600458] msm-dwc3 4e00000.ssusb: DWC3-msm runtime resume
+[  479.600484] msm-dwc3 4e00000.ssusb: dwc3_msm_resume: exiting lpm
+[  479.601218] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  479.601252] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  479.601443] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=37
+[  479.601459] sm5714-charger sm5714-charger: input limit changed [100mA] -> [100mA]
+[  479.602602] msm-dwc3 4e00000.ssusb: dwc3_msm_resume: exit power collapse
+[  479.604331] msm-dwc3 4e00000.ssusb: dwc3_msm_resume: exit power collapse
+[  479.606221] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=37
+[  479.608392] msm-dwc3 4e00000.ssusb: DWC3 exited from low power mode
+[  479.608429] msm-dwc3 4e00000.ssusb: dwc3_pwr_event_handler irq_stat=0
+[  479.608505] msm-dwc3 4e00000.ssusb: dwc3_otg_start_peripheral: turn on gadget dwc3-gadget
+[  479.609894] usb: dwc3_gadget_run_stop is_on: 1
+[  479.609944] msm-dwc3 4e00000.ssusb: DWC3_GSI_EVT_BUF_SETUP
+[  479.609982] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffe000 length 4096
+[  479.610022] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffd000 length 4096
+[  479.610062] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffc000 length 4096
+[  479.611829] msm-dwc3 4e00000.ssusb: peripheral state
+[  479.617837] usb: dwc3_gadget_suspend_interrupt
+[  479.617935] dwc3 4e00000.dwc3: dwc3_gadget_suspend_interrupt(): state:0. Ignore SUSPEND.
+[  479.621426] usb_notifier: usb_set_chg_current: charger_name = sec-direct-charger
+[  479.621643] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=0
+[  479.621738] sec_direct_chg_check_charging_source:  S/C was selected! charger_mode(0)
+[  479.621776] sec_direct_chg_set_direct_charge: charger_mode is same(Charging-Off)
+[  479.621808] sec_direct_chg_set_switching_charge: charger_mode(Charging-On->Buck-Off)
+[  479.621840] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=1100
+[  479.621868] sm5714-charger sm5714-charger: charger_mode changed [4] -> [0]
+[  479.621897] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(0)
+[  479.622699] sm5714-charger sm5714-charger: chg_set_wdt_enable: wdt enable(0)
+[  479.623495] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(1)
+[  479.624480] sm5714-charger: sm5714_charger_oper_push_event: event_type=0, enable=1
+[  479.626267] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(0)
+[  479.627985] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x01],0x0E[0x00],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  479.628032] sm5714-charger: regmap: 0x12[0x00],0x13[0x64],0x14[0x00],0x15[0x00],0x16[0xFF],0x17[0x01],0x18[0x07],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  479.628065] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x04],0x23[0x46],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  479.628858] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  479.628896] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  479.683582] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=2
+[  479.684662] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x01],0x0E[0x00],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  479.684711] sm5714-charger: regmap: 0x12[0x00],0x13[0x64],0x14[0x00],0x15[0x00],0x16[0xFF],0x17[0x01],0x18[0x07],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  479.684743] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x04],0x23[0x46],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  479.685455] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  479.685493] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  479.685983] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1057
+[  479.687040] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x01],0x0E[0x00],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  479.687082] sm5714-charger: regmap: 0x12[0x00],0x13[0x64],0x14[0x00],0x15[0x00],0x16[0xFF],0x17[0x01],0x18[0x07],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  479.687114] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x04],0x23[0x46],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  479.687819] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  479.687852] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  479.688281] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  479.695359] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  479.695411] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(2375), pd_max charge power(0)
+[  479.714984] usb: dwc3_gadget_reset_interrupt
+[  479.715052] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  479.715070] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_SET_CURRENT_DRAW_EVENT received
+[  479.715179] usb: dwc3_set_vbus_current : 100mA
+[  479.715248] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=0
+[  479.715305] sec_direct_chg_set_direct_charge: charger_mode is same(Charging-Off)
+[  479.715315] sec_direct_chg_set_switching_charge: charger_mode(Buck-Off->Charging-On)
+[  479.715324] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=1100
+[  479.715333] sm5714-charger sm5714-charger: charger_mode changed [0] -> [4]
+[  479.715621] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(1)
+[  479.717438] sm5714-charger sm5714-charger: chg_set_wdt_enable: wdt enable(1)
+[  479.721056] sm5714-charger sm5714-charger: chg_set_wdt_tmr_reset: wdt kick
+[  479.723010] sm5714-charger: sm5714_charger_oper_push_event: event_type=0, enable=0
+[  479.737428] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x01],0x0E[0x08],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  479.737449] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x00],0x16[0xFF],0x17[0x01],0x18[0x07],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  479.737460] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  479.738140] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  479.738159] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  479.765001] usb: dwc3_gadget_conndone_interrupt (HS)
+[  479.765066] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_CONNDONE_EVENT received
+[  479.818642] msm-dwc3 4e00000.ssusb: msm_dwc3_pwr_irq received
+[  479.818673] msm-dwc3 4e00000.ssusb: dwc3_pwr_event_handler irq_stat=40004
+[  479.818685] msm-dwc3 4e00000.ssusb: dwc3_pwr_event_handler: unexpected PWR_EVNT, irq_stat=40000
+[  479.831201] usb: dwc3_gadget_reset_interrupt
+[  479.831257] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  479.831275] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_SET_CURRENT_DRAW_EVENT received
+[  479.831385] usb: dwc3_set_vbus_current : 100mA
+[  479.877622] usb: dwc3_gadget_conndone_interrupt (HS)
+[  479.877731] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_CONNDONE_EVENT received
+[  480.034676] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_SET_CURRENT_DRAW_EVENT received
+[  480.035336] usb: dwc3_set_vbus_current : 475mA
+[  480.035392] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=29
+[  480.035400] sm5714-charger sm5714-charger: charging current changed [100mA] -> [550mA]
+[  480.043869] usb: dwc3_gadget_pullup is_on: 0
+[  480.043910] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_PULLUP received
+[  480.043914] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  480.043919] usb: dwc3_gadget_run_stop is_on: 0
+[  480.043942] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.043945] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 2
+[  480.043964] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.043966] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 3
+[  480.043984] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.043986] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 4
+[  480.044233] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.044236] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 5
+[  480.044254] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.044256] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 6
+[  480.044378] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.044380] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 7
+[  480.044399] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.044400] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 9
+[  480.044438] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.044440] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 11
+[  480.044461] msm-dwc3 4e00000.ssusb: DWC3_GSI_EVT_BUF_CLEAR
+[  480.044468] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB
+[  480.045382] dwc3 4e00000.dwc3: request 0000000000000000 was not queued to ep0out
+[  480.045394] dwc3 4e00000.dwc3: request 0000000000000000 was not queued to ep0out
+[  480.046806] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=37
+[  480.046813] sm5714-charger sm5714-charger: input limit changed [100mA] -> [475mA]
+[  480.050388] usb: dwc3_gadget_pullup is_on: 1
+[  480.152366] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB
+[  480.152392] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_PULLUP received
+[  480.152400] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  480.152415] usb: dwc3_gadget_run_stop is_on: 1
+[  480.152424] msm-dwc3 4e00000.ssusb: DWC3_GSI_EVT_BUF_SETUP
+[  480.152433] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffe000 length 4096
+[  480.152444] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffd000 length 4096
+[  480.152455] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffc000 length 4096
+[  480.159559] usb: dwc3_gadget_suspend_interrupt
+[  480.159606] dwc3 4e00000.dwc3: dwc3_gadget_suspend_interrupt(): state:0. Ignore SUSPEND.
+[  480.162512] usb_notifier: usb_set_chg_current: charger_name = sec-direct-charger
+[  480.165796] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=0
+[  480.165820] sec_direct_chg_check_charging_source:  S/C was selected! charger_mode(0)
+[  480.165830] sec_direct_chg_set_direct_charge: charger_mode is same(Charging-Off)
+[  480.165837] sec_direct_chg_set_switching_charge: charger_mode(Charging-On->Buck-Off)
+[  480.165845] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=1100
+[  480.165852] sm5714-charger sm5714-charger: charger_mode changed [4] -> [0]
+[  480.165859] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(0)
+[  480.166989] sm5714-charger sm5714-charger: chg_set_wdt_enable: wdt enable(0)
+[  480.171253] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(1)
+[  480.173425] sm5714-charger: sm5714_charger_oper_push_event: event_type=0, enable=1
+[  480.182060] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(0)
+[  480.190686] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x01],0x0E[0x00],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  480.190708] sm5714-charger: regmap: 0x12[0x00],0x13[0x64],0x14[0x00],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  480.190719] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x04],0x23[0x46],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  480.191939] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  480.191962] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  480.192033] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=29
+[  480.192040] sm5714-charger sm5714-charger: charging current changed [550mA] -> [100mA]
+[  480.196800] sec_direct_chg_check_charging_source:  S/C was selected! charger_mode(0)
+[  480.196851] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=37
+[  480.196858] sm5714-charger sm5714-charger: input limit changed [475mA] -> [100mA]
+[  480.201197] usb: dwc3_gadget_pullup is_on: 0
+[  480.201241] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_PULLUP received
+[  480.201250] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  480.201260] usb: dwc3_gadget_run_stop is_on: 0
+[  480.201309] msm-dwc3 4e00000.ssusb: DWC3_GSI_EVT_BUF_CLEAR
+[  480.201323] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB
+[  480.201768] dwc3 4e00000.dwc3: request 0000000000000000 was not queued to ep0out
+[  480.201826] dwc3 4e00000.dwc3: request 0000000000000000 was not queued to ep0out
+[  480.218772] usb: dwc3_gadget_pullup is_on: 1
+[  480.316035] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB
+[  480.316063] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_PULLUP received
+[  480.316070] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  480.316086] usb: dwc3_gadget_run_stop is_on: 1
+[  480.316095] msm-dwc3 4e00000.ssusb: DWC3_GSI_EVT_BUF_SETUP
+[  480.316104] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffe000 length 4096
+[  480.316115] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffd000 length 4096
+[  480.316125] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffc000 length 4096
+[  480.323085] usb: dwc3_gadget_suspend_interrupt
+[  480.323141] dwc3 4e00000.dwc3: dwc3_gadget_suspend_interrupt(): state:0. Ignore SUSPEND.
+[  480.325271] usb_notifier: usb_set_chg_current: charger_name = sec-direct-charger
+[  480.429969] usb: dwc3_gadget_reset_interrupt
+[  480.430029] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  480.430042] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_SET_CURRENT_DRAW_EVENT received
+[  480.430137] usb: dwc3_set_vbus_current : 100mA
+[  480.430204] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=0
+[  480.430255] sec_direct_chg_set_direct_charge: charger_mode is same(Charging-Off)
+[  480.430263] sec_direct_chg_set_switching_charge: charger_mode(Buck-Off->Charging-On)
+[  480.430270] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=1100
+[  480.430276] sm5714-charger sm5714-charger: charger_mode changed [0] -> [4]
+[  480.430555] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(1)
+[  480.431558] sm5714-charger sm5714-charger: chg_set_wdt_enable: wdt enable(1)
+[  480.432259] sm5714-charger sm5714-charger: chg_set_wdt_tmr_reset: wdt kick
+[  480.432830] sm5714-charger: sm5714_charger_oper_push_event: event_type=0, enable=0
+[  480.446779] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x01],0x0E[0x08],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  480.446801] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x00],0x16[0xFF],0x17[0x01],0x18[0x07],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  480.446811] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  480.448517] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  480.448540] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  480.466643] msm-dwc3 4e00000.ssusb: msm_dwc3_pwr_irq received
+[  480.466671] msm-dwc3 4e00000.ssusb: dwc3_pwr_event_handler irq_stat=C000C
+[  480.466679] msm-dwc3 4e00000.ssusb: dwc3_pwr_event_handler link state = 0x0004
+[  480.466688] msm-dwc3 4e00000.ssusb: dwc3_pwr_event_handler: unexpected PWR_EVNT, irq_stat=C0000
+[  480.479996] usb: dwc3_gadget_conndone_interrupt (HS)
+[  480.480070] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_CONNDONE_EVENT received
+[  480.546157] usb: dwc3_gadget_reset_interrupt
+[  480.546218] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  480.546234] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_SET_CURRENT_DRAW_EVENT received
+[  480.546470] usb: dwc3_set_vbus_current : 100mA
+[  480.592790] usb: dwc3_gadget_conndone_interrupt (HS)
+[  480.592864] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_CONNDONE_EVENT received
+[  480.678088] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_SET_CURRENT_DRAW_EVENT received
+[  480.679212] usb: dwc3_set_vbus_current : 475mA
+[  480.679300] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=29
+[  480.679302] sm5714-charger sm5714-charger: charging current changed [100mA] -> [550mA]
+[  480.680094] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=37
+[  480.680097] sm5714-charger sm5714-charger: input limit changed [100mA] -> [475mA]
+[  480.757236] usb: dwc3_gadget_pullup is_on: 0
+[  480.757657] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_PULLUP received
+[  480.757680] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  480.757693] usb: dwc3_gadget_run_stop is_on: 0
+[  480.757733] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.757741] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 2
+[  480.757770] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.757777] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 3
+[  480.757805] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.757812] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 4
+[  480.758008] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.758019] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 5
+[  480.758049] msm-dwc3 4e00000.ssusb: dwc3_msm_dbm_disable_updxfer
+[  480.758056] msm-dwc3 4e00000.ssusb: find_matching_dbm_ep: No DBM EP matches USB EP 7
+[  480.758093] msm-dwc3 4e00000.ssusb: DWC3_GSI_EVT_BUF_CLEAR
+[  480.758110] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB
+[  480.760759] dwc3 4e00000.dwc3: request 0000000000000000 was not queued to ep0out
+[  480.760788] dwc3 4e00000.dwc3: request 0000000000000000 was not queued to ep0out
+[  480.775565] usb: dwc3_gadget_pullup is_on: 1
+[  480.867998] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB
+[  480.868025] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_PULLUP received
+[  480.868038] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  480.868053] usb: dwc3_gadget_run_stop is_on: 1
+[  480.868062] msm-dwc3 4e00000.ssusb: DWC3_GSI_EVT_BUF_SETUP
+[  480.868071] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffe000 length 4096
+[  480.868081] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffd000 length 4096
+[  480.868092] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffc000 length 4096
+[  480.874990] usb: dwc3_gadget_suspend_interrupt
+[  480.875029] dwc3 4e00000.dwc3: dwc3_gadget_suspend_interrupt(): state:0. Ignore SUSPEND.
+[  480.876527] usb_notifier: usb_set_chg_current: charger_name = sec-direct-charger
+[  480.876625] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=0
+[  480.876649] sec_direct_chg_check_charging_source:  S/C was selected! charger_mode(0)
+[  480.876660] sec_direct_chg_set_direct_charge: charger_mode is same(Charging-Off)
+[  480.876668] sec_direct_chg_set_switching_charge: charger_mode(Charging-On->Buck-Off)
+[  480.876675] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=1100
+[  480.876682] sm5714-charger sm5714-charger: charger_mode changed [4] -> [0]
+[  480.876689] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(0)
+[  480.877344] sm5714-charger sm5714-charger: chg_set_wdt_enable: wdt enable(0)
+[  480.877864] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(1)
+[  480.879184] sm5714-charger: sm5714_charger_oper_push_event: event_type=0, enable=1
+[  480.881321] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(0)
+[  480.883133] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x01],0x0E[0x00],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  480.883155] sm5714-charger: regmap: 0x12[0x00],0x13[0x64],0x14[0x00],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  480.883165] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x04],0x23[0x46],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  480.883858] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  480.883878] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  480.884009] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=29
+[  480.884016] sm5714-charger sm5714-charger: charging current changed [550mA] -> [100mA]
+[  480.884861] sec_direct_chg_check_charging_source:  S/C was selected! charger_mode(0)
+[  480.884906] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=37
+[  480.884913] sm5714-charger sm5714-charger: input limit changed [475mA] -> [100mA]
+[  480.904570] usb: dwc3_gadget_pullup is_on: 0
+[  480.904609] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_PULLUP received
+[  480.904618] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  480.904640] usb: dwc3_gadget_run_stop is_on: 0
+[  480.904685] msm-dwc3 4e00000.ssusb: DWC3_GSI_EVT_BUF_CLEAR
+[  480.904699] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB
+[  480.905176] dwc3 4e00000.dwc3: request 0000000000000000 was not queued to ep0out
+[  480.905272] dwc3 4e00000.dwc3: request 0000000000000000 was not queued to ep0out
+[  480.918661] usb: dwc3_gadget_pullup is_on: 1
+[  481.011960] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_CLEAR_DB
+[  481.011986] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_PULLUP received
+[  481.011994] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  481.012007] usb: dwc3_gadget_run_stop is_on: 1
+[  481.012016] msm-dwc3 4e00000.ssusb: DWC3_GSI_EVT_BUF_SETUP
+[  481.012024] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffe000 length 4096
+[  481.012035] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffd000 length 4096
+[  481.012045] msm-dwc3 4e00000.ssusb: Evt buf 0000000000000000 dma efffc000 length 4096
+[  481.018905] usb: dwc3_gadget_suspend_interrupt
+[  481.018937] dwc3 4e00000.dwc3: dwc3_gadget_suspend_interrupt(): state:0. Ignore SUSPEND.
+[  481.020234] usb_notifier: usb_set_chg_current: charger_name = sec-direct-charger
+[  481.129906] usb: dwc3_gadget_reset_interrupt
+[  481.129948] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  481.129959] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_SET_CURRENT_DRAW_EVENT received
+[  481.130031] usb: dwc3_set_vbus_current : 100mA
+[  481.130080] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=0
+[  481.130120] sec_direct_chg_set_direct_charge: charger_mode is same(Charging-Off)
+[  481.130128] sec_direct_chg_set_switching_charge: charger_mode(Buck-Off->Charging-On)
+[  481.130135] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=1100
+[  481.130142] sm5714-charger sm5714-charger: charger_mode changed [0] -> [4]
+[  481.130405] sm5714-charger sm5714-charger: chg_set_enq4fet: ENQ4FET(1)
+[  481.131143] sm5714-charger sm5714-charger: chg_set_wdt_enable: wdt enable(1)
+[  481.131653] sm5714-charger sm5714-charger: chg_set_wdt_tmr_reset: wdt kick
+[  481.132085] sm5714-charger: sm5714_charger_oper_push_event: event_type=0, enable=0
+[  481.145621] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x01],0x0E[0x08],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  481.145640] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x00],0x16[0xFF],0x17[0x01],0x18[0x07],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  481.145651] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  481.146396] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  481.146413] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  481.166460] msm-dwc3 4e00000.ssusb: msm_dwc3_pwr_irq received
+[  481.166482] msm-dwc3 4e00000.ssusb: dwc3_pwr_event_handler irq_stat=C000C
+[  481.166491] msm-dwc3 4e00000.ssusb: dwc3_pwr_event_handler link state = 0x0004
+[  481.166498] msm-dwc3 4e00000.ssusb: dwc3_pwr_event_handler: unexpected PWR_EVNT, irq_stat=C0000
+[  481.179975] usb: dwc3_gadget_conndone_interrupt (HS)
+[  481.180041] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_CONNDONE_EVENT received
+[  481.246065] usb: dwc3_gadget_reset_interrupt
+[  481.246114] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_NOTIFY_OTG_EVENT received
+[  481.246128] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_SET_CURRENT_DRAW_EVENT received
+[  481.246209] usb: dwc3_set_vbus_current : 100mA
+[  481.292630] usb: dwc3_gadget_conndone_interrupt (HS)
+[  481.292705] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_CONNDONE_EVENT received
+[  481.442849] msm-dwc3 4e00000.ssusb: DWC3_CONTROLLER_SET_CURRENT_DRAW_EVENT received
+[  481.445452] usb: dwc3_set_vbus_current : 475mA
+[  481.445525] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=29
+[  481.445533] sm5714-charger sm5714-charger: charging current changed [100mA] -> [550mA]
+[  481.446700] sm5714-charger sm5714-charger: sm5714_chg_set_property: psp=37
+[  481.446707] sm5714-charger sm5714-charger: input limit changed [100mA] -> [475mA]
+[  481.794846] bt_ioctl: BT_CMD_PWR_CTRL pwr_cntrl: 0
+[  481.794862] bt_ioctl: BT chip state is already: 0 no change
+[  481.794943] bt_ioctl: BT_CMD_PWR_CTRL pwr_cntrl: 1
+[  482.082579] BT_CMD_CHECK_SW_CTRL
+[  482.082595] bt-sw-ctrl-gpio(424) value(1)
+[  482.087666] bt_ioctl: unified Current SOC Version : 40020150
+[  483.564997] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  483.570617] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  483.574277] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=60
+[  483.667493] vaultkeeper: QSEECom_send_cmd done(8168/0x0c000c06/BT)
+[  484.002445] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x60x187461vidNS(1080x2408@60NM) -> 1080x2408x120x187461vidNS(1080x2408@120NM) during active_changed(0) or splash(0)
+[  484.003070] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=120
+[  485.277362] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  485.282718] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  485.283794] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=60
+[  485.290501] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x60x187461vidNS(1080x2408@60NM) -> 1080x2408x120x187461vidNS(1080x2408@120NM) during active_changed(0) or splash(0)
+[  485.297130] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x60x187461vidNS(1080x2408@60NM) -> 1080x2408x120x187461vidNS(1080x2408@120NM) during active_changed(0) or splash(0)
+[  485.298605] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=120
+[  486.160638] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  486.168319] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  486.172485] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=60
+[  488.087277] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x60x187461vidNS(1080x2408@60NM) -> 1080x2408x120x187461vidNS(1080x2408@120NM) during active_changed(0) or splash(0)
+[  488.091727] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x60x187461vidNS(1080x2408@60NM) -> 1080x2408x120x187461vidNS(1080x2408@120NM) during active_changed(0) or splash(0)
+[  488.094900] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=120
+[  489.268193] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  489.269803] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=60
+[  489.694077] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=37
+[  489.789775] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=2
+[  489.789795] sm5714-charger sm5714-charger: chg_set_wdt_tmr_reset: wdt kick
+[  489.791550] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  489.791587] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  489.791616] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  489.792422] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  489.792456] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  489.792905] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1057
+[  489.794077] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  489.794119] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  489.794153] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  489.794936] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  489.794972] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  489.795236] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  489.811476] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  489.811692] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(2375), pd_max charge power(0)
+[  492.182734] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x60x187461vidNS(1080x2408@60NM) -> 1080x2408x120x187461vidNS(1080x2408@120NM) during active_changed(0) or splash(0)
+[  492.183675] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=120
+[  492.843627] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  492.845101] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=60
+[  499.801763] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=37
+[  499.881619] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=2
+[  499.881640] sm5714-charger sm5714-charger: chg_set_wdt_tmr_reset: wdt kick
+[  499.883370] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  499.883413] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  499.883448] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  499.884283] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  499.884319] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  499.884716] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1057
+[  499.885861] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  499.885901] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  499.885934] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  499.886710] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  499.886745] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  499.887012] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  499.896233] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  499.896415] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(2375), pd_max charge power(0)
+[  509.898225] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=37
+[  509.992851] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=2
+[  509.992871] sm5714-charger sm5714-charger: chg_set_wdt_tmr_reset: wdt kick
+[  509.994685] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  509.994730] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  509.994764] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  509.995587] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  509.995623] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  509.996680] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1057
+[  509.997896] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  509.997938] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  509.997971] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  509.998786] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  509.998821] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  509.999076] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  510.012732] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  510.012927] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(2375), pd_max charge power(0)
+[  519.525211] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x60x187461vidNS(1080x2408@60NM) -> 1080x2408x120x187461vidNS(1080x2408@120NM) during active_changed(0) or splash(0)
+[  519.531821] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x60x187461vidNS(1080x2408@60NM) -> 1080x2408x120x187461vidNS(1080x2408@120NM) during active_changed(0) or splash(0)
+[  519.538670] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=120
+[  520.002192] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=37
+[  520.071560] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=2
+[  520.071571] sm5714-charger sm5714-charger: chg_set_wdt_tmr_reset: wdt kick
+[  520.073411] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  520.073436] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  520.073453] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  520.074201] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  520.074219] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  520.074525] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1057
+[  520.075573] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  520.075592] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  520.075606] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  520.076289] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  520.076328] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  520.076544] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  520.085516] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  520.085586] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(2375), pd_max charge power(0)
+[  520.494841] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  520.500908] [SDE_0] dsi_bridge_mode_fixup : DMS: switch mode 1080x2408x120x187461vidNS(1080x2408@120NM) -> 1080x2408x60x187461vidNS(1080x2408@60NM) during active_changed(0) or splash(0)
+[  520.505549] [drm:dsi_display_set_mode] [msm-dsi-info]: mdp_transfer_time=0, hactive=1080, vactive=2408, fps=60
+[  530.080000] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=37
+[  530.149355] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=2
+[  530.149367] sm5714-charger sm5714-charger: chg_set_wdt_tmr_reset: wdt kick
+[  530.150895] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  530.150924] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  530.150944] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  530.151635] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  530.151657] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  530.151988] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1057
+[  530.153061] sm5714-charger: regmap: 0x07[0xFC],0x08[0xBE],0x09[0x7B],0x0A[0xFF],0x0B[0xFF],0x0C[0xFE],0x0D[0x09],0x0E[0x18],0x0F[0x00],0x10[0x00],0x11[0x00],
+[  530.153090] sm5714-charger: regmap: 0x12[0x00],0x13[0x6C],0x14[0x05],0x15[0x0F],0x16[0xFF],0x17[0x01],0x18[0x23],0x19[0x1D],0x1A[0x60],0x1B[0x1A],0x1C[0x0C],
+[  530.153112] sm5714-charger: regmap: 0x1D[0x18],0x1E[0x11],0x1F[0xFF],0x20[0xFF],0x21[0xFF],0x22[0x05],0x23[0x01],0x24[0xFF],0x25[0x40],0x26[0x00],
+[  530.153808] sm5714-charger: regmap: 0x40[0x00],0x41[0x1C],0x42[0x25],0x43[0xFF],0x44[0xFF],0x45[0xFF],0x46[0x98],0x47[0x00],0x48[0xFF],
+[  530.153831] sm5714-charger: regmap: 0x49[0x00],0x4A[0x00],0x4B[0x00],0x4C[0x00],0x4D[0x00],0x4E[0x57],0x4F[0x14],0x50[0x09],
+[  530.154035] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  530.163507] sm5714-charger sm5714-charger: sm5714_chg_get_property: psp=1
+[  530.163633] sec_bat_show_attrs : HV_CHARGER_STATUS(0), max_charger_power(2375), pd_max charge power(0)

@@ -1,0 +1,20 @@
+SM-A236E
+a23xq
+samsung/a23xqnsdxx/a23xq:14/UP1A.231005.007/A236EXXSHEZI1:user/release-keys
+A236EXXSHEZI1
+qcom
+green
+Linux localhost 5.4.254-wonderful-0.9-bbr3-mglru-nomount-KernelSU-Next #1 SMP PREEMPT Fri Nov 27 23:42:58 +07 2026 aarch64 Toybox
+cat: /proc/cmdline: Permission denied
+cgroup_disable=pressure log_buf_len=256K rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off cgroup.memory=nokmem androidboot.hardware=qcom androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=4e00000.dwc3 swiotlb=0 firmware_class.path=/vendor/firmware_mnt/image loop.max_part=7 cgroup.memory=nokmem,nosocket iptable_raw.raw_before_defrag=1 ip6table_raw.raw_before_defrag=1 console=null androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.ulcnt=3  androidboot.bootdevice=4804000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/4804000.ufshc androidboot.serialno=REDACTED androidboot.baseband=msm msm_drm.dsi_display0=A23XQ_TD4375_BS066FBM: msm_drm.lcd_id=5B6220 sec_common_fn.lcd_id=5B6220 androidboot.dtbo_idx=3 androidboot.dtb_idx=0 androidboot.force_normal_boot=1   androidboot.sec_atd.tty=/dev/ttyHS5 nohyp_uart printk.devkmsg=on androidboot.revision=11 androidboot.subpcb=1 androidboot.ap_serial=0xREDACTED common_muic.muic_param_pdic_info=1 common_muic.muic_param_pmic_info=3 pdic_notifier_module.pdic_param_lpcharge=0 sec_mparam.fg_reset=0 androidboot.cm.param.offset=9437632 common_muic.muic_param_afc_mode=0x30 androidboot.debug_level=0x4f4c msm_rtb.enable=0 androidboot.cp_debug_level=0x55FF sec_debug.enable_cp_debug=0 softdog.soft_margin=100 softdog.soft_panic=1 androidboot.cp_reserved_mem=off androidboot.reserve_mem_region=0x0 androidboot.force_upload=0x0 androidboot.upload_offset=9438196 androidboot.boot_recovery=0 androidboot.carrierid.param.offset=9437644 androidboot.carrierid=THL androidboot.sales.param.offset=9437648 androidboot.sales_code=THL sec-battery.sales_code=THL androidboot.prototype.param.offset=9437660 androidboot.im.param.offset=9437232 androidboot.me.param.offset=9437312 androidboot.sn.param.offset=9437392 androidboot.pr.param.offset=9437472 androidboot.sku.param.offset=9437552 androidboot.prodcode.param.offset=9445416 androidboot.windowcolor.param.offset=9445496 androidboot.kg=0x1 androidboot.kg.bit=11  androidboot.kg.ap=REDACTED androidboot.fastbootd=false usb_notify_layer.usb_restrict=0 androidboot.warranty_bit=1 androidboot.wb.hs=30C androidboot.wb.snapQB=CUSTOM androidboot.ucs_mode=0 androidboot.swp_config=0 androidboot.rp=17 androidboot.svb.ver=SVB1.0 androidboot.em.did=REDACTED androidboot.em.model=SM-A236E androidboot.em.status=0x0 androidboot.sb.debug0=0x0,0,0,0 androidboot.em.rdx_dump=false androidboot.bootloader=A236EXXSHEZI1 sec_mparam.charging_mode=0x3000 sec_mparam.pd_disable=0x00 androidboot.pd.param.offset=9445516 sapa=0 androidboot.hdm_status=NONE hdm.status=NONE androidboot.ddr_start_type=1 androidboot.dram_info=01,08,10,8G sec_mparam.factory_mode=0 sec-battery.factory_mode=0 s2mu106_charger.factory_mode=0 sm5714_charger.factory_mode=0 sm5714_fuelgauge.factory_mode=0 sec_mparam.wireless_ic=0x0 androidboot.wc.param.offset=9437228 androidboot.edtbo_offset=9438216 androidboot.hardware.sku=hcesim sec_debug.debug_level=0x4f4c sec_debug.enable=0 sec_debug.enable_user=0 sec_debug.force_upload=0x0 sec_debug.ap_serial=0xREDACTED sec_debug.dump_sink=0x0 sec_debug.reboot_multicmd=0x1 sec_qc_hw_param.revision=11 sec_qc_user_reset.boot_recovery=0
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd41
+CPU revision	: 1
+
+MemTotal:        7619832 kB
+MemFree:          151044 kB
+MemAvailable:    4240000 kB

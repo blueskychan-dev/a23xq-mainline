@@ -1,0 +1,271 @@
+total 0
+lrwxrwxrwx 1 root root 15 2022-09-19 13:14 abl -> /dev/block/sde3
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 apdp -> /dev/block/sde12
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 apnhlos -> /dev/block/sda19
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 bksecapp -> /dev/block/sde8
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 bluetooth -> /dev/block/sde5
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 boot -> /dev/block/sda25
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 bota -> /dev/block/sda14
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 btd -> /dev/block/sde33
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 cache -> /dev/block/sda31
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 cmnlib -> /dev/block/sde10
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 cmnlib64 -> /dev/block/sde11
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 ddr -> /dev/block/sdd1
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 debug -> /dev/block/sda8
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 devcfg -> /dev/block/sde21
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 devinfo -> /dev/block/sde4
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 dip -> /dev/block/sde29
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 dpo -> /dev/block/sde13
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 dqmdbg -> /dev/block/sda18
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 dsp -> /dev/block/sda17
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 dtbo -> /dev/block/sda34
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 efs -> /dev/block/sda6
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 featenabler -> /dev/block/sde27
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 frp -> /dev/block/sda12
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 fsc -> /dev/block/sda3
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 fsg -> /dev/block/sdf1
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 hdm -> /dev/block/sde36
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 hyp -> /dev/block/sde34
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 imagefv -> /dev/block/sde25
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 keydata -> /dev/block/sda21
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 keymaster -> /dev/block/sde9
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 keyrefuge -> /dev/block/sda20
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 keystore -> /dev/block/sda11
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 limits -> /dev/block/sde16
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 limits-cdsp -> /dev/block/sde17
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 logdump -> /dev/block/sde20
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 logfs -> /dev/block/sde19
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 mdtp -> /dev/block/sde7
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 mdtpsecapp -> /dev/block/sde6
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 metadata -> /dev/block/sda23
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 misc -> /dev/block/sda10
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 modem -> /dev/block/sda24
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 modemst1 -> /dev/block/sda1
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 modemst2 -> /dev/block/sda2
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 omr -> /dev/block/sda32
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 optics -> /dev/block/sda30
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 pad -> /dev/block/sde38
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 param -> /dev/block/sda7
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 persist -> /dev/block/sda5
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 persistent -> /dev/block/sda15
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 prism -> /dev/block/sda29
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 questdatafv -> /dev/block/sde28
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 qupfw -> /dev/block/sde24
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 rawdump -> /dev/block/sda13
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 recovery -> /dev/block/sda26
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 rpm -> /dev/block/sde2
+lrwxrwxrwx 1 root root 14 2022-09-19 13:15 sda -> /dev/block/sda
+lrwxrwxrwx 1 root root 14 2022-09-19 13:15 sdb -> /dev/block/sdb
+lrwxrwxrwx 1 root root 14 2022-09-19 13:15 sdc -> /dev/block/sdc
+lrwxrwxrwx 1 root root 14 2022-09-19 13:15 sdd -> /dev/block/sdd
+lrwxrwxrwx 1 root root 14 2022-09-19 13:15 sde -> /dev/block/sde
+lrwxrwxrwx 1 root root 14 2022-09-19 13:15 sdf -> /dev/block/sdf
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 sec_efs -> /dev/block/sda9
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 secdata -> /dev/block/sde30
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 splash -> /dev/block/sde15
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 spu -> /dev/block/sda33
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 spunvm -> /dev/block/sde14
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 ssd -> /dev/block/sda4
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 steady -> /dev/block/sda16
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 storsec -> /dev/block/sde22
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 super -> /dev/block/sda28
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 toolsfv -> /dev/block/sde18
+lrwxrwxrwx 1 root root 15 2022-09-19 13:14 tz -> /dev/block/sde1
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 tz_kg -> /dev/block/sde37
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 tziccc -> /dev/block/sde35
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 uefisecapp -> /dev/block/sde26
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 uefivarstore -> /dev/block/sde31
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 userdata -> /dev/block/sda35
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 vbmeta -> /dev/block/sde23
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 vbmeta_system -> /dev/block/sda22
+lrwxrwxrwx 1 root root 16 2022-09-19 13:14 vendor_boot -> /dev/block/sda27
+lrwxrwxrwx 1 root root 16 2022-09-19 13:15 vk -> /dev/block/sde32
+lrwxrwxrwx 1 root root 15 2022-09-19 13:14 xbl -> /dev/block/sdb1
+lrwxrwxrwx 1 root root 15 2022-09-19 13:15 xbl_config -> /dev/block/sdb2
+
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   7        0     111972 loop0
+   7        8      39508 loop1
+   7       16        784 loop2
+   7       24      43404 loop3
+   7       32      11324 loop4
+   7       40        268 loop5
+   7       48        264 loop6
+   7       56      23704 loop7
+   7       64        268 loop8
+   7       72      11324 loop9
+   7       80       8860 loop10
+   7       88        380 loop11
+   7       96        352 loop12
+   7      104      39508 loop13
+   7      112        784 loop14
+   7      120       1060 loop15
+ 254        0    3145728 zram0
+   8        0  124399616 sda
+   8        1       3072 sda1
+   8        2       3072 sda2
+   8        3          4 sda3
+   8        4          8 sda4
+   8        5      32768 sda5
+   8        6      20480 sda6
+   8        7      10240 sda7
+   8        8      10240 sda8
+   8        9      20480 sda9
+   8       10       1024 sda10
+   8       11        512 sda11
+   8       12        512 sda12
+   8       13      16384 sda13
+   8       14      41360 sda14
+   8       15        512 sda15
+ 259        0       4096 sda16
+ 259        1      65536 sda17
+ 259        2      16384 sda18
+ 259        3      97280 sda19
+ 259        4      16384 sda20
+ 259        5      16384 sda21
+ 259        6         64 sda22
+ 259        7      32768 sda23
+ 259        8     167936 sda24
+ 259        9      98304 sda25
+ 259       10      98304 sda26
+ 259       11      98304 sda27
+ 259       12    8830976 sda28
+ 259       13     868352 sda29
+ 259       14      20480 sda30
+ 259       15     204800 sda31
+ 259       16      51200 sda32
+ 259       17      51200 sda33
+ 259       18       8192 sda34
+ 259       19  113490924 sda35
+   8       16       8192 sdb
+   8       17       4096 sdb1
+   8       18       4052 sdb2
+   8       32       8192 sdc
+   8       33       4096 sdc1
+   8       34       4052 sdc2
+   8       48       4096 sdd
+   8       49       1024 sdd1
+   8       50       3028 sdd2
+   8       64     524288 sde
+   8       65       4096 sde1
+   8       66        512 sde2
+   8       67       4096 sde3
+   8       68          4 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72        384 sde8
+   8       73       4096 sde9
+   8       74       4096 sde10
+   8       75       4096 sde11
+   8       76        256 sde12
+   8       77          4 sde13
+   8       78       8192 sde14
+   8       79      33424 sde15
+ 259       20          4 sde16
+ 259       21          4 sde17
+ 259       22       2048 sde18
+ 259       23       8192 sde19
+ 259       24      65536 sde20
+ 259       25       1024 sde21
+ 259       26        512 sde22
+ 259       27         64 sde23
+ 259       28         80 sde24
+ 259       29      10240 sde25
+ 259       30       2048 sde26
+ 259       31        128 sde27
+ 259       32      16384 sde28
+ 259       33       1024 sde29
+ 259       34         32 sde30
+ 259       35        512 sde31
+ 259       36       2048 sde32
+ 259       37       2048 sde33
+ 259       38       1024 sde34
+ 259       39       2048 sde35
+ 259       40       2048 sde36
+ 259       41       2048 sde37
+ 259       42     304004 sde38
+   8       80       8192 sdf
+   8       81       3072 sdf1
+   8       82       5076 sdf2
+ 253        0    5641228 dm-0
+ 253        1    1643944 dm-1
+ 253        2    1086280 dm-2
+ 253        3      20888 dm-3
+   7      128        716 loop16
+   7      136        268 loop17
+   7      144        268 loop18
+   7      152      30124 loop19
+   7      160      43404 loop20
+   7      168        264 loop21
+   7      176      16764 loop22
+   7      184      11104 loop23
+   7      192       7356 loop24
+   7      200       3380 loop25
+   7      208      22708 loop26
+   7      216       7824 loop27
+   7      224       6520 loop28
+   7      232      33068 loop29
+   7      240       8252 loop30
+   7      248       5576 loop31
+   7      256       8084 loop32
+   7      264      21384 loop33
+   7      272        884 loop34
+   7      280       4356 loop35
+   7      288     111972 loop36
+   7      296      43500 loop37
+   7      304      28300 loop38
+   7      312       2220 loop39
+   7      320        268 loop40
+   7      328        268 loop41
+   7      336       2504 loop42
+   7      344       1168 loop43
+   7      352      13964 loop44
+   7      360      36096 loop45
+   7      368        264 loop46
+ 253        9      35804 dm-9
+ 253       10       1144 dm-10
+ 253       11        256 dm-11
+ 253       12        252 dm-12
+ 253       13      28068 dm-13
+ 253       14      13840 dm-14
+ 253       15      21204 dm-15
+ 253       16       8008 dm-16
+ 253       17        864 dm-17
+ 253       19       5520 dm-19
+ 253       20       8176 dm-20
+ 253       21       6456 dm-21
+ 253       22      43148 dm-22
+ 253       24       4308 dm-24
+ 253       26      22520 dm-26
+ 253       27      16620 dm-27
+ 253       31       7748 dm-31
+ 253       33      32796 dm-33
+ 253       34       3340 dm-34
+ 253       36       7284 dm-36
+ 253       40      11004 dm-40
+ 253       41      29876 dm-41
+ 253       46  113490924 dm-46
+
+boot 100663296
+recovery 100663296
+vendor_boot 100663296
+dtbo 8388608
+vbmeta 65536
