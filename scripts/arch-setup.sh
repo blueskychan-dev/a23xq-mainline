@@ -97,8 +97,68 @@ session  optional pam_systemd.so
 -session optional pam_gnome_keyring.so auto_start
 EOF
 
+# phoc waits for its logind session to become active: tty7 must be the foreground VT.
+sed -i '/^ExecStart=\/usr\/bin\/phosh-session/i ExecStartPre=+/usr/bin/chvt 7' /etc/systemd/system/phosh.service
+# Phosh handles the power key itself; logind would power off on a short press.
+mkdir -p /etc/systemd/logind.conf.d
+printf '[Login]\nHandlePowerKey=ignore\nHandlePowerKeyLongPress=poweroff\n' > /etc/systemd/logind.conf.d/10-a23xq.conf
+
+# Qualcomm remote services: rmtfs serves RAM copies of the modem partitions
+# (/var/lib/rmtfs/modem_fs{1,2,g,c}, never the real ones: no -P), tqftpserv the
+# modem firmware files. Both built from linux-msm sources (see PLAN.md).
+mkdir -p /etc/systemd/system/rmtfs.service.d
+printf '[Service]\nExecStart=\nExecStart=/usr/bin/rmtfs -r -s -o /var/lib/rmtfs -v\n' > /etc/systemd/system/rmtfs.service.d/a23xq.conf
+
+# Dual SIM (DSDS): ModemManager handles one SIM and keeps re-creating the modem
+# when both slots are active. Power slot 2 off (runtime only) before it starts.
+cat > /usr/local/bin/a23xq-sim-slot2-off <<'EOF'
+#!/bin/sh
+for i in $(seq 1 60); do
+	qmicli -d qrtr://0 --uim-get-card-status >/dev/null 2>&1 && break
+	sleep 1
+done
+qmicli -d qrtr://0 --uim-sim-power-off=2 || true
+EOF
+chmod +x /usr/local/bin/a23xq-sim-slot2-off
+mkdir -p /etc/systemd/system/ModemManager.service.d
+printf '[Service]\nExecStartPre=-/usr/local/bin/a23xq-sim-slot2-off\n' > /etc/systemd/system/ModemManager.service.d/a23xq-sim.conf
+
+# Factory BT/WiFi addresses: from Samsung efs (/bluetooth/bt_addr,
+# /wifi/.mac.info), stored on the device only as /etc/a23xq/macs
+# (BT=xx:..  WIFI=xx:..). Without a BD address the WCN3988 stays unconfigured.
+cat > /usr/local/bin/a23xq-bt-addr <<'EOF'
+#!/bin/sh
+. /etc/a23xq/macs
+for i in $(seq 1 30); do btmgmt info 2>/dev/null | grep -q hci0 && break; sleep 1; done
+btmgmt --index 0 public-addr "$BT"
+EOF
+chmod +x /usr/local/bin/a23xq-bt-addr
+cat > /etc/systemd/system/a23xq-bt-addr.service <<'EOF'
+[Unit]
+Description=Set the Bluetooth public address (a23xq)
+Before=bluetooth.service
+After=sys-subsystem-bluetooth-devices-hci0.device
+ConditionPathExists=/etc/a23xq/macs
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/a23xq-bt-addr
+
+[Install]
+WantedBy=bluetooth.service
+EOF
+if [ -f /etc/a23xq/macs ]; then
+	. /etc/a23xq/macs
+	printf '[Match]\nDriver=ath10k_snoc\n\n[Link]\nMACAddressPolicy=none\nMACAddress=%s\n' "$WIFI" \
+		> /etc/systemd/network/10-a23xq-wlan.link
+fi
+printf '[device]\nwifi.scan-rand-mac-address=no\n\n[connection]\nwifi.cloned-mac-address=preserve\n' \
+	> /etc/NetworkManager/conf.d/20-a23xq-mac.conf
+
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo 2>/dev/null || true
+
 systemctl enable sshd systemd-networkd NetworkManager ModemManager bluetooth phosh \
-	serial-getty@ttyGS0 >/dev/null 2>&1
+	serial-getty@ttyGS0 rmtfs tqftpserv a23xq-bt-addr systemd-timesyncd >/dev/null 2>&1
 systemctl set-default graphical.target >/dev/null
 systemctl disable systemd-networkd-wait-online >/dev/null 2>&1 || true
 echo "arch-setup: done"
