@@ -105,7 +105,7 @@ printf '[Login]\nHandlePowerKey=ignore\nHandlePowerKeyLongPress=poweroff\n' > /e
 
 # Qualcomm remote services: rmtfs serves RAM copies of the modem partitions
 # (/var/lib/rmtfs/modem_fs{1,2,g,c}, never the real ones: no -P), tqftpserv the
-# modem firmware files. Both built from linux-msm sources (see PLAN.md).
+# modem firmware files. Both built from linux-msm sources (github.com/linux-msm).
 mkdir -p /etc/systemd/system/rmtfs.service.d
 printf '[Service]\nExecStart=\nExecStart=/usr/bin/rmtfs -r -s -o /var/lib/rmtfs -v\n' > /etc/systemd/system/rmtfs.service.d/a23xq.conf
 

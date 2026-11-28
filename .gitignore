@@ -5,3 +5,16 @@ shim/*.o
 shim/*.elf
 shim/*.bin
 tools/
+
+# Local notes, rules and agent files: never published
+PLAN.md
+AGENTS.md
+**/AGENTS.md
+CLAUDE.md
+**/CLAUDE.md
+RULES.md
+rules.md
+rule.md
+**/[Rr][Uu][Ll][Ee]*.md
+.claude/
+.agents/
