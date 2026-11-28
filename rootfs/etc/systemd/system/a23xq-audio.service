@@ -1,0 +1,13 @@
+[Unit]
+Description=Bring up audio (a23xq)
+After=systemd-modules-load.service systemd-udev-settle.service
+Before=sound.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/a23xq-audio-up
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target
