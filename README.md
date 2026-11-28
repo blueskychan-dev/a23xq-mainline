@@ -61,7 +61,6 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Flashlight | SM5714 flash LED driver missing |
 | Fingerprint | Not planned |
 | kexec | Hangs the phone |
-| UEFI | Planned (Mu-Silicium style, packaged as a boot image) |
 
 ## Repo layout
 
@@ -92,4 +91,4 @@ Firmware is **not** in this repo. It comes from your own phone (`scripts/pull-fi
 - TUI flasher / installer
 - Fedora, Void and NixOS rootfs with the same kernel
 - Camera, sensors and GPS
-- UEFI (boot generic ARM64 ISOs)
+- UEFI (separate project, a Mu-Silicium device port): boots generic ARM64 ISOs, and would replace the dtb-swap shim
