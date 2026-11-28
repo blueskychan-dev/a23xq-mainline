@@ -122,6 +122,9 @@ EOF
 chmod +x /usr/local/bin/a23xq-sim-slot2-off
 mkdir -p /etc/systemd/system/ModemManager.service.d
 printf '[Service]\nExecStartPre=-/usr/local/bin/a23xq-sim-slot2-off\n' > /etc/systemd/system/ModemManager.service.d/a23xq-sim.conf
+# After resume ModemManager re-probes all modems and doesn't find the QRTR one
+# again; keep it across suspend instead.
+printf '[Service]\nExecStart=\nExecStart=/usr/bin/ModemManager --test-quick-suspend-resume\n' > /etc/systemd/system/ModemManager.service.d/a23xq-suspend.conf
 
 # Factory BT/WiFi addresses: from Samsung efs (/bluetooth/bt_addr,
 # /wifi/.mac.info), stored on the device only as /etc/a23xq/macs
