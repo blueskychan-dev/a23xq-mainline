@@ -1,0 +1,23 @@
+#!/bin/sh
+# Route in-call audio while ModemManager has a call up (dialing, ringing out,
+# active or held); tear it down when the last call ends.
+state=off
+check() {
+	if mmcli -m any --voice-list-calls 2>/dev/null |
+		grep -qE '\((dialing|ringing-out|active|held)\)'; then
+		want=on
+	else
+		want=off
+	fi
+	[ $want = $state ] && return
+	echo "call audio $want"
+	a23xq-voice $want
+	state=$want
+}
+check
+dbus-monitor --system "type='signal',sender='org.freedesktop.ModemManager1'" 2>/dev/null |
+while read -r l; do
+	case $l in
+	*member=StateChanged*|*member=CallAdded*|*member=CallDeleted*|*member=InterfacesRemoved*) check ;;
+	esac
+done

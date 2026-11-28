@@ -1,0 +1,25 @@
+#!/usr/bin/python3 -I
+# Open the hostless voice PCM (VoiceMMode1) in both directions, start it and hold it
+# until SIGTERM (what q6voiced does). Opening starts the DSP voice session.
+import ctypes, signal, sys, time
+a = ctypes.CDLL("libasound.so.2")
+a.snd_strerror.restype = ctypes.c_char_p
+dev = (sys.argv[1] if len(sys.argv) > 1 else "hw:0,4").encode()
+pcms = []
+for stream in (0, 1):  # playback, capture
+    h = ctypes.c_void_p()
+    r = a.snd_pcm_open(ctypes.byref(h), dev, stream, 0)
+    if r < 0: sys.exit(f"open {stream}: {a.snd_strerror(r).decode()}")
+    r = a.snd_pcm_set_params(h, 2, 3, 1, 8000, 1, 500000)  # S16_LE, RW_INTERLEAVED, mono, 8k
+    if r < 0: sys.exit(f"params {stream}: {r}")
+    # never stop on "underrun": nothing is ever written to this hostless PCM
+    sw = ctypes.c_void_p(); a.snd_pcm_sw_params_malloc(ctypes.byref(sw))
+    a.snd_pcm_sw_params_current(h, sw)
+    b = ctypes.c_ulong(); a.snd_pcm_sw_params_get_boundary(sw, ctypes.byref(b))
+    a.snd_pcm_sw_params_set_stop_threshold(h, sw, b)
+    a.snd_pcm_sw_params(h, sw)
+    r = a.snd_pcm_start(h)
+    print(f"stream {stream} start: {r}", flush=True)
+    pcms.append(h)
+signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+while True: time.sleep(3600)

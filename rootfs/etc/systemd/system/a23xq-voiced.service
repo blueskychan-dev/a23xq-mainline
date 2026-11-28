@@ -1,0 +1,12 @@
+[Unit]
+Description=In-call audio routing (a23xq)
+After=ModemManager.service a23xq-audio.service
+Wants=ModemManager.service
+
+[Service]
+ExecStart=/usr/local/bin/a23xq-voiced
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

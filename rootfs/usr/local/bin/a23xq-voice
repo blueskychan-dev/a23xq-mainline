@@ -1,0 +1,49 @@
+#!/bin/sh
+# a23xq-voice on [speaker|earpiece] | off : route a running call through the
+# ADSP voice path (VoiceMMode1, like Android). Called by a23xq-voiced.
+A="amixer -q -D hw:0 cset"
+P=VoiceMMode1
+DEV=$(aplay -l | sed -n "s/^card 0: .*device \([0-9]*\): $P .*/\1/p")
+OUT=${2:-$(cat /run/a23xq-voice-out 2>/dev/null || echo earpiece)}
+[ $OUT = speaker ] && RX=PRI_MI2S_RX || RX=RX_CODEC_DMA_RX_0
+# No ACDB calibration: the echo-cancelling TX topologies output silence.
+TXTOPO=${TXTOPO:-69488}	# VSS_IVOCPROC_TOPOLOGY_ID_NONE
+stop() {
+	[ -f /run/voice-hold.pid ] && kill $(cat /run/voice-hold.pid) 2>/dev/null
+	rm -f /run/voice-hold.pid
+	for r in PRI_MI2S_RX RX_CODEC_DMA_RX_0; do $A name="$r Voice Mixer $P" 0; done
+	$A name="$P Capture Mixer TX_CODEC_DMA_TX_3" 0
+}
+case "$1" in
+on)
+	stop; sleep 0.3
+	$A name="$P TX Topology" $TXTOPO
+	$A name='TX DEC0 MUX' SWR_MIC
+	$A name='TX SMIC MUX0' SWR_MIC0
+	$A name='TX_AIF1_CAP Mixer DEC0' 1
+	$A name='TX_DEC0 Volume' 102
+	$A name='ADC1_MIXER Switch' 1
+	$A name='ADC1 Switch' 1
+	if [ $OUT = earpiece ]; then
+		$A name='RX_MACRO RX0 MUX' AIF1_PB
+		$A name='RX INT0_1 MIX1 INP0' RX0
+		$A name='RX INT0 DEM MUX' CLSH_DSM_OUT
+		$A name='RX_EAR Mode Switch' 1
+		$A name='RX HPH Mode' CLS_H_NORMAL
+		$A name='RDAC3_MUX' RX1
+		$A name='EAR_RDAC Switch' 1
+	fi
+	$A name="$RX Voice Mixer $P" 1
+	$A name="$P Capture Mixer TX_CODEC_DMA_TX_3" 1
+	setsid /usr/local/bin/a23xq-voice-hold hw:0,$DEV > /run/voice-hold.log 2>&1 &
+	echo $! > /run/voice-hold.pid
+	sleep 1; echo "voice: hw:0,$DEV -> $RX"; cat /run/voice-hold.log ;;
+off)
+	stop ;;
+speaker|earpiece)
+	# switch output; re-route if a call is up
+	echo "$1" > /run/a23xq-voice-out
+	[ -f /run/voice-hold.pid ] && exec "$0" on "$1" ;;
+*)
+	echo "usage: $0 on [speaker|earpiece] | off | speaker | earpiece" >&2; exit 1 ;;
+esac
