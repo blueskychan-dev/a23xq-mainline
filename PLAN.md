@@ -57,12 +57,18 @@ generic ARM64 Linux ISOs. Windows is a curiosity only (see below).
 - [x] Goal: graphical session (GPU-composited Phosh)
 
 ### 4. Distros
-- [ ] postmarketOS device package first (Phosh or Plasma Mobile)
+- [ ] postmarketOS device package (local only, not upstreamed: pmOS does not accept AI-assisted contributions)
+- [ ] Distro-neutral support layer (firmware, UCM, a23xq-* services) + a TUI installer/flasher
 - [~] Arch Linux ARM + Phosh done (sda35:/arch, scripts/arch-setup.sh); Fedora aarch64, Void aarch64 rootfs using the same kernel and dtb
 - [ ] NixOS: same kernel and dtb in a flake/module (fits ~/Development/nixos-config)
 
 ### 5. Extras (hardest, may never be complete)
-- [~] Wi-Fi/BT done (ath10k-snoc, WCN3988, factory addresses from efs); audio in progress; sensors are behind the ADSP SSC (needs hexagonrpcd/libssc)
+- [x] Wi-Fi/BT (ath10k-snoc, WCN3988, factory addresses from efs)
+- [~] Audio (branch a23xq-audio): speaker (TAS2562 on i2c10) and main mic through PipeWire with UCM2 (ucm/); headphones, earpiece, headset mic untested; mic gain low; SoundWire runtime PM forced on as a workaround
+- [~] Suspend: s2idle wakes after ~0.6 s (RTC is the only wakeup source seen); needs a PM_DEBUG kernel
+- [x] Vibrator (gpio-vibrator, GPIO100); clock kept across reboots by a saved RTC offset (the PMIC RTC can't be set)
+- [ ] Flashlight (SM5714 flash LED)
+- [ ] Sensors: behind the ADSP SSC (needs hexagonrpcd/libssc)
 - [~] Modem: registers on LTE, SMS/QMI via ModemManager, IPA v4.11 data path connects (traffic untested: no data plan); calls need audio
 - [ ] Cameras
 
@@ -73,8 +79,8 @@ generic ARM64 Linux ISOs. Windows is a curiosity only (see below).
   Project, edk2-msm, the WOA phone projects.
 - From UEFI: GRUB or systemd-boot -> generic ARM64 Linux ISOs from USB-C or UFS.
   UEFI passes the device tree. ISOs only boot properly once mainline supports the board (phase 2-3).
-- Windows on Arm: no Qualcomm drivers for SM6375 (UFS, USB, display, GPU),
-  so at best a basic screen without storage or USB. Not a goal.
+- Windows on Arm: no Qualcomm drivers for SM6375 (UFS, USB, display, GPU).
+  Experiment only, after UEFI works: GOP framebuffer first, own drivers in test-signing mode.
 
 ## Safety
 
@@ -101,3 +107,4 @@ generic ARM64 Linux ISOs. Windows is a curiosity only (see below).
 - 2026-11-28: userdata (sda35) wiped and formatted ext4 LABEL=a23root (Android data gone; factory reset in recovery to get Android back). Alpine 3.24.4 installed offline (scripts/apk-fetch.sh + scripts/alpine-setup.sh). initramfs switches root after a 3 s button window. SSH root@172.16.42.1 (key only). Linux reboot works (19 s). Phase 2 rootfs goal done.
 - 2026-11-28: Arch Linux ARM + Phosh installed in sda35:/arch (Alpine kept at the partition root as rescue; /.a23root selects). Helper agents drafted touch (Synaptics TouchComm SPI), GPU (A619) + display (MDSS/DSI + BOE BS066FBM panel), SM5714 battery/charger, WiFi/BT/modem DT; merged on a23xq (display stage on a23xq-display). kexec test hung the phone (kexec not usable yet). Firmware must be pulled from the phone (scripts/pull-firmware.sh).
 - 2026-11-28: Arch + Phosh is the daily root. Fixed on the way: IPA v4.11 (modem crashed every 10 s without it, taking WiFi down), A619_holi catalog used full-GMU funcs (SoC reset on first GPU open), GPI SPI segments over 64k (touch ROMBOOT download), BT UART alias + BT_HCIUART_QCA, refgen turned off as unused (panel blinking), dispcc sleep/xo branch halt checks (dispcc/MDSS failed to probe), Adreno SMMU compatible (per-process page tables), touch retry after the panel's TDDI reset. Firmware-loading drivers are modules (load after switch_root). Flashing is dd to sda25 over SSH. Known-good images: out/boot-known-good.img (pre-mainline-rootfs), out/boot-known-good-display.img (current).
+- 2026-11-28 (evening): kernel sources published to github.com/blueskychan-dev/linux-a23xq (branches a23xq, a23xq-display, a23xq-audio). Audio: LPI pinctrl, VA macro without NPL clock, I2C10 pin function fix (qup14) at 400 kHz, sm8250 card for a23xq, UCM2 config; speaker + mic work in PipeWire. Charger poll moved to the freezable workqueue (suspend). Vibrator added. Clock restored at boot from a saved RTC offset (a23xq-rtc-* units). GNOME Settings/Software, Flathub, Firefox (mobile-config-firefox) installed. Current image: out/boot-audio.img.
