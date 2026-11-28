@@ -1,0 +1,36 @@
+#!/usr/bin/python3 -I
+# Plasma Mobile 6.8 task switcher QML declares functions like
+#   function f(index: int, duration = 1): void
+# Qt 6.12 rejects type annotations combined with default parameters
+# ("Type annotations on default parameters are not supported"), so the task
+# switcher never loads. Drop the annotations from such functions.
+import re, sys, glob
+DIRS = ["/usr/share/kwin/effects/mobiletaskswitcher", "/usr/share/plasma/shells/org.kde.plasma.mobileshell"]
+def split_top(params):
+    out, depth, cur = [], 0, ""
+    for ch in params:                       # split on top-level commas
+        depth += ch in "([{"; depth -= ch in ")]}"
+        if ch == "," and depth == 0: out.append(cur); cur = ""
+        else: cur += ch
+    return out + [cur]
+
+def patch(s):
+    res, i = [], 0
+    for m in re.finditer(r"function\s+\w+\s*\(", s):
+        if m.start() < i: continue
+        j, depth = m.end(), 1                # find the matching ")"
+        while depth and j < len(s):
+            depth += s[j] == "("; depth -= s[j] == ")"; j += 1
+        params = s[m.end():j - 1]
+        if "=" not in params: continue
+        new = ",".join(re.sub(r"^(\s*\w+)\s*:\s*[\w.]+", r"\1", q) for q in split_top(params))
+        rest = re.match(r"\s*:\s*[\w.]+(?=\s*\{)", s[j:])  # return annotation
+        res.append(s[i:m.end()] + new + ")"); i = j + (rest.end() if rest else 0)
+    return "".join(res) + s[i:]
+
+n = 0
+for d in DIRS:
+    for f in glob.glob(d + "/**/*.qml", recursive=True):
+        s = open(f).read(); t = patch(s)
+        if t != s: open(f, "w").write(t); n += 1; print("patched", f)
+sys.exit(0)

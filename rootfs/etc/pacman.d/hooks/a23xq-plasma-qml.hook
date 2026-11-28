@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = plasma-mobile
+
+[Action]
+Description = Patching Plasma Mobile QML for Qt 6.12 (a23xq)...
+When = PostTransaction
+Exec = /usr/local/bin/a23xq-plasma-qml-fix

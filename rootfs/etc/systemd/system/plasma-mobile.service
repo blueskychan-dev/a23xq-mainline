@@ -1,0 +1,27 @@
+[Unit]
+Description=Plasma Mobile shell
+Wants=dbus.socket
+After=dbus.socket systemd-user-sessions.service systemd-logind.service
+
+[Service]
+Environment=XDG_SESSION_TYPE=wayland XDG_SESSION_DESKTOP=KDE XDG_CURRENT_DESKTOP=KDE
+Type=simple
+ExecStartPre=+/usr/bin/chvt 7
+ExecStart=/usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasmamobile
+User=alarm
+WorkingDirectory=~
+PAMName=phosh
+TTYPath=/dev/tty7
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+UtmpIdentifier=tty7
+UtmpMode=user
+Restart=always
+RestartSec=5s
+
+[Install]
+Alias=display-manager.service
