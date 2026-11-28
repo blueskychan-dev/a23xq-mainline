@@ -27,7 +27,7 @@ pull_fs() { # name dev fstype
 echo "== pulling small firmware partitions"
 pull_fs modem sda24 vfat
 pull_fs apnhlos sda19 vfat
-pull_fs bluetooth sde5 vfat
+# bluetooth (sde5) is blank (0xff) on this unit; BT firmware comes from vendor/modem instead
 pull_fs dsp sda17 ext4
 
 echo "== pulling super (vendor) — ~8.4 GB"
@@ -36,11 +36,16 @@ if [ ! -e $S/vendor/.done ]; then
 	T=$(mktemp -d)
 	nix shell nixpkgs#android-tools -c lpunpack -p vendor $S/super.img "$T"
 	mkdir -p $S/vendor
-	if nix shell nixpkgs#erofs-utils -c dump.erofs "$T/vendor.img" >/dev/null 2>&1; then
-		nix shell nixpkgs#erofs-utils -c fsck.erofs --extract=$S/vendor "$T/vendor.img" >/dev/null
-	else
-		nix shell nixpkgs#e2fsprogs -c debugfs -R "rdump /firmware $S/vendor" "$T/vendor.img" >/dev/null 2>&1
-	fi
+	# vendor is f2fs on this unit (no userspace extractor): list inodes with a
+	# dry-run fsck and dump the files we need one by one (dump.f2fs -> ./lost_found).
+	nix shell nixpkgs#f2fs-tools -c fsck.f2fs --dry-run -t "$T/vendor.img" > "$T/tree.txt" 2>&1 || true
+	for f in td4375_a23xq_boe.bin td4375_a23xq_tianma.bin apbtfw11.tlv apnv11.bin apnv11.b71 \
+		 crbtfw21.tlv crnv21.bin crnv21.b71; do
+		ino=$(grep -m1 -- "-- $f <ino" "$T/tree.txt" | sed 's/.*<ino = \(0x[0-9a-f]*\)>.*/\1/')
+		[ -n "$ino" ] || { echo "  WARN: $f not in vendor"; continue; }
+		(cd "$T" && echo y | nix shell nixpkgs#f2fs-tools -c dump.f2fs -i $ino vendor.img >/dev/null 2>&1)
+		cp "$T/lost_found/$f" $S/vendor/
+	done
 	rm -rf "$T"
 	touch $S/vendor/.done
 fi
@@ -57,16 +62,19 @@ squash() { # name -> $D/name.mbn
 	[ -n "$mdt" ] || { echo "  WARN: $1.mdt not found"; return; }
 	$SQ "$D/$1.mbn" "$mdt" && echo "  $1.mbn"
 }
-squash modem; squash adsp; squash cdsp; squash a615_zap
+squash modem; squash adsp; squash cdsp; squash a615_zap; squash ipa_fws
 for f in wlanmdsp.mbn modemr.jsn adspr.jsn adsps.jsn adspua.jsn cdspr.jsn; do
 	p=$(findf $f); [ -n "$p" ] && cp "$p" $D/ && echo "  $f"
 done
 mp=$(find $S -type d -name modem_pr | head -n1); [ -n "$mp" ] && cp -r "$mp" $D/ && echo "  modem_pr/"
+# GPU GMU firmware for A619 (not in linux-firmware); taken from the early firmware backup
+mkdir -p $F/qcom && cp backup/firmware/a619_gmu.bin $F/qcom/ && echo "  qcom/a619_gmu.bin"
 # GPU microcode (also in linux-firmware)
 p=$(findf a630_sqe.fw); [ -n "$p" ] && mkdir -p $F/qcom && cp "$p" $F/qcom/ && echo "  a630_sqe.fw"
 # Bluetooth NVM + rampatch (WCN3988)
-for f in apnv11.bin apbtfw11.tlv; do p=$(findf $f); [ -n "$p" ] && cp "$p" $F/qca/samsung/a23xq/ && echo "  qca/samsung/a23xq/$f"; done
+for f in apnv11.bin apnv11.b71 apbtfw11.tlv; do p=$(findf $f); [ -n "$p" ] && cp "$p" $F/qca/samsung/a23xq/ && echo "  qca/samsung/a23xq/$f"; done
 # Touch firmware (flashless TD4375: downloaded at every power-on)
+for f in td4375_a23xq_tianma.bin; do p=$(findf $f); [ -n "$p" ] && cp "$p" $F/; done
 p=$(findf td4375_a23xq_boe.bin); [ -n "$p" ] && cp "$p" $F/ && echo "  td4375_a23xq_boe.bin"
 # WiFi board files: all candidates; the right one is picked after ath10k reports its board id
 mkdir -p out/firmware/bdwlan && find $S -type f -name 'bdwlan*' -exec cp {} out/firmware/bdwlan/ \;

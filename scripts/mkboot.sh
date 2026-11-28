@@ -44,6 +44,14 @@ IMAGE=$BUILD/arch/arm64/boot/Image
 DTB=$BUILD/arch/arm64/boot/dts/qcom/sm6375-samsung-a23xq.dtb
 [ "$IMAGE" -nt "$OUT/initramfs.cpio" ] || { echo "kernel build failed"; exit 1; }
 
+# Drivers that request firmware at probe are modules: they must load after
+# switch_root, when /lib/firmware exists. Install them into the rootfs (/usr/lib/modules).
+MODOUT=${MODOUT:-$OUT/modules}
+rm -rf "$MODOUT"
+nix shell "${NIXPKGS[@]}" -c bash -c "cd '$SRC' && source ../build-a23xq.env && kmake O='$BUILD' modules 2>&1 | grep -E 'error|warning: ' ; kmake O='$BUILD' INSTALL_MOD_PATH='$PROJ/$MODOUT' INSTALL_MOD_STRIP=1 DEPMOD=true modules_install >/dev/null"
+rm -f "$MODOUT"/lib/modules/*/build
+echo "  modules: $(find "$MODOUT" -name '*.ko*' | wc -l) in $MODOUT"
+
 echo "== shim payload"
 nix shell nixpkgs#llvmPackages.clang-unwrapped nixpkgs#lld nixpkgs#llvmPackages.bintools-unwrapped -c bash -c "
 	clang --target=aarch64-none-elf -c shim/shim.S -o '$OUT/shim.o' &&
