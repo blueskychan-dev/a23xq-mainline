@@ -59,8 +59,8 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | USB host / USB-C headphones | USB role switching not done yet |
 | Wired headset (analog) | Untested |
 | Flashlight | SM5714 flash LED driver missing |
-| Fingerprint | Not planned |
-| kexec | Hangs the phone |
+| Fingerprint | Very hard: the sensor (Goodix GW36T3) is owned by TrustZone and only Samsung's closed fingerprint app can read it; skipped for now |
+| kexec | Hangs the phone. Only needed for a Linux boot menu (petitboot style); UEFI + GRUB would cover that |
 
 ## Repo layout
 
