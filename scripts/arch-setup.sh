@@ -41,7 +41,7 @@ ConfigureWithoutCarrier=yes
 
 [DHCPServer]
 PoolOffset=2
-PoolSize=1
+PoolSize=20
 EmitDNS=no
 EmitRouter=no
 EOF
