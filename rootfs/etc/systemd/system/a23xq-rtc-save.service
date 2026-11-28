@@ -1,0 +1,6 @@
+[Unit]
+Description=Save the RTC offset when the clock is synchronized (a23xq)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/a23xq-rtc-offset save

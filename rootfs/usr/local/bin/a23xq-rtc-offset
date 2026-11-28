@@ -1,0 +1,18 @@
+#!/bin/sh
+# The PMIC RTC keeps counting while the phone is off but can't be set from
+# Linux (it reads ~1970). Keep "real time - RTC" in a file:
+#   save:    when the clock is NTP-synchronized, store the offset
+#   restore: at boot, set the clock to RTC + offset (before the network)
+F=/var/lib/a23xq/rtc-offset
+rtc=$(cat /sys/class/rtc/rtc0/since_epoch 2>/dev/null) || exit 0
+case "$1" in
+save)
+	[ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" = yes ] || exit 0
+	mkdir -p "${F%/*}"
+	echo $(( $(date +%s) - rtc )) > "$F.tmp" && mv "$F.tmp" "$F"
+	;;
+restore)
+	[ -s "$F" ] || exit 0
+	date -s "@$(( rtc + $(cat "$F") ))" >/dev/null
+	;;
+esac

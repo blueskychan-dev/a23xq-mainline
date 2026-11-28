@@ -1,0 +1,9 @@
+[Unit]
+Description=Save the RTC offset periodically (a23xq)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=30min
+
+[Install]
+WantedBy=timers.target

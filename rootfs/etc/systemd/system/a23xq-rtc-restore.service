@@ -1,0 +1,13 @@
+[Unit]
+Description=Set the clock from the RTC plus the saved offset (a23xq)
+DefaultDependencies=no
+After=local-fs.target
+Before=time-set.target sysinit.target systemd-timesyncd.service
+Wants=time-set.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/a23xq-rtc-offset restore
+
+[Install]
+WantedBy=sysinit.target
