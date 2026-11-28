@@ -113,7 +113,7 @@ printf '[Service]\nExecStart=\nExecStart=/usr/bin/rmtfs -r -s -o /var/lib/rmtfs 
 # when both slots are on. a23xq-sim (rootfs/) powers only the chosen slot and
 # binds the modem's primary session to it before ModemManager starts.
 mkdir -p /etc/systemd/system/ModemManager.service.d
-printf '[Service]\nExecStartPre=-/usr/local/bin/a23xq-sim --boot\n' > /etc/systemd/system/ModemManager.service.d/a23xq-sim.conf
+printf '[Service]\nExecStartPre=-/usr/local/bin/a23xq-sim --boot\nExecStartPre=-/usr/local/bin/a23xq-gnss-setup\n' > /etc/systemd/system/ModemManager.service.d/a23xq-sim.conf
 # After resume ModemManager re-probes all modems and doesn't find the QRTR one
 # again; keep it across suspend instead.
 printf '[Service]\nExecStart=\nExecStart=/usr/bin/ModemManager --test-quick-suspend-resume\n' > /etc/systemd/system/ModemManager.service.d/a23xq-suspend.conf

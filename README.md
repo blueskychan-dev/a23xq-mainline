@@ -47,6 +47,7 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Second microphone | 🟡 | Untested |
 | Battery life in suspend | 🟡 | Not yet measured overnight; incoming call wake from suspend still to test |
 | Echo cancellation in calls | 🟡 | Off: the ECNS topologies need Android's ACDB calibration and output silence without it |
+| GPS | 🟡 | Modem GNSS through ModemManager and geoclue (the engine lock is cleared at boot); first fix outdoors not tested yet |
 | Dual SIM | 🟡 | One SIM at a time: switch with the "SIM" quick setting in Plasma Mobile or `a23xq-sim 1\|2` (ModemManager can't run both at once) |
 
 ## Not working yet
@@ -55,7 +56,6 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 |---|---|
 | Cameras | CAMSS for SM6375 plus sensor drivers needed |
 | Sensors | Accelerometer, proximity and light sensors sit behind the ADSP sensor core (needs libssc / hexagonrpcd) |
-| GPS | Not started |
 | USB host / USB-C headphones | USB role switching not done yet |
 | Wired headset (analog) | Untested |
 | Flashlight | SM5714 flash LED driver missing |
