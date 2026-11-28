@@ -28,6 +28,19 @@ def patch(s):
         res.append(s[i:m.end()] + new + ")"); i = j + (rest.end() if rest else 0)
     return "".join(res) + s[i:]
 
+# Lock screen: any key event (the power or volume key waking the phone)
+# switched to "keyboard mode" and opened the virtual keyboard over the PIN
+# pad. Only keys that type something should.
+LOCK = "/usr/share/plasma/shells/org.kde.plasma.mobileshell/contents/lockscreen/LockScreen.qml"
+OLD = "Keys.onPressed: (event) => {\n"
+NEW = OLD + "        if (!event.text || event.text.length === 0) return; // a23xq\n"
+try:
+    s = open(LOCK).read()
+    if OLD in s and "// a23xq" not in s:
+        open(LOCK, "w").write(s.replace(OLD, NEW, 1)); print("patched", LOCK)
+except OSError:
+    pass
+
 n = 0
 for d in DIRS:
     for f in glob.glob(d + "/**/*.qml", recursive=True):
