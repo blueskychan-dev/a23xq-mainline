@@ -47,23 +47,23 @@ generic ARM64 Linux ISOs. Windows is a curiosity only (see below).
 ### 2. Core hardware
 - [~] UFS storage (read-only verified 2026-11-28: HS-G3 rate B, 1 lane, all 6 LUNs + GPT), USB (dwc3) gadget works; host mode TODO
 - [ ] CPU frequency (cpufreq-hw), thermal, regulators (RPMh)
-- [ ] Power key and volume keys, battery/charger, fuel gauge
+- [x] Power key and volume keys, battery/charger, fuel gauge (SM5714)
 - [x] Goal: boots a real rootfs from UFS or USB (2026-11-28: Alpine 3.24 on userdata, sda35, LABEL=a23root)
 
 ### 3. Display, touch, GPU
-- [ ] DPU/DSI display path; panel driver for this unit's panel, written from the Samsung timings
-- [ ] Touchscreen driver (match the controller from phase 0)
-- [ ] Adreno 619 via the upstream msm DRM driver + zap shader firmware
-- [ ] Goal: graphical session
+- [x] DPU/DSI display path; BOE BS066FBM panel driver (branch a23xq-display), 1080x2408@120
+- [x] Touchscreen: Synaptics TouchComm SPI (TD4375 TDDI, host-downloaded firmware)
+- [x] Adreno 619 via the upstream msm DRM driver + zap shader firmware (FD619, GLES 3.2)
+- [x] Goal: graphical session (GPU-composited Phosh)
 
 ### 4. Distros
 - [ ] postmarketOS device package first (Phosh or Plasma Mobile)
-- [ ] Arch Linux ARM, Fedora aarch64, Void aarch64 rootfs using the same kernel and dtb
+- [~] Arch Linux ARM + Phosh done (sda35:/arch, scripts/arch-setup.sh); Fedora aarch64, Void aarch64 rootfs using the same kernel and dtb
 - [ ] NixOS: same kernel and dtb in a flake/module (fits ~/Development/nixos-config)
 
 ### 5. Extras (hardest, may never be complete)
-- [ ] Wi-Fi/BT (ath10k/ath11k-snoc + firmware), audio, sensors
-- [ ] Modem: data and calls (remoteproc, qrtr, rmtfs, ModemManager)
+- [~] Wi-Fi/BT done (ath10k-snoc, WCN3988, factory addresses from efs); audio in progress; sensors are behind the ADSP SSC (needs hexagonrpcd/libssc)
+- [~] Modem: registers on LTE, SMS/QMI via ModemManager, IPA v4.11 data path connects (traffic untested: no data plan); calls need audio
 - [ ] Cameras
 
 ## UEFI
@@ -100,3 +100,4 @@ generic ARM64 Linux ISOs. Windows is a curiosity only (see below).
 - 2026-11-28: UFS works on mainline: new qcom,sm6375-qmp-ufs-phy (= SC7280 tables, verified register-by-register against downstream yupik no-G4, 1 lane, no MULTI_LANE_CTRL1) + ufshc/phy nodes. KM8L9001JM 128 GB, HS-G3 rate B. dtbo reads back identical to the Android backup. Devices forced read-only by /init.
 - 2026-11-28: userdata (sda35) wiped and formatted ext4 LABEL=a23root (Android data gone; factory reset in recovery to get Android back). Alpine 3.24.4 installed offline (scripts/apk-fetch.sh + scripts/alpine-setup.sh). initramfs switches root after a 3 s button window. SSH root@172.16.42.1 (key only). Linux reboot works (19 s). Phase 2 rootfs goal done.
 - 2026-11-28: Arch Linux ARM + Phosh installed in sda35:/arch (Alpine kept at the partition root as rescue; /.a23root selects). Helper agents drafted touch (Synaptics TouchComm SPI), GPU (A619) + display (MDSS/DSI + BOE BS066FBM panel), SM5714 battery/charger, WiFi/BT/modem DT; merged on a23xq (display stage on a23xq-display). kexec test hung the phone (kexec not usable yet). Firmware must be pulled from the phone (scripts/pull-firmware.sh).
+- 2026-11-28: Arch + Phosh is the daily root. Fixed on the way: IPA v4.11 (modem crashed every 10 s without it, taking WiFi down), A619_holi catalog used full-GMU funcs (SoC reset on first GPU open), GPI SPI segments over 64k (touch ROMBOOT download), BT UART alias + BT_HCIUART_QCA, refgen turned off as unused (panel blinking), dispcc sleep/xo branch halt checks (dispcc/MDSS failed to probe), Adreno SMMU compatible (per-process page tables), touch retry after the panel's TDDI reset. Firmware-loading drivers are modules (load after switch_root). Flashing is dd to sda25 over SSH. Known-good images: out/boot-known-good.img (pre-mainline-rootfs), out/boot-known-good-display.img (current).
