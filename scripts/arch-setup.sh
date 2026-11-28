@@ -110,18 +110,10 @@ mkdir -p /etc/systemd/system/rmtfs.service.d
 printf '[Service]\nExecStart=\nExecStart=/usr/bin/rmtfs -r -s -o /var/lib/rmtfs -v\n' > /etc/systemd/system/rmtfs.service.d/a23xq.conf
 
 # Dual SIM (DSDS): ModemManager handles one SIM and keeps re-creating the modem
-# when both slots are active. Power slot 2 off (runtime only) before it starts.
-cat > /usr/local/bin/a23xq-sim-slot2-off <<'EOF'
-#!/bin/sh
-for i in $(seq 1 60); do
-	qmicli -d qrtr://0 --uim-get-card-status >/dev/null 2>&1 && break
-	sleep 1
-done
-qmicli -d qrtr://0 --uim-sim-power-off=2 || true
-EOF
-chmod +x /usr/local/bin/a23xq-sim-slot2-off
+# when both slots are on. a23xq-sim (rootfs/) powers only the chosen slot and
+# binds the modem's primary session to it before ModemManager starts.
 mkdir -p /etc/systemd/system/ModemManager.service.d
-printf '[Service]\nExecStartPre=-/usr/local/bin/a23xq-sim-slot2-off\n' > /etc/systemd/system/ModemManager.service.d/a23xq-sim.conf
+printf '[Service]\nExecStartPre=-/usr/local/bin/a23xq-sim --boot\n' > /etc/systemd/system/ModemManager.service.d/a23xq-sim.conf
 # After resume ModemManager re-probes all modems and doesn't find the QRTR one
 # again; keep it across suspend instead.
 printf '[Service]\nExecStart=\nExecStart=/usr/bin/ModemManager --test-quick-suspend-resume\n' > /etc/systemd/system/ModemManager.service.d/a23xq-suspend.conf

@@ -134,6 +134,8 @@ Then:
 - **Services:** enable `a23xq-audio`, `a23xq-voiced` and `a23xq-rtc-*`. For the shell,
   use `systemctl enable plasma-mobile` or `phosh`; `a23xq-shell plasma|phosh` switches
   between them.
+- **Dual SIM:** `a23xq-sim 1|2` switches the active SIM. In Plasma Mobile, add the
+  "SIM" tile in Settings → Quick Settings.
 - Change the `alarm` password: `passwd alarm`.
 
 ## Later updates

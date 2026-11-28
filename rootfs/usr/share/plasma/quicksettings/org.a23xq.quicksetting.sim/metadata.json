@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "KPackage/GenericQML",
+    "KPlugin": {
+        "Description": "Switch the active SIM slot (Galaxy A23 5G)",
+        "Icon": "network-mobile",
+        "Id": "org.a23xq.quicksetting.sim",
+        "License": "GPL",
+        "Name": "SIM"
+    }
+}

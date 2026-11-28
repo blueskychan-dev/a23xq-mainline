@@ -1,0 +1,54 @@
+#!/bin/sh
+# Dual SIM switcher. The modem is dual-standby, but ModemManager handles one
+# SIM per modem and keeps re-creating it when both slots are on, so only one
+# slot is powered at a time and the modem's primary session is bound to it.
+#
+#   a23xq-sim          print the active slot (1 or 2)
+#   a23xq-sim 1|2      switch (restarts ModemManager, ~30 s without network)
+#   a23xq-sim --boot   apply the saved slot (ModemManager ExecStartPre)
+CONF=/etc/a23xq/sim-slot
+Q="qmicli -d qrtr://0"
+
+saved() { case $(cat $CONF 2>/dev/null) in 2) echo 2 ;; *) echo 1 ;; esac; }
+
+usim_aid() { # AID of the USIM application on slot $1
+	$Q --uim-get-card-status 2>/dev/null | awk -v want="Slot [$1]:" '
+		$0 == want { f = 1; next }
+		/^Slot \[/ { f = 0 }
+		f && /Application type:.*usim/ { u = 1 }
+		f && u && /Application ID:/ { getline; gsub(/[ \t]/, ""); print; exit }'
+}
+
+apply() { # bind the primary session to slot $1, power the other one off
+	n=$1 o=$((3 - $1)) a=
+	for i in $(seq 1 60); do $Q --uim-get-card-status >/dev/null 2>&1 && break; sleep 1; done
+	$Q --uim-sim-power-on=$n >/dev/null 2>&1
+	for i in $(seq 1 20); do a=$(usim_aid $n); [ -n "$a" ] && break; sleep 1; done
+	[ -n "$a" ] || { echo "a23xq-sim: no SIM in slot $n" >&2; return 1; }
+	$Q --uim-change-provisioning-session="session-type=primary-gw-provisioning,activate=yes,slot=$n,aid=$a" >/dev/null 2>&1
+	$Q --uim-sim-power-off=$o >/dev/null 2>&1
+	return 0
+}
+
+case "$1" in
+"")
+	saved ;;
+--boot)
+	apply "$(saved)" || apply $((3 - $(saved))) || true ;;
+1|2)
+	[ "$(id -u)" = 0 ] || exec sudo -n "$0" "$1"
+	old=$(saved)
+	mkdir -p /etc/a23xq
+	systemctl stop ModemManager
+	if apply "$1"; then
+		echo "$1" > $CONF
+		r=0
+	else
+		apply "$old"
+		r=1
+	fi
+	systemctl start ModemManager
+	exit $r ;;
+*)
+	echo "usage: a23xq-sim [1|2|--boot]" >&2; exit 2 ;;
+esac

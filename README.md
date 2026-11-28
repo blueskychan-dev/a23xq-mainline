@@ -47,7 +47,7 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Second microphone | 🟡 | Untested |
 | Battery life in suspend | 🟡 | Not yet measured overnight; incoming call wake from suspend still to test |
 | Echo cancellation in calls | 🟡 | Off: the ECNS topologies need Android's ACDB calibration and output silence without it |
-| Dual SIM | 🟡 | Only slot 1 is used (slot 2 is powered off for ModemManager) |
+| Dual SIM | 🟡 | One SIM at a time: switch with the "SIM" quick setting in Plasma Mobile or `a23xq-sim 1\|2` (ModemManager can't run both at once) |
 
 ## Not working yet
 

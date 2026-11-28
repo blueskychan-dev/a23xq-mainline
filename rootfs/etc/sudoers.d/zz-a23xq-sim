@@ -1,0 +1,1 @@
+%wheel ALL=(root) NOPASSWD: /usr/local/bin/a23xq-sim 1, /usr/local/bin/a23xq-sim 2
