@@ -1,6 +1,8 @@
 # Sensors behind the ADSP sensor core (SSC): accelerometer, gyro, magnetometer.
 # There is no proximity or light chip in the SSC on this phone.
 # hexagonrpcd-adsp-sensorspd.service (rootfs/etc/systemd/system) serves the DSP.
+# The SSC reports no mount matrix; X and Y are flipped relative to the screen.
 ACTION=="remove", GOTO="a23xq_ssc_end"
 SUBSYSTEM=="misc", KERNEL=="fastrpc-adsp*", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel"
+SUBSYSTEM=="misc", KERNEL=="fastrpc-adsp*", ENV{ACCEL_MOUNT_MATRIX}="-1, 0, 0; 0, -1, 0; 0, 0, 1"
 LABEL="a23xq_ssc_end"
