@@ -128,6 +128,9 @@ Then:
 - **Firmware:** run `scripts/pull-firmware.sh` from the PC. It reads your phone's own
   Android firmware partitions and builds the `/lib/firmware` tree. Copy that tree to the
   phone.
+- **Sensors:** build and install the packages in `packages/` (see its README). Copy
+  `out/hexagonfs/` (made by `pull-firmware.sh`) to `/`, and enable
+  `hexagonrpcd-adsp-sensorspd` and `iio-sensor-proxy`.
 - **Factory MACs (optional):** put the Wi-Fi and Bluetooth factory addresses in
   `/etc/a23xq/macs` as `BT=..` and `WIFI=..`. They come from the efs backup. Keep this
   file on the phone, never in git.

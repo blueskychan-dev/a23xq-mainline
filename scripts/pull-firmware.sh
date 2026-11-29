@@ -8,6 +8,7 @@
 #   bluetooth sde5  (vfat)  -> /vendor/bt_firmware      (apbtfw*.tlv, apnv*.bin)
 #   dsp       sda17 (ext4)  -> /vendor/dsp
 #   super     sda28 (dynamic partitions) -> vendor image -> /vendor/firmware (touch fw, ...)
+#   persist   sda5  (ext4)  -> /mnt/vendor/persist      (sensors/registry only)
 set -eu
 cd "$(dirname "$0")/.."
 PHONE=${PHONE:-root@172.16.42.1}
@@ -30,6 +31,13 @@ pull_fs apnhlos sda19 vfat
 # bluetooth (sde5) is blank (0xff) on this unit; BT firmware comes from vendor/modem instead
 pull_fs dsp sda17 ext4
 
+echo "== pulling the sensor registry from persist (read-only)"
+if [ ! -e $S/persist/.done ]; then
+	mkdir -p $S/persist
+	ssh "${SSHO[@]}" "$PHONE" "set -e; m=\$(mktemp -d); mount -t ext4 -o ro,noload /dev/sda5 \$m; tar -C \$m -cf - sensors/registry; umount \$m; rmdir \$m" | tar -C $S/persist -xf -
+	touch $S/persist/.done
+fi
+
 echo "== pulling super (vendor) — ~8.4 GB"
 if [ ! -e $S/vendor/.done ]; then
 	[ -s $S/super.img ] || ssh "${SSHO[@]}" "$PHONE" "dd if=/dev/sda28 bs=4M 2>/dev/null" > $S/super.img
@@ -40,7 +48,7 @@ if [ ! -e $S/vendor/.done ]; then
 	# dry-run fsck and dump the files we need one by one (dump.f2fs -> ./lost_found).
 	nix shell nixpkgs#f2fs-tools -c fsck.f2fs --dry-run -t "$T/vendor.img" > "$T/tree.txt" 2>&1 || true
 	for f in td4375_a23xq_boe.bin td4375_a23xq_tianma.bin apbtfw11.tlv apnv11.bin apnv11.b71 \
-		 crbtfw21.tlv crnv21.bin crnv21.b71; do
+		 crbtfw21.tlv crnv21.bin crnv21.b71 sns_reg_config; do
 		ino=$(grep -m1 -- "-- $f <ino" "$T/tree.txt" | sed 's/.*<ino = \(0x[0-9a-f]*\)>.*/\1/')
 		[ -n "$ino" ] || { echo "  WARN: $f not in vendor"; continue; }
 		(cd "$T" && echo y | nix shell nixpkgs#f2fs-tools -c dump.f2fs -i $ino vendor.img >/dev/null 2>&1)
@@ -80,3 +88,23 @@ p=$(findf td4375_a23xq_boe.bin); [ -n "$p" ] && cp "$p" $F/ && echo "  td4375_a2
 mkdir -p out/firmware/bdwlan && find $S -type f -name 'bdwlan*' -exec cp {} out/firmware/bdwlan/ \;
 echo "  bdwlan candidates: $(ls out/firmware/bdwlan | wc -l)"
 du -sh out/firmware
+
+# Sensor core (SSC) files served to the ADSP by hexagonrpcd, installed to /usr/share/qcom.
+# No sensors/config JSON on purpose: with configs the DSP rebuilds the registry and
+# crashes when the (read-only) write fails. The registry from persist is complete.
+# The DSP picks configs by hw_platform and the Samsung board revision, which mainline
+# doesn't expose, so they are provided as plain files (REV = androidboot.revision).
+echo "== building out/hexagonfs"
+H=out/hexagonfs/usr/share/qcom/sm6375/Samsung/a23xq
+rm -rf out/hexagonfs && mkdir -p $H/dsp $H/sensors $H/socinfo $H/ssc_core
+cp -r $S/dsp/adsp $H/dsp/
+cp -r $S/persist/sensors/registry/registry $H/sensors/registry
+cp $S/persist/sensors/registry/sns_reg_version $H/sensors/
+cp $S/vendor/sns_reg_config $H/sensors/sns_reg.conf
+printf '%s\n' Snapdragon > $H/socinfo/family; printf '%s\n' SM6375 > $H/socinfo/machine
+printf '%s\n' 1.0 > $H/socinfo/revision; printf '%s\n' 507 > $H/socinfo/soc_id
+printf '%s\n' MTP > $H/socinfo/hw_platform; printf '%s\n' Unknown > $H/socinfo/platform_subtype
+printf '%s\n' 0 > $H/socinfo/platform_subtype_id; printf '%s\n' 65536 > $H/socinfo/platform_version
+printf '%s\n' "${REV:-11}" > $H/ssc_core/ssc_hw_rev
+chmod -R a+rX out/hexagonfs
+echo "  registry: $(ls $H/sensors/registry | wc -l) entries"

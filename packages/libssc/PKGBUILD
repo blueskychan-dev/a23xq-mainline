@@ -1,0 +1,13 @@
+pkgname=libssc
+pkgver=0.4.4
+pkgrel=1
+pkgdesc="Library to access Qualcomm Snapdragon Sensor Core sensors"
+arch=(aarch64)
+url=https://codeberg.org/DylanVanAssche/libssc
+license=(GPL-3.0-or-later)
+depends=(glib2 libqmi protobuf-c)
+makedepends=(meson protobuf gobject-introspection)
+source=($pkgname-$pkgver.tar.gz::https://codeberg.org/DylanVanAssche/libssc/archive/v$pkgver.tar.gz)
+sha256sums=(SKIP)
+build() { arch-meson libssc build; meson compile -C build; }
+package() { meson install -C build --destdir "$pkgdir"; }

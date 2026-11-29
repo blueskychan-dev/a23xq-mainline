@@ -48,6 +48,7 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Battery life in suspend | 🟡 | Not yet measured overnight; incoming call wake from suspend still to test |
 | Echo cancellation in calls | 🟡 | Off: the ECNS topologies need Android's ACDB calibration and output silence without it |
 | GPS | 🟡 | Modem GNSS through ModemManager and geoclue (the engine lock is cleared at boot); first fix outdoors not tested yet |
+| Sensors | 🟡 | Accelerometer, gyroscope and magnetometer through the ADSP sensor core (hexagonrpcd + libssc + iio-sensor-proxy, see `packages/`). Auto-rotate not yet tested by hand. There is no proximity or light sensor chip (Android uses the touchscreen for proximity) |
 | Dual SIM | 🟡 | One SIM at a time: switch with the "SIM" quick setting in Plasma Mobile or `a23xq-sim 1\|2` (ModemManager can't run both at once) |
 
 ## Not working yet
@@ -55,7 +56,6 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Area | Notes |
 |---|---|
 | Cameras | CAMSS for SM6375 plus sensor drivers needed |
-| Sensors | Accelerometer, proximity and light sensors sit behind the ADSP sensor core (needs libssc / hexagonrpcd) |
 | USB host / USB-C headphones | USB role switching not done yet |
 | Wired headset (analog) | Untested |
 | Flashlight | SM5714 flash LED driver missing |
@@ -75,6 +75,7 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | `scripts/arch-setup.sh` | Sets up an Arch Linux ARM rootfs for the phone |
 | `rootfs/` | Files installed into the rootfs: systemd units, `a23xq-*` helpers, WirePlumber config |
 | `ucm/` | ALSA UCM2 config for the sound card |
+| `packages/` | Arch PKGBUILDs for the sensor stack |
 | `docs/` | Hardware survey, stock device tree, boot logs (device identifiers redacted) |
 
 Firmware is **not** in this repo. It comes from your own phone (`scripts/pull-firmware.sh`).
@@ -90,5 +91,5 @@ Firmware is **not** in this repo. It comes from your own phone (`scripts/pull-fi
 
 - TUI flasher / installer
 - Fedora, Void and NixOS rootfs with the same kernel
-- Camera, sensors and GPS
+- Camera
 - UEFI (separate project, a Mu-Silicium device port): boots generic ARM64 ISOs, and would replace the dtb-swap shim

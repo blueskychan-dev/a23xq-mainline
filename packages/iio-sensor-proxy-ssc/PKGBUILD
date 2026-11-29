@@ -1,0 +1,20 @@
+pkgname=iio-sensor-proxy-ssc
+_name=iio-sensor-proxy
+pkgver=3.9
+pkgrel=1
+pkgdesc="IIO sensors to D-Bus proxy, with Qualcomm SSC support"
+arch=(aarch64)
+url=https://gitlab.freedesktop.org/hadess/iio-sensor-proxy
+license=(GPL-3.0-or-later)
+depends=(libgudev polkit libssc)
+makedepends=(meson)
+provides=(iio-sensor-proxy)
+conflicts=(iio-sensor-proxy)
+source=($_name-$pkgver.tar.gz::https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/archive/$pkgver/$_name-$pkgver.tar.gz)
+sha256sums=(SKIP)
+build() {
+	arch-meson $_name-$pkgver build -Dssc-support=enabled -Dgtk-tests=false \
+		-Dsystemdsystemunitdir=/usr/lib/systemd/system -Dudevrulesdir=/usr/lib/udev/rules.d
+	meson compile -C build
+}
+package() { meson install -C build --destdir "$pkgdir"; }

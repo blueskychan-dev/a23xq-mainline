@@ -1,0 +1,6 @@
+# Sensors behind the ADSP sensor core (SSC): accelerometer, gyro, magnetometer.
+# There is no proximity or light chip in the SSC on this phone.
+# hexagonrpcd-adsp-sensorspd.service (rootfs/etc/systemd/system) serves the DSP.
+ACTION=="remove", GOTO="a23xq_ssc_end"
+SUBSYSTEM=="misc", KERNEL=="fastrpc-adsp*", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel"
+LABEL="a23xq_ssc_end"

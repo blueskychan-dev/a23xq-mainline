@@ -1,0 +1,21 @@
+pkgname=hexagonrpcd
+pkgver=0.5.0
+pkgrel=3
+pkgdesc="FastRPC daemon serving files to Qualcomm Hexagon DSPs (sensors)"
+arch=(aarch64)
+url=https://github.com/linux-msm/hexagonrpc
+license=(GPL-3.0-or-later)
+depends=(glibc)
+makedepends=(meson json-c)
+optdepends=('json-c: sscregistrygen')
+source=($pkgname-$pkgver.tar.gz::https://github.com/linux-msm/hexagonrpc/archive/refs/tags/v$pkgver.tar.gz
+	0001-samsung-sensor-files.patch)
+sha256sums=(SKIP SKIP)
+prepare() { patch -d hexagonrpc-$pkgver -p1 < 0001-samsung-sensor-files.patch; }
+build() { arch-meson hexagonrpc-$pkgver build; meson compile -C build; }
+package() {
+	meson install -C build --destdir "$pkgdir"
+	install -dm755 "$pkgdir"/usr/lib/sysusers.d "$pkgdir"/usr/lib/udev/rules.d
+	echo 'u fastrpc - "FastRPC" /var/lib/fastrpc' > "$pkgdir"/usr/lib/sysusers.d/fastrpc.conf
+	echo 'SUBSYSTEM=="misc", KERNEL=="fastrpc-*", OWNER="fastrpc", GROUP="fastrpc", MODE="0600"' > "$pkgdir"/usr/lib/udev/rules.d/10-fastrpc.rules
+}

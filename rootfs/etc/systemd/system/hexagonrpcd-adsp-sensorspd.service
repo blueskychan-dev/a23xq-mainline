@@ -1,0 +1,19 @@
+# a23xq: replaces the packaged unit.
+# - Waits for the ADSP FastRPC node instead of skipping when it is not there yet.
+# - Keeps running across suspend: the packaged unit stops it for suspend and
+#   nothing starts it again, so sensors would be gone after the first sleep.
+[Unit]
+Description=FastRPC file server for the ADSP sensor core (a23xq)
+After=systemd-udevd.service
+Before=iio-sensor-proxy.service
+
+[Service]
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do [ -c /dev/fastrpc-adsp ] && exit 0; sleep 1; done; exit 1'
+ExecStart=/usr/bin/hexagonrpcd -f /dev/fastrpc-adsp -d adsp -s
+Restart=always
+RestartSec=3
+User=fastrpc
+Group=fastrpc
+
+[Install]
+WantedBy=multi-user.target
