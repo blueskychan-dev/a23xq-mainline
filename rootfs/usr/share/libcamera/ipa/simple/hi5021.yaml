@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: CC0-1.0
+# SK Hynix HI5021 (a23xq rear camera), libcamera software ISP.
+# Black level measured on a dark frame: 64 at 10 bits = 4096 at 16 bits.
+%YAML 1.1
+---
+version: 1
+algorithms:
+  - BlackLevel:
+      blackLevel: 4096
+  - Awb:
+  - Adjust:
+  - Agc:
+...
