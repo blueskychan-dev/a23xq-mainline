@@ -1,0 +1,2 @@
+# libcamera (software ISP) allocates frame buffers from the system dma-buf heap.
+SUBSYSTEM=="dma_heap", KERNEL=="system", GROUP="video", MODE="0660"

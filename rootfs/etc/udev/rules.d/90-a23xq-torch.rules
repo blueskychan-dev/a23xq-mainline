@@ -1,0 +1,2 @@
+# Let the Plasma Mobile / Phosh flashlight toggle (running as the user) switch the torch.
+ACTION=="add", SUBSYSTEM=="leds", KERNEL=="*:torch", RUN+="/bin/chmod 0666 /sys%p/brightness"
