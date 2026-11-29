@@ -12,6 +12,11 @@
 #define PMK8350_SID 6
 
 #include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/sound/qcom,q6asm.h>
+#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
+#include <dt-bindings/sound/qcom,q6voice.h>
 #include "sm6375.dtsi"
 #include "pm6125.dtsi"
 #include "pmk8350.dtsi"
@@ -42,6 +47,29 @@
 		      <0x1 0x80000000 0x1 0x00000000>;
 	};
 
+	/*
+	 * Charging limits for the SM5714 charger. The stock kernel uses
+	 * battery,chg_float_voltage = 4420 mV for a new battery and steps it
+	 * down with the cycle count (battery,age_data: 4400/4380/4360/4310 mV);
+	 * the stock kernel on this unit was running at the last step (BATREG
+	 * 0x20 = 4310 mV in the stock dmesg), so that is used. 550 mA is the
+	 * stock charge current for a USB port (cable-info current_group_12),
+	 * 250 mA the final top-off current (full_check_current_2nd).
+	 */
+	battery: battery {
+		compatible = "simple-battery";
+		device-chemistry = "lithium-ion";
+		voltage-max-design-microvolt = <4420000>;
+		constant-charge-voltage-max-microvolt = <4310000>;
+		constant-charge-current-max-microamp = <550000>;
+		charge-term-current-microamp = <250000>;
+	};
+
+	aliases {
+		/* qcom_geni_serial needs an alias to pick a port (BT HS-UART) */
+		serial1 = &uart1;
+	};
+
 	chosen {
 		#address-cells = <2>;
 		#size-cells = <2>;
@@ -58,11 +86,23 @@
 			stride = <(1080 * 4)>;
 			format = "a8r8g8b8";
 
-			/* Keep the display running: no panel driver yet */
+			/*
+			 * Keep the bootloader-initialized display running until
+			 * the MDSS driver takes over (and removes this device),
+			 * holding VDDCX so that rpmpd's sync_state doesn't drop it
+			 * under the running MDP/DSI.
+			 */
+			power-domains = <&rpmpd SM6375_VDDCX>;
+			required-opps = <&rpmpd_opp_nom>;
+
 			clocks = <&gcc GCC_DISP_AHB_CLK>,
 				 <&gcc GCC_DISP_HF_AXI_CLK>,
 				 <&gcc GCC_DISP_THROTTLE_CORE_CLK>,
 				 <&gcc GCC_DISP_GPLL0_DIV_CLK_SRC>;
+
+			vddi-supply = <&pm6125_l13>;
+			vsp-supply = <&lcd_vsp>;
+			vsn-supply = <&lcd_vsn>;
 		};
 	};
 
@@ -81,6 +121,312 @@
 			linux,can-disable;
 			wakeup-source;
 		};
+	};
+
+	/*
+	 * Bit-banged I2C to the S2MPB03 camera PMIC (stock i2c@30: i2c-gpio on
+	 * GPIO48/49, 2 us delay, s2mpb03_pmic@56). The LDO voltages are the
+	 * fixed values of the stock regulator nodes; the comments list the stock
+	 * cam-sensor consumers.
+	 */
+	i2c-cam {
+		compatible = "i2c-gpio";
+		sda-gpios = <&tlmm 48 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+		scl-gpios = <&tlmm 49 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+		i2c-gpio,delay-us = <2>;
+
+		pinctrl-0 = <&cam_pmic_i2c_default>;
+		pinctrl-names = "default";
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		pmic@56 {
+			compatible = "samsung,s2mpb03";
+			reg = <0x56>;
+
+			regulators {
+				/* Rear wide (cam-sensor@0) cam_vdig */
+				vreg_cam_l1: ldo1 {
+					regulator-name = "cam_s2mpb03_l1";
+					regulator-min-microvolt = <1050000>;
+					regulator-max-microvolt = <1050000>;
+				};
+
+				/* Front (cam-sensor@1/@13) cam_vdig */
+				vreg_cam_l2: ldo2 {
+					regulator-name = "cam_s2mpb03_l2";
+					regulator-min-microvolt = <1200000>;
+					regulator-max-microvolt = <1200000>;
+				};
+
+				/* cam_vio of every camera module */
+				vreg_cam_l3: ldo3 {
+					regulator-name = "cam_s2mpb03_l3";
+					regulator-min-microvolt = <1800000>;
+					regulator-max-microvolt = <1800000>;
+				};
+
+				/* Rear ultra wide (cam-sensor@2) cam_vdig */
+				vreg_cam_l4: ldo4 {
+					regulator-name = "cam_s2mpb03_l4";
+					regulator-min-microvolt = <1200000>;
+					regulator-max-microvolt = <1200000>;
+				};
+
+				/* Rear wide cam_vana */
+				vreg_cam_l5: ldo5 {
+					regulator-name = "cam_s2mpb03_l5";
+					regulator-min-microvolt = <2800000>;
+					regulator-max-microvolt = <2800000>;
+				};
+
+				/* Front cam_vana */
+				vreg_cam_l6: ldo6 {
+					regulator-name = "cam_s2mpb03_l6";
+					regulator-min-microvolt = <2800000>;
+					regulator-max-microvolt = <2800000>;
+				};
+
+				/* Rear wide cam_vaf (AF actuator) */
+				vreg_cam_l7: ldo7 {
+					regulator-name = "cam_s2mpb03_l7";
+					regulator-min-microvolt = <2800000>;
+					regulator-max-microvolt = <2800000>;
+				};
+			};
+		};
+	};
+
+	/*
+	 * WCD9370 headphone/earpiece/mic codec, from the stock wcd937x-codec
+	 * node (bolero-cdc). Supplies: cdc-vdd-rxtx and cdc-vddpx = L9A,
+	 * cdc-vdd-buck = L14A (all 1.8 V requests in stock); the stock
+	 * cdc-vdd-mic-bias-supply is empty, the micbiases are generated
+	 * internally. Reset is GPIO83 (wcd937x_reset_active drives it high).
+	 */
+	wcd937x: audio-codec {
+		compatible = "qcom,wcd9370-codec";
+
+		pinctrl-0 = <&wcd_reset_default>;
+		pinctrl-names = "default";
+
+		reset-gpios = <&tlmm 83 GPIO_ACTIVE_LOW>;
+
+		vdd-buck-supply = <&pm6125_l14>;
+		vdd-rxtx-supply = <&pm6125_l9>;
+		vdd-px-supply = <&pm6125_l9>;
+
+		/* qcom,cdc-micbias1/2/3-mv = 1800/2800/1800 */
+		qcom,micbias1-microvolt = <1800000>;
+		qcom,micbias2-microvolt = <2800000>;
+		qcom,micbias3-microvolt = <1800000>;
+		/* Required by the binding, WCD9370 has no MIC BIAS4 */
+		qcom,micbias4-microvolt = <1800000>;
+
+		/*
+		 * Stock mbhc-button-thres, first cell of each pair (the second
+		 * one is only used by the factory kernel), in mV.
+		 */
+		qcom,mbhc-buttons-vthreshold-microvolt = <13000 88000 138000 225000
+							  450000 620000 620000 620000>;
+
+		/*
+		 * The stock sound node has no qcom,msm-mbhc-hs-mic-max/min-
+		 * threshold-mv, so the Samsung wcd-mbhc-adc.c defaults apply:
+		 * 1700 mV (headset) and 641 mV (headphone), both given for a
+		 * 2800 mV MBHC bias, which is MIC BIAS2 here.
+		 */
+		qcom,mbhc-headset-vthreshold-microvolt = <1700000>;
+		qcom,mbhc-headphone-vthreshold-microvolt = <641000>;
+
+		/*
+		 * qcom,msm-mbhc-hphl-swh = <1> and qcom,msm-mbhc-gnd-swh = <1>
+		 * in stock: both jack switches are normally open, which is
+		 * the binding default (no *-normally-closed properties).
+		 */
+
+		qcom,rx-device = <&wcd937x_rx>;
+		qcom,tx-device = <&wcd937x_tx>;
+
+		#sound-dai-cells = <1>;
+	};
+
+	/*
+	 * Topology from the stock holi-asoc-snd node and the stock
+	 * mixer_paths: the speaker is the TAS256x on primary MI2S (LPI I2S1),
+	 * the earpiece (EAR) and the headset jack are on the WCD937x, behind
+	 * the RX macro (RX_CODEC_DMA_RX_0). The three analog mics go through
+	 * the WCD937x ADCs, the TX SoundWire master in the VA macro and the TX
+	 * macro decimators (TX_CODEC_DMA_TX_3): main mic AMIC1/ADC1, headset
+	 * mic AMIC2/ADC2 (INP2), second mic AMIC3/ADC2 (INP3).
+	 */
+	sound {
+		compatible = "samsung,a23xq-sndcard";
+		model = "Samsung-A23-5G";
+
+		pinctrl-0 = <&lpass_i2s1_active>;
+		pinctrl-names = "default";
+
+		/* Stock qcom,audio-routing, with the mainline widget names */
+		audio-routing = "AMIC1", "MIC BIAS1",
+				"AMIC2", "MIC BIAS2",
+				"AMIC3", "MIC BIAS3",
+				"IN1_HPHL", "HPHL_OUT",
+				"IN2_HPHR", "HPHR_OUT",
+				"TX SWR_INPUT0", "ADC1_OUTPUT",
+				"TX SWR_INPUT4", "ADC2_OUTPUT";
+
+		mm1-dai-link {
+			link-name = "MultiMedia1";
+
+			cpu {
+				sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA1>;
+			};
+		};
+
+		mm2-dai-link {
+			link-name = "MultiMedia2";
+
+			cpu {
+				sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA2>;
+			};
+		};
+
+		mm3-dai-link {
+			link-name = "MultiMedia3";
+
+			cpu {
+				sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA3>;
+			};
+		};
+
+		voice-dai-link {
+			link-name = "CS-Voice";
+
+			cpu {
+				sound-dai = <&q6voicedai CS_VOICE>;
+			};
+		};
+
+		voicemmode1-dai-link {
+			link-name = "VoiceMMode1";
+
+			cpu {
+				sound-dai = <&q6voicedai VOICEMMODE1>;
+			};
+		};
+
+		speaker-dai-link {
+			link-name = "Speaker Playback";
+
+			cpu {
+				sound-dai = <&q6afedai PRIMARY_MI2S_RX>;
+			};
+
+			platform {
+				sound-dai = <&q6routing>;
+			};
+
+			codec {
+				sound-dai = <&speaker_amp>;
+			};
+		};
+
+		wcd-playback-dai-link {
+			link-name = "WCD Playback";
+
+			cpu {
+				sound-dai = <&q6afedai RX_CODEC_DMA_RX_0>;
+			};
+
+			platform {
+				sound-dai = <&q6routing>;
+			};
+
+			codec {
+				sound-dai = <&wcd937x 0>, <&swr1 0>, <&rxmacro 0>;
+			};
+		};
+
+		wcd-capture-dai-link {
+			link-name = "WCD Capture";
+
+			cpu {
+				sound-dai = <&q6afedai TX_CODEC_DMA_TX_3>;
+			};
+
+			platform {
+				sound-dai = <&q6routing>;
+			};
+
+			codec {
+				sound-dai = <&wcd937x 1>, <&swr0 0>, <&txmacro 0>;
+			};
+		};
+	};
+
+	/*
+	 * KTZ8864B backlight/LCD bias IC: HWEN (lcd_bl_en) and the ENP/ENN
+	 * pins enabling its +/-5.5 V bias outputs (lcd_vsp/lcd_vsn). Modelled
+	 * as fixed regulators like in the stock DT (fixed_regulator@1..3).
+	 */
+	lcd_bl_en: lcd-bl-en-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "lcd_bl_en";
+		gpio = <&tlmm 58 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+		regulator-always-on;
+
+		pinctrl-0 = <&lcd_bl_en_default>;
+		pinctrl-names = "default";
+	};
+
+	lcd_vsn: lcd-vsn-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "lcd_vsn";
+		gpio = <&tlmm 37 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+
+		pinctrl-0 = <&lcd_vsn_en_default>;
+		pinctrl-names = "default";
+	};
+
+	lcd_vsp: lcd-vsp-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "lcd_vsp";
+		gpio = <&tlmm 32 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+
+		pinctrl-0 = <&lcd_vsp_en_default>;
+		pinctrl-names = "default";
+	};
+
+	/*
+	 * 1.8 V load switch for the sensors wired to the ADSP's SSC
+	 * (accelerometer, magnetometer). Downstream drives TLMM GPIO93 high
+	 * before authenticating the ADSP and low on shutdown (stock pil_lpass
+	 * qcom,sensor-1p8-en, subsys-pil-tz.c); keep it on while Linux runs.
+	 */
+	sensor_1p8: sensor-1p8-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "sensor_1p8";
+		gpio = <&tlmm 93 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+		regulator-always-on;
+
+		pinctrl-0 = <&sensor_1p8_en_default>;
+		pinctrl-names = "default";
+	};
+
+	/* Coin DC motor (stock samsung,dc_vibrator: dc_vib,gpio_en = tlmm 100) */
+	vibrator {
+		compatible = "gpio-vibrator";
+		enable-gpios = <&tlmm 100 GPIO_ACTIVE_HIGH>;
 	};
 
 	reserved-memory {
@@ -168,11 +514,318 @@
 	reg = <0 0xc0000000 0 0x5600000>;
 };
 
+/*
+ * REFGEN is the DSI PHY reference. Keep it on while the display still runs
+ * from the bootloader setup, or the regulator core turns it off at
+ * late_initcall time and the panel blinks.
+ */
+&refgen {
+	regulator-always-on;
+};
+
+&camss {
+	vdd-csiphy-0p9-supply = <&pm6125_l7>;
+	vdd-csiphy-1p2-supply = <&pm6125_l4>;
+
+	status = "okay";
+
+	ports {
+		/* Rear wide camera, stock cam-sensor@0 csiphy-sd-index = 0 */
+		port@0 {
+			csiphy0_ep: endpoint {
+				clock-lanes = <7>;
+				data-lanes = <0 1 2 3>;
+				remote-endpoint = <&cam_wide_ep>;
+			};
+		};
+
+		/* Front camera, stock cam-sensor@1 csiphy-sd-index = 3 */
+		port@3 {
+			csiphy3_ep: endpoint {
+				clock-lanes = <7>;
+				data-lanes = <0 1 2 3>;
+				remote-endpoint = <&cam_front_ep>;
+			};
+		};
+	};
+};
+
+&cci {
+	status = "okay";
+};
+
+/*
+ * Stock cam-sensor@0: cci-master 0. This unit has an SK Hynix HI5021
+ * (slave-addr 0x46 in 8 bit). Some units ship a Samsung S5KJN1 in this
+ * slot instead, at 0x2d (0x5a in 8 bit), on the same supplies, MCLK and
+ * reset line.
+ */
+&cci_i2c0 {
+	camera@23 {
+		compatible = "hynix,hi5021";
+		reg = <0x23>;
+
+		/* The stock register tables assume a 19.2 MHz MCLK */
+		clocks = <&gcc GCC_CAMSS_MCLK0_CLK>;
+		assigned-clocks = <&gcc GCC_CAMSS_MCLK0_CLK>;
+		assigned-clock-rates = <19200000>;
+
+		reset-gpios = <&tlmm 34 GPIO_ACTIVE_LOW>;
+
+		pinctrl-0 = <&cam_mclk0_default>, <&cam_wide_reset_default>;
+		pinctrl-names = "default";
+
+		vddd-supply = <&vreg_cam_l1>;
+		vdda-supply = <&vreg_cam_l5>;
+		vddio-supply = <&vreg_cam_l3>;
+		afvdd-supply = <&vreg_cam_l7>;
+
+		/* Stock roll is 90, but the image comes out upside down with that */
+		orientation = <1>;
+		rotation = <270>;
+
+		port {
+			cam_wide_ep: endpoint {
+				data-lanes = <1 2 3 4>;
+				link-frequencies = /bits/ 64 <1152000000>;
+				remote-endpoint = <&csiphy0_ep>;
+			};
+		};
+	};
+};
+
+/*
+ * Stock cam-sensor@1 (GC08A3) and @13 (SR846D, second source) share this
+ * slot: cci-master 1, slave-addr 0x62 (8 bit), MCLK4 on GPIO33. Only the
+ * GC08A3 has a mainline driver; on SR846D units its chip ID check fails.
+ */
+&cci_i2c1 {
+	camera@31 {
+		compatible = "galaxycore,gc08a3";
+		reg = <0x31>;
+
+		clocks = <&gcc GCC_CAMSS_MCLK4_CLK>;
+		assigned-clocks = <&gcc GCC_CAMSS_MCLK4_CLK>;
+		assigned-clock-rates = <24000000>;
+
+		reset-gpios = <&tlmm 38 GPIO_ACTIVE_LOW>;
+
+		pinctrl-0 = <&cam_mclk4_default>, <&cam_front_reset_default>;
+		pinctrl-names = "default";
+
+		dvdd-supply = <&vreg_cam_l2>;
+		avdd-supply = <&vreg_cam_l6>;
+		dovdd-supply = <&vreg_cam_l3>;
+
+		/* Stock roll is 270, but the image comes out upside down with that */
+		orientation = <0>;
+		rotation = <90>;
+
+		port {
+			cam_front_ep: endpoint {
+				data-lanes = <1 2 3 4>;
+				link-frequencies = /bits/ 64 <336000000>;
+				remote-endpoint = <&csiphy3_ep>;
+			};
+		};
+	};
+};
+
 &gpi_dma0 {
 	status = "okay";
 };
 
 &gpi_dma1 {
+	status = "okay";
+};
+
+&i2c8 {
+	/* 400 kHz, qcom,clk-freq-out in the stock DT */
+	clock-frequency = <400000>;
+
+	status = "okay";
+
+	/*
+	 * SM5714 interface PMIC: charger/interrupt source at 0x49, fuel gauge
+	 * at 0x71, USB PD/Type-C block at 0x33, MUIC at 0x25 (not described
+	 * yet). Its main interrupt is GPIO 84, left out until a driver
+	 * demultiplexes it; the charger and fuel gauge drivers poll. The
+	 * HL7132 direct charger (0x5e) on this bus is intentionally not
+	 * described.
+	 *
+	 * Type-C block: stock usbpd-sm5714@33, usbpd,usbpd_int = GPIO 24.
+	 */
+	typec@33 {
+		compatible = "siliconmitus,sm5714-typec";
+		reg = <0x33>;
+		interrupts-extended = <&tlmm 24 IRQ_TYPE_LEVEL_LOW>;
+
+		pinctrl-0 = <&usbpd_irq_default>;
+		pinctrl-names = "default";
+
+		vbus-supply = <&sm5714_otg_vbus>;
+
+		connector {
+			compatible = "usb-c-connector";
+			label = "USB-C";
+			power-role = "dual";
+			data-role = "dual";
+			typec-power-opmode = "default";
+			pd-disable;
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+
+					typec_hs: endpoint {
+						remote-endpoint = <&usb_1_dwc3_hs>;
+					};
+				};
+			};
+		};
+	};
+
+	sm5714_charger: charger@49 {
+		compatible = "siliconmitus,sm5714-charger";
+		reg = <0x49>;
+		monitored-battery = <&battery>;
+
+		/* Reverse boost to VBUS, 5.1 V as set by the stock op-mode table */
+		sm5714_otg_vbus: usb-otg-vbus-regulator {
+			regulator-name = "sm5714_otg_vbus";
+			regulator-min-microvolt = <5100000>;
+			regulator-max-microvolt = <5100000>;
+		};
+
+		/*
+		 * Stock sm5714-fled node: flash-en GPIO 88, torch-en GPIO 89.
+		 * The stock torch levels go up to 225 mA (MLED code 0x7).
+		 */
+		led-controller {
+			compatible = "siliconmitus,sm5714-fled";
+			flash-gpios = <&tlmm 88 GPIO_ACTIVE_HIGH>;
+			torch-gpios = <&tlmm 89 GPIO_ACTIVE_HIGH>;
+
+			pinctrl-0 = <&fled_default>;
+			pinctrl-names = "default";
+
+			led {
+				function = LED_FUNCTION_TORCH;
+				color = <LED_COLOR_ID_WHITE>;
+				led-max-microamp = <225000>;
+			};
+		};
+	};
+
+	fuel-gauge@71 {
+		compatible = "siliconmitus,sm5714-fuel-gauge";
+		reg = <0x71>;
+		monitored-battery = <&battery>;
+		power-supplies = <&sm5714_charger>;
+	};
+};
+
+&gpu {
+	status = "okay";
+};
+
+&i2c10 {
+	/*
+	 * Stock runs this bus at 1 MHz (qcom,clk-freq-out), but with the mainline
+	 * Fast-mode Plus timings any transfer longer than one byte times out.
+	 */
+	clock-frequency = <400000>;
+
+	status = "okay";
+
+	/*
+	 * TI TAS2562/TAS2564 mono speaker amplifier (stock tas256x@4c,
+	 * ti,channels = 1). The downstream driver tells the two apart by the
+	 * chip ID at runtime; the mainline tas2562 driver handles both the
+	 * same way. ti,reset-gpio (GPIO6) is the active-high SDZ pin, the
+	 * IRQZ pin is GPIO52 (requested falling edge downstream).
+	 * The PM8008 camera PMICs at 0x8/0x9 on this bus are not described.
+	 */
+	speaker_amp: audio-codec@4c {
+		compatible = "ti,tas2562";
+		reg = <0x4c>;
+
+		shutdown-gpios = <&tlmm 6 GPIO_ACTIVE_HIGH>;
+		interrupts-extended = <&tlmm 52 IRQ_TYPE_EDGE_FALLING>;
+
+		pinctrl-0 = <&speaker_amp_default>;
+		pinctrl-names = "default";
+
+		#sound-dai-cells = <0>;
+	};
+};
+
+&gpu_zap_shader {
+	firmware-name = "qcom/sm6375/samsung/a23xq/a615_zap.mbn";
+};
+
+/*
+ * The AP loads the GSI firmware through TZ (stock: qcom,ipa_fws, pas-id 15,
+ * memory-region ipa_fw@8aa00000), squashed from the stock ipa_fws.mdt.
+ */
+&ipa {
+	firmware-name = "qcom/sm6375/samsung/a23xq/ipa_fws.mbn";
+	status = "okay";
+};
+
+&lpass_audiocc {
+	status = "okay";
+};
+
+&lpass_tlmm {
+	status = "okay";
+};
+
+&lpasscc {
+	status = "okay";
+};
+
+&mdss {
+	status = "okay";
+};
+
+&mdss_dsi0 {
+	/* vdda-1p2-supply in the stock DT */
+	vdda-supply = <&pm6125_l4>;
+
+	status = "okay";
+
+	panel@0 {
+		compatible = "boe,bs066fbm";
+		reg = <0>;
+
+		vddi-supply = <&pm6125_l13>;
+		vsp-supply = <&lcd_vsp>;
+		vsn-supply = <&lcd_vsn>;
+
+		reset-gpios = <&tlmm 78 GPIO_ACTIVE_LOW>;
+		touch-reset-gpios = <&tlmm 102 GPIO_ACTIVE_LOW>;
+
+		pinctrl-0 = <&panel_reset_default>;
+		pinctrl-names = "default";
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&mdss_dsi0_out>;
+			};
+		};
+	};
+};
+
+&mdss_dsi0_out {
+	data-lanes = <0 1 2 3>;
+	remote-endpoint = <&panel_in>;
+};
+
+&mdss_dsi0_phy {
 	status = "okay";
 };
 
@@ -202,11 +855,70 @@
 	status = "okay";
 };
 
+&q6afedai {
+	/* Stock qcom,msm-dai-q6-mi2s-prim-rx: qcom,msm-mi2s-lines = <1> (SD0) */
+	dai@16 {
+		reg = <PRIMARY_MI2S_RX>;
+		qcom,sd-lines = <0>;
+	};
+};
+
+&qup_i2c8_default {
+	/* Stock qupv3_se8_i2c_active */
+	drive-strength = <8>;
+};
+
+/*
+ * BT UART (stock qupv3_se1_4uart). Pull settings from the stock "active"
+ * state (qupv3_se1_ctsrx, qupv3_se1_rts, qupv3_se1_tx).
+ */
+&qup_uart1_default {
+	cts-pins {
+		/delete-property/ bias-pull-down;
+		bias-disable;
+	};
+
+	rts-pins {
+		/delete-property/ bias-disable;
+		bias-pull-down;
+	};
+
+	tx-pins {
+		/delete-property/ bias-disable;
+		bias-pull-up;
+	};
+
+	rx-pins {
+		/delete-property/ bias-pull-up;
+		bias-disable;
+	};
+};
+
 &qupv3_id_0 {
 	status = "okay";
 };
 
 &qupv3_id_1 {
+	status = "okay";
+};
+
+&remoteproc_adsp {
+	firmware-name = "qcom/sm6375/samsung/a23xq/adsp.mbn";
+	status = "okay";
+};
+
+&remoteproc_cdsp {
+	firmware-name = "qcom/sm6375/samsung/a23xq/cdsp.mbn";
+	status = "okay";
+};
+
+/*
+ * The modem also runs the WCN3988 WLAN firmware (wlanmdsp.mbn, served by
+ * tqftpserv). It is not auto-booted: rmtfs starts it once the EFS is
+ * being served.
+ */
+&remoteproc_mss {
+	firmware-name = "qcom/sm6375/samsung/a23xq/modem.mbn";
 	status = "okay";
 };
 
@@ -290,6 +1002,12 @@
 		};
 
 		pm6125_l12: l12 {
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+		};
+
+		/* lcd_vddi */
+		pm6125_l13: l13 {
 			regulator-min-microvolt = <1800000>;
 			regulator-max-microvolt = <1800000>;
 		};
@@ -394,9 +1112,232 @@
 	};
 };
 
+&rxmacro {
+	status = "okay";
+};
+
+/*
+ * Touchscreen: TD4375 TDDI on QUP SE2 (stock: qupv3_se2_spi@4a88000, device
+ * ovt_tcm@1). All stock chip selects are the GPIO57 cs-gpio, and the stock
+ * tsp_spi_active state muxes only CLK/MISO/MOSI to the QUP.
+ *
+ * Supplies: the touch shares the panel rails (lcd_vddi = PM6125 L13 1.8 V,
+ * lcd_vsp GPIO32, lcd_vsn GPIO37, tsp_rst GPIO102, lcd_rst GPIO78, all
+ * regulator-fixed/RPM in stock). They are left as the bootloader set them
+ * (panel on for the simple-framebuffer); describing them without a panel
+ * driver would let Linux switch the display off as unused.
+ */
+&spi2 {
+	pinctrl-0 = <&ts_spi_active>;
+	cs-gpios = <&tlmm 57 GPIO_ACTIVE_LOW>;
+	status = "okay";
+
+	touchscreen@0 {
+		compatible = "syna,td4375";
+		reg = <0>;
+
+		/* ovt,irq-gpio = <&tlmm 22 IRQF_TRIGGER_LOW | IRQF_ONESHOT> */
+		interrupts-extended = <&tlmm 22 IRQ_TYPE_LEVEL_LOW>;
+		/* stock tsp_rst fixed regulator, active high = out of reset */
+		/* tsp_rst (GPIO102) is owned by the panel driver (touch-reset-gpios) */
+
+		pinctrl-0 = <&ts_int_default>;
+		pinctrl-names = "default";
+
+		/* stock ovt,fw_name for this panel (lcd_id 5B6220, BOE) */
+		firmware-name = "td4375_a23xq_boe.bin";
+
+		/* ovt,spi-mode = <3>, spi-max-frequency = <7000000> */
+		spi-max-frequency = <7000000>;
+		spi-cpha;
+		spi-cpol;
+	};
+};
+
+/*
+ * WCD9370 SoundWire slaves. Stock reg <0x0a 0x1170223/4> is the downstream
+ * byte order of SoundWire ID 0x0217:0x010a version 2, unique ID 3 (TX) and
+ * 4 (RX). Port and channel maps from the stock wcd937x-codec
+ * qcom,rx_swr_ch_map / qcom,tx_swr_ch_map and the master
+ * qcom,swr-port-mapping tables.
+ */
+&swr0 {
+	status = "okay";
+
+	wcd937x_tx: codec@0,3 {
+		compatible = "sdw20217010a00";
+		reg = <0 3>;
+
+		/*
+		 * WCD9370 TX1 (ADC1)        <=> VA_TX SWR port 1 (SWRM_TX1)
+		 * WCD9370 TX2 (ADC2, ADC3)  <=> VA_TX SWR port 2 (SWRM_TX2)
+		 * WCD9370 TX3 (DMIC0/1/MBHC), TX4 (DMIC2-5) <=> port 3
+		 * (no DMICs on this board).
+		 */
+		qcom,tx-port-mapping = <1 2 3 3>;
+
+		/*
+		 * adc1, adc2, adc3, dmic0, dmic1, mbhc, dmic2..dmic7.
+		 * ADC1 CH1, ADC2 CH1, ADC3 CH2 from stock, rest as on
+		 * other WCD9370 boards.
+		 */
+		qcom,tx-channel-mapping = /bits/ 8 <1 1 2 1 2 3 3 4 1 2 3 4>;
+	};
+};
+
+&swr1 {
+	status = "okay";
+
+	wcd937x_rx: codec@0,4 {
+		compatible = "sdw20217010a00";
+		reg = <0 4>;
+
+		/* HPH, CLSH, COMP, LO, DSD <=> RX SWR ports 1-5 */
+		qcom,rx-port-mapping = <1 2 3 4 5>;
+
+		/* hph_l, hph_r, clsh, comp_l, comp_r, lo, dsd_r, dsd_l */
+		qcom,rx-channel-mapping = /bits/ 8 <1 2 1 1 2 1 1 2>;
+	};
+};
+
 &tlmm {
 	/* Secure SPI for the fingerprint sensor, owned by TrustZone */
 	gpio-reserved-ranges = <13 4>;
+
+	/* Stock fcam_rst_active */
+	cam_front_reset_default: cam-front-reset-default-state {
+		pins = "gpio38";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	/* Stock gpio_i2c_0_sda_default / gpio_i2c_0_scl_default */
+	cam_pmic_i2c_default: cam-pmic-i2c-default-state {
+		pins = "gpio48", "gpio49";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	/* Stock rcam1_rst_active */
+	cam_wide_reset_default: cam-wide-reset-default-state {
+		pins = "gpio34";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	/* stock ovt_tsp_int_on */
+	ts_int_default: ts-int-default-state {
+		pins = "gpio22";
+		function = "gpio";
+		drive-strength = <8>;
+		bias-disable;
+	};
+
+	/* stock tsp_spi_active: CS (GPIO57) is driven as cs-gpio */
+	ts_spi_active: ts-spi-active-state {
+		pins = "gpio45", "gpio46", "gpio56";
+		function = "qup02";
+		drive-strength = <6>;
+		bias-disable;
+	};
+
+	/* Pin states from the stock ldo_gpio1..5 nodes */
+	lcd_vsp_en_default: lcd-vsp-en-default-state {
+		pins = "gpio32";
+		function = "gpio";
+		bias-disable;
+	};
+
+	lcd_vsn_en_default: lcd-vsn-en-default-state {
+		pins = "gpio37";
+		function = "gpio";
+		bias-disable;
+	};
+
+	lcd_bl_en_default: lcd-bl-en-default-state {
+		pins = "gpio58";
+		function = "gpio";
+		bias-disable;
+	};
+
+	/* lcd_rst and tsp_rst */
+	panel_reset_default: panel-reset-default-state {
+		pins = "gpio78", "gpio102";
+		function = "gpio";
+		bias-disable;
+	};
+
+	/* Stock tas25xx_gpio_default: SDZ and IRQZ */
+	speaker_amp_default: speaker-amp-default-state {
+		pins = "gpio6", "gpio52";
+		function = "gpio";
+		bias-disable;
+	};
+
+	/* No stock pinctrl state; downstream only drives it as an output */
+	sensor_1p8_en_default: sensor-1p8-en-default-state {
+		pins = "gpio93";
+		function = "gpio";
+		bias-disable;
+	};
+
+	/* Stock cam_torch_active (GPIO 89); GPIO 88 is the flash enable */
+	fled_default: fled-default-state {
+		pins = "gpio88", "gpio89";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	/* Stock usbpd_irq */
+	usbpd_irq_default: usbpd-irq-default-state {
+		pins = "gpio24";
+		function = "gpio";
+		drive-strength = <8>;
+		bias-disable;
+	};
+
+	/* Stock wcd937x_reset_active */
+	wcd_reset_default: wcd-reset-default-state {
+		pins = "gpio83";
+		function = "gpio";
+		drive-strength = <16>;
+	};
+};
+
+&txmacro {
+	status = "okay";
+};
+
+&uart1 {
+	status = "okay";
+
+	/*
+	 * WCN3988 Bluetooth, supplies from the stock bt_wcn3990 node:
+	 * io = L9A, xtal = L16A, core/rf = L2A, pa = L23A; the stock node also
+	 * votes S5A (smps), which is the WCN parent supply and has no
+	 * mainline equivalent property. SW_CTRL is GPIO69
+	 * (qcom,bt-sw-ctrl-gpio).
+	 */
+	bluetooth {
+		compatible = "qcom,wcn3988-bt";
+
+		vddio-supply = <&pm6125_l9>;
+		vddxo-supply = <&pm6125_l16>;
+		vddrf-supply = <&pm6125_l2>;
+		vddch0-supply = <&pm6125_l23>;
+		swctrl-gpios = <&tlmm 69 GPIO_ACTIVE_HIGH>;
+
+		/* Same rate as the other WCN3988 boards (FP4, RB2) */
+		max-speed = <3200000>;
+
+		/* NVM and rampatch shipped in the stock /vendor/firmware */
+		firmware-name = "samsung/a23xq/apnv11.bin",
+				"samsung/a23xq/apbtfw11.tlv";
+	};
 };
 
 /* Supplies and limits from the stock DT (ufshc@4804000, ufsphy_mem@4807000) */
@@ -423,14 +1364,43 @@
 };
 
 &usb_1_dwc3 {
-	dr_mode = "peripheral";
+	/*
+	 * The role comes from the SM5714 Type-C driver; until it loads (or
+	 * while nothing is attached) the controller stays a peripheral, so
+	 * USB networking keeps working without it.
+	 */
+	dr_mode = "otg";
+	usb-role-switch;
+	role-switch-default-mode = "peripheral";
 	maximum-speed = "high-speed";
+
+	port {
+		usb_1_dwc3_hs: endpoint {
+			remote-endpoint = <&typec_hs>;
+		};
+	};
 };
 
 &usb_1_hsphy {
 	vdda-pll-supply = <&pm6125_l7>;
 	vdda18-supply = <&pm6125_l10>;
 	vdda33-supply = <&pmr735a_l7>;
+	status = "okay";
+};
+
+&vamacro {
+	status = "okay";
+};
+
+/* Supplies from the stock icnss node, same rails as the Xperia 10 IV */
+&wifi {
+	vdd-0.8-cx-mx-supply = <&pmr735a_l2>;
+	vdd-1.8-xo-supply = <&pm6125_l16>;
+	vdd-1.3-rfa-supply = <&pm6125_l2>;
+	vdd-3.3-ch0-supply = <&pm6125_l23>;
+	vdd-3.3-ch1-supply = <&pm6125_l21>;
+	qcom,calibration-variant = "Samsung_A23_5G";
+
 	status = "okay";
 };
 

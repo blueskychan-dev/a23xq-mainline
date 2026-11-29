@@ -48,7 +48,7 @@ cp stock-boot/dtb backup/a23xq-stock.dtb      # backup/ is not committed
 
 ```sh
 mkdir -p ~/Development && cd ~/Development
-git clone -b a23xq-voice https://github.com/blueskychan-dev/linux-a23xq linux-mainline
+git clone -b a23xq-next https://github.com/blueskychan-dev/linux-a23xq linux-mainline
 git clone https://github.com/blueskychan-dev/a23xq-mainline
 mkdir build-a23xq && cp a23xq-mainline/kernel/a23xq.config build-a23xq/.config
 cp a23xq-mainline/scripts/build.env build-a23xq.env   # defines kmake
@@ -131,6 +131,8 @@ Then:
 - **Sensors:** build and install the packages in `packages/` (see its README). Copy
   `out/hexagonfs/` (made by `pull-firmware.sh`) to `/`, and enable
   `hexagonrpcd-adsp-sensorspd` and `iio-sensor-proxy`.
+- **Cameras:** install `libcamera`, `libcamera-ipa` and `plasma-camera`. The
+  `rootfs/` files set up the dma-buf heap and libcamera's CPU debayer.
 - **Factory MACs (optional):** put the Wi-Fi and Bluetooth factory addresses in
   `/etc/a23xq/macs` as `BT=..` and `WIFI=..`. They come from the efs backup. Keep this
   file on the phone, never in git.

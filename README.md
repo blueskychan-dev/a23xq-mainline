@@ -5,8 +5,8 @@ Mainline Linux (7.4-rc4) for the **Samsung Galaxy A23 5G, SM-A236E / SM-A236B
 phone as a daily-driver test system, with Plasma Mobile or Phosh.
 
 - Kernel: [blueskychan-dev/linux-a23xq](https://github.com/blueskychan-dev/linux-a23xq),
-  branch `a23xq-voice`. It contains all the other branches: `a23xq` → `a23xq-display` →
-  `a23xq-audio` → `a23xq-voice`.
+  branch `a23xq-next`. It contains all the other branches: `a23xq` → `a23xq-display` →
+  `a23xq-audio` → `a23xq-voice` → `a23xq-next`.
 - This repo holds the device tree, the boot-image tooling (the dtb-swap shim), the
   initramfs, the userspace config (UCM, systemd units, helper scripts) and the docs.
 
@@ -36,6 +36,11 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Suspend | ✅ | s2idle (the firmware rejects PSCI deep sleep); wakes on the power key and RTC |
 | Clock | ✅ | Kept across reboots by a saved RTC offset (the PMIC RTC can't be set) |
 | USB (device) | ✅ | NCM networking (172.16.42.1) and a serial console |
+| USB-C port | ✅ | SM5714 Type-C driver: role detection, switches to host mode and turns on VBUS for OTG |
+| Flashlight | ✅ | SM5714 torch (`white:torch`), Plasma Mobile flashlight tile |
+| Auto-rotate | ✅ | Accelerometer through the ADSP sensor core |
+| GPS | ✅ | Modem GNSS through ModemManager and geoclue (the engine lock is cleared at boot) |
+| Front camera | ✅ | GalaxyCore GC08A3 8 MP through CAMSS, libcamera software ISP, Plasma Camera |
 | Plasma Mobile / Phosh | ✅ | Plasma Dialer and Spacebar for calls and SMS |
 
 ## Partly working or untested
@@ -47,18 +52,17 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Second microphone | 🟡 | Untested |
 | Battery life in suspend | 🟡 | Not yet measured overnight; incoming call wake from suspend still to test |
 | Echo cancellation in calls | 🟡 | Off: the ECNS topologies need Android's ACDB calibration and output silence without it |
-| GPS | 🟡 | Modem GNSS through ModemManager and geoclue (the engine lock is cleared at boot); first fix outdoors not tested yet |
-| Sensors | 🟡 | Accelerometer, gyroscope and magnetometer through the ADSP sensor core (hexagonrpcd + libssc + iio-sensor-proxy, see `packages/`). Auto-rotate not yet tested by hand. There is no proximity or light sensor chip (Android uses the touchscreen for proximity) |
+| Sensors | 🟡 | Accelerometer, gyroscope and magnetometer through the ADSP sensor core (hexagonrpcd + libssc + iio-sensor-proxy, see `packages/`); the daemon is stopped for each suspend, because a DSP call during the s2idle freeze crashes the ADSP. There is no proximity or light sensor chip (Android uses the touchscreen for proximity) |
+| Rear camera | 🟡 | SK Hynix HI5021 50 MP (new driver), 4080×3060 at 30 fps binned. No autofocus yet and the software ISP is slow, so pictures are soft and the preview lags. Some units ship an S5KJN1 instead |
+| USB host / USB-C headphones | 🟡 | Host mode and VBUS switch on, but no device has enumerated yet |
+| Wired headset (analog) | 🟡 | Jack and UCM profiles are in place, but plug-in detection doesn't fire yet |
+| Audio after an ADSP crash | 🟡 | The sound card does not come back until a reboot |
 | Dual SIM | 🟡 | One SIM at a time: switch with the "SIM" quick setting in Plasma Mobile or `a23xq-sim 1\|2` (ModemManager can't run both at once) |
 
 ## Not working yet
 
 | Area | Notes |
 |---|---|
-| Cameras | CAMSS for SM6375 plus sensor drivers needed |
-| USB host / USB-C headphones | USB role switching not done yet |
-| Wired headset (analog) | Untested |
-| Flashlight | SM5714 flash LED driver missing |
 | Fingerprint | Very hard: the sensor (Goodix GW36T3) is owned by TrustZone and only Samsung's closed fingerprint app can read it; skipped for now |
 | kexec | Hangs the phone. Only needed for a Linux boot menu (petitboot style); UEFI + GRUB would cover that |
 
@@ -91,5 +95,5 @@ Firmware is **not** in this repo. It comes from your own phone (`scripts/pull-fi
 
 - TUI flasher / installer
 - Fedora, Void and NixOS rootfs with the same kernel
-- Camera
+- Camera autofocus and a faster ISP; headset detection; USB host
 - UEFI (separate project, a Mu-Silicium device port): boots generic ARM64 ISOs, and would replace the dtb-swap shim
