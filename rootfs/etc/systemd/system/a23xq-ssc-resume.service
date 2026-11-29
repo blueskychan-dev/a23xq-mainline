@@ -1,0 +1,12 @@
+# suspend.target is only reached after systemd-suspend.service returns, i.e. on resume.
+[Unit]
+Description=Restart the sensor core file server after resume (a23xq)
+After=suspend.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl --no-block start hexagonrpcd-adsp-sensorspd.service
+ExecStart=/usr/bin/systemctl --no-block restart iio-sensor-proxy.service
+
+[Install]
+WantedBy=suspend.target

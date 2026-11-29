@@ -1,11 +1,14 @@
 # a23xq: replaces the packaged unit.
 # - Waits for the ADSP FastRPC node instead of skipping when it is not there yet.
-# - Keeps running across suspend: the packaged unit stops it for suspend and
-#   nothing starts it again, so sensors would be gone after the first sleep.
+# - Stopped for suspend: s2idle freezes it, and a FastRPC call from the DSP
+#   during the freeze crashes the sensor process and with it the whole ADSP
+#   (audio included). a23xq-ssc-resume.service starts it again after resume.
 [Unit]
 Description=FastRPC file server for the ADSP sensor core (a23xq)
 After=systemd-udevd.service
 Before=iio-sensor-proxy.service
+Conflicts=sleep.target
+Before=sleep.target
 
 [Service]
 ExecStartPre=/bin/sh -c 'for i in $(seq 60); do [ -c /dev/fastrpc-adsp ] && exit 0; sleep 1; done; exit 1'
