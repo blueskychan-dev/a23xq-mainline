@@ -13,12 +13,14 @@ check() {
 	echo "call audio $want"
 	a23xq-voice $want
 	if [ $want = on ]; then
-		setsid a23xq-voice-mutewatch &
-		echo $! > /run/a23xq-mutewatch.pid
+		setsid a23xq-voice-controls &
+		echo $! > /run/a23xq-voice-controls.pid
 	else
-		[ -f /run/a23xq-mutewatch.pid ] && kill -- -$(cat /run/a23xq-mutewatch.pid) 2>/dev/null
-		rm -f /run/a23xq-mutewatch.pid
+		[ -f /run/a23xq-voice-controls.pid ] && kill -- -$(cat /run/a23xq-voice-controls.pid) 2>/dev/null
+		rm -f /run/a23xq-voice-controls.pid
+		# next call starts on the earpiece, unmuted
 		a23xq-voice unmute
+		echo earpiece > /run/a23xq-voice-out
 	fi
 	state=$want
 }

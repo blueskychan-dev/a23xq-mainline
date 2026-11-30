@@ -1,0 +1,28 @@
+#!/bin/sh
+# Apply the dialer's speaker and mute buttons to the call audio. Plasma Dialer
+# and GNOME Calls both send them to callaudiod (EnableSpeaker / MuteMic on
+# org.mobian_project.CallAudio), but callaudiod drives PipeWire, while our call
+# audio runs through the ADSP. Watch those requests on the session bus and
+# re-route with a23xq-voice. Started by a23xq-voiced for the length of a call.
+u=$(loginctl list-sessions --no-legend 2>/dev/null | awk '$3 != "root" && $3 != "" { print $3; exit }')
+[ -n "$u" ] || exit 0
+uid=$(id -u "$u")
+runuser -u "$u" -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus \
+	dbus-monitor --session "type='method_call',interface='org.mobian_project.CallAudio'" 2>/dev/null |
+while read -r l; do
+	case $l in
+	*member=EnableSpeaker*) m=speaker ;;
+	*member=MuteMic*) m=mute ;;
+	*"boolean true"*|*"boolean false"*)
+		[ -n "$m" ] || continue
+		v=false; case $l in *true*) v=true ;; esac
+		case $m:$v in
+		speaker:true) a23xq-voice speaker ;;
+		speaker:false) a23xq-voice earpiece ;;
+		mute:true) a23xq-voice mute ;;
+		mute:false) a23xq-voice unmute ;;
+		esac
+		echo "dialer: $m $v"
+		m= ;;
+	esac
+done
