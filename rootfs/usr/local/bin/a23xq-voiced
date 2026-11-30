@@ -12,6 +12,14 @@ check() {
 	[ $want = $state ] && return
 	echo "call audio $want"
 	a23xq-voice $want
+	if [ $want = on ]; then
+		setsid a23xq-voice-mutewatch &
+		echo $! > /run/a23xq-mutewatch.pid
+	else
+		[ -f /run/a23xq-mutewatch.pid ] && kill -- -$(cat /run/a23xq-mutewatch.pid) 2>/dev/null
+		rm -f /run/a23xq-mutewatch.pid
+		a23xq-voice unmute
+	fi
 	state=$want
 }
 check

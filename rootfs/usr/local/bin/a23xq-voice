@@ -1,6 +1,7 @@
 #!/bin/sh
 # a23xq-voice on [speaker|earpiece] | off : route a running call through the
 # ADSP voice path (VoiceMMode1, like Android). Called by a23xq-voiced.
+# a23xq-voice mute | unmute : mute the call microphone (at the codec).
 A="amixer -q -D hw:0 cset"
 P=VoiceMMode1
 DEV=$(aplay -l | sed -n "s/^card 0: .*device \([0-9]*\): $P .*/\1/p")
@@ -32,6 +33,9 @@ on)
 		$A name='RX HPH Mode' CLS_H_NORMAL
 		$A name='RDAC3_MUX' RX1
 		$A name='EAR_RDAC Switch' 1
+		# The EAR PA takes its data from the HPHL SoundWire port; without
+		# it the PA powers up with no data and the PDM watchdog mutes it.
+		$A name='HPHL Switch' 1
 	fi
 	$A name="$RX Voice Mixer $P" 1
 	$A name="$P Capture Mixer TX_CODEC_DMA_TX_3" 1
@@ -40,10 +44,14 @@ on)
 	sleep 1; echo "voice: hw:0,$DEV -> $RX"; cat /run/voice-hold.log ;;
 off)
 	stop ;;
+mute)
+	$A name='TX_DEC0 Volume' 0 ;;
+unmute)
+	$A name='TX_DEC0 Volume' 102 ;;
 speaker|earpiece)
 	# switch output; re-route if a call is up
 	echo "$1" > /run/a23xq-voice-out
 	[ -f /run/voice-hold.pid ] && exec "$0" on "$1" ;;
 *)
-	echo "usage: $0 on [speaker|earpiece] | off | speaker | earpiece" >&2; exit 1 ;;
+	echo "usage: $0 on [speaker|earpiece] | off | speaker | earpiece | mute | unmute" >&2; exit 1 ;;
 esac
