@@ -1,0 +1,6 @@
+#!/bin/sh
+# Launcher: runs the installer with the system python3 (stdlib only).
+#   installer/a23xq-install --dry-run
+# NixOS: nix shell nixpkgs#python3 nixpkgs#dialog nixpkgs#android-tools -c installer/a23xq-install
+here=$(dirname "$(readlink -f "$0")")
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -B -m a23xq_installer "$@"
