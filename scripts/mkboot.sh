@@ -23,7 +23,12 @@ mkdir -p "$OUT"
 
 NIXPKGS=(nixpkgs#llvmPackages.clang-unwrapped nixpkgs#llvmPackages.bintools-unwrapped nixpkgs#lld
 	nixpkgs#flex nixpkgs#bison nixpkgs#bc nixpkgs#gnumake nixpkgs#perl nixpkgs#python3
-	nixpkgs#gcc nixpkgs#binutils)
+	nixpkgs#gcc nixpkgs#binutils nixpkgs#rustc nixpkgs#rust-bindgen-unwrapped)
+# Rust (for the Rust binder used by Android app runners) needs the std source
+export RUST_LIB_SRC=${RUST_LIB_SRC:-$(nix build --no-link --print-out-paths nixpkgs#rustPlatform.rustLibSrc)}
+# bindgen must use the same libclang as the kernel's clang (the wrapped
+# bindgen brings a newer clang that rejects the kernel's flags)
+export LIBCLANG_PATH=${LIBCLANG_PATH:-$(nix build --no-link --print-out-paths nixpkgs#llvmPackages.libclang.lib)/lib}
 
 echo "== initramfs"
 R=$(mktemp -d)
