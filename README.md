@@ -27,7 +27,8 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Wi-Fi | ✅ | WCN3988 (ath10k-snoc), factory MAC from efs |
 | Bluetooth | ✅ | WCN3988, factory address from efs |
 | Modem | ✅ | LTE / 5G NR registration, SMS (ModemManager over QRTR) |
-| Voice calls | ✅ | In-call audio both ways through the ADSP (q6voice, VoiceMMode1), routed automatically by `a23xq-voiced` |
+| Voice calls | ✅ | In-call audio both ways through the ADSP (q6voice, VoiceMMode1), routed automatically by `a23xq-voiced`; earpiece by default, and the dialer's speaker and mute buttons work (Plasma Dialer, GNOME Calls) |
+| Earpiece | ✅ | WCD937x EAR output (needs the HPHL SoundWire port) |
 | Speaker | ✅ | TAS2562 amp, as loud as on Android |
 | Main microphone | ✅ | |
 | Battery / charger | ✅ | SM5714 charger and fuel gauge |
@@ -48,7 +49,6 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 
 | Area | Status | Notes |
 |---|---|---|
-| Earpiece | 🟡 | Routing is written, not yet confirmed on a call |
 | Mobile data | 🟡 | IPA v4.11 data path connects; traffic untested (no data plan) |
 | Second microphone | 🟡 | Untested |
 | Battery life in suspend | 🟡 | Not yet measured overnight; incoming call wake from suspend still to test |
