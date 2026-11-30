@@ -1,0 +1,21 @@
+#!/bin/sh
+# Tell the user when the ADSP crashes. Audio (and calls) cannot recover
+# without a reboot yet: the LPASS macros and SoundWire buses are reset with
+# the ADSP, and the drivers can't re-probe cleanly (see docs/NOTES-audio.md).
+notify() {
+	u=$(loginctl list-sessions --no-legend 2>/dev/null | awk '$3 != "root" && $3 != "" { print $3; exit }')
+	[ -n "$u" ] || return
+	uid=$(id -u "$u")
+	runuser -u "$u" -- env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$uid/bus \
+		notify-send -u critical -i audio-card "Audio stopped working" \
+		"The audio DSP restarted. Reboot the phone to get sound and calls back."
+}
+# /dev/kmsg replays the ring buffer first: only react to crashes after start
+start=$(cut -d. -f1 /proc/uptime)
+while read -r l; do
+	case $l in [0-9]*) ;; *) continue ;; esac	# skip continuation lines
+	t=${l#*,*,}; t=${t%%,*}; [ $((t / 1000000)) -ge $start ] || continue
+	case $l in
+	*"crash detected in adsp"*) echo "ADSP crashed: $l"; notify ;;
+	esac
+done < /dev/kmsg

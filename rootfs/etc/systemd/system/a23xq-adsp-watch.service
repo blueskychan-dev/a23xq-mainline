@@ -1,0 +1,9 @@
+[Unit]
+Description=Notify when the audio DSP crashes (a23xq)
+
+[Service]
+ExecStart=/usr/local/bin/a23xq-adsp-watch
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
