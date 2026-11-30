@@ -36,7 +36,8 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Suspend | ✅ | s2idle (the firmware rejects PSCI deep sleep); wakes on the power key and RTC |
 | Clock | ✅ | Kept across reboots by a saved RTC offset (the PMIC RTC can't be set) |
 | USB (device) | ✅ | NCM networking (172.16.42.1) and a serial console |
-| USB-C port | ✅ | SM5714 Type-C driver: role detection, switches to host mode and turns on VBUS for OTG |
+| USB-C port | ✅ | SM5714 Type-C driver: role detection, host mode (OTG) with VBUS; the SM5714 MUIC switch is set to USB in host mode |
+| USB host | ✅ | USB 2.0: hubs, mice/keyboards, USB-C headphones (USB audio) |
 | Flashlight | ✅ | SM5714 torch (`white:torch`), Plasma Mobile flashlight tile |
 | Auto-rotate | ✅ | Accelerometer through the ADSP sensor core |
 | GPS | ✅ | Modem GNSS through ModemManager and geoclue (the engine lock is cleared at boot) |
@@ -54,8 +55,6 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Echo cancellation in calls | 🟡 | Off: the ECNS topologies need Android's ACDB calibration and output silence without it |
 | Sensors | 🟡 | Accelerometer, gyroscope and magnetometer through the ADSP sensor core (hexagonrpcd + libssc + iio-sensor-proxy, see `packages/`); the daemon is stopped for each suspend, because a DSP call during the s2idle freeze crashes the ADSP. There is no proximity or light sensor chip (Android uses the touchscreen for proximity) |
 | Rear camera | 🟡 | SK Hynix HI5021 50 MP (new driver), 4080×3060 at 30 fps binned, with a libcamera tuning file. The DW9825A focus motor works (`focus_absolute` on the lens subdev), but libcamera's software ISP has no autofocus algorithm yet, and the preview lags. Some units ship an S5KJN1 instead |
-| USB host / USB-C headphones | 🟡 | Host mode and VBUS switch on, but no device has enumerated yet |
-| Wired headset (analog) | 🟡 | Jack and UCM profiles are in place, but plug-in detection doesn't fire yet |
 | Audio after an ADSP crash | 🟡 | The sound card does not come back until a reboot |
 | Dual SIM | 🟡 | One SIM at a time: switch with the "SIM" quick setting in Plasma Mobile or `a23xq-sim 1\|2` (ModemManager can't run both at once) |
 
@@ -64,6 +63,8 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Area | Notes |
 |---|---|
 | Fingerprint | Very hard: the sensor (Goodix GW36T3) is owned by TrustZone and only Samsung's closed fingerprint app can read it; skipped for now |
+| External display | Not possible over USB-C: the port is USB 2.0 only (no SuperSpeed or DisplayPort lanes, so no DP Alt Mode or DeX). A DisplayLink USB adapter (evdi) could work over USB host |
+| Wired headset (3.5 mm) | Jack and UCM profiles are in place, but plug-in detection doesn't fire; not pursued |
 | kexec | Hangs the phone. Only needed for a Linux boot menu (petitboot style); UEFI + GRUB would cover that |
 
 ## Repo layout
@@ -95,5 +96,5 @@ Firmware is **not** in this repo. It comes from your own phone (`scripts/pull-fi
 
 - TUI flasher / installer
 - Fedora, Void and NixOS rootfs with the same kernel
-- Camera autofocus algorithm and a faster ISP; headset detection; USB host
+- Camera autofocus algorithm and a faster ISP; DisplayLink
 - UEFI (separate project, a Mu-Silicium device port): boots generic ARM64 ISOs, and would replace the dtb-swap shim
