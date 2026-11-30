@@ -9,6 +9,12 @@
 #   dsp       sda17 (ext4)  -> /vendor/dsp
 #   super     sda28 (dynamic partitions) -> vendor image -> /vendor/firmware (touch fw, ...)
 #   persist   sda5  (ext4)  -> /mnt/vendor/persist      (sensors/registry only)
+#
+# Two sources:
+#   default      over SSH from the phone running mainline Linux (PHONE=root@172.16.42.1)
+#   FW_IMAGES=d  from raw partition images in d/ (modem.img apnhlos.img dsp.img
+#                persist.img super.img), e.g. read in TWRP with adb by installer/.
+#                Nothing touches the phone in this mode.
 set -eu
 cd "$(dirname "$0")/.."
 PHONE=${PHONE:-root@172.16.42.1}
@@ -16,10 +22,31 @@ SSHO=(-o UserKnownHostsFile=${KNOWN_HOSTS:-$HOME/.ssh/known_hosts} -o ConnectTim
 S=backup/stock-fw
 mkdir -p $S
 
+FW_IMAGES=${FW_IMAGES:-}
+[ -z "$FW_IMAGES" ] || FW_IMAGES=$(cd "$FW_IMAGES" && pwd)
+# Copy a filesystem image's contents (or one subdirectory of it) to a local directory.
+img_extract() { # image fstype dest [subdir]
+	local img=$1 fs=$2 dest=$3 sub=${4:-}
+	[ -s "$img" ] || { echo "missing $img"; exit 1; }
+	if [ "$fs" = vfat ]; then
+		nix shell nixpkgs#mtools -c mcopy -s -n -i "$img" '::*' "$dest/"
+	else
+		# rdump warns that it can't chown as a normal user; the files are fine
+		nix shell nixpkgs#e2fsprogs -c debugfs -R "rdump /$sub $dest" "$img" 2>&1 | grep -v 'changing ownership' || true
+	fi
+	[ -n "$(ls -A "$dest")" ] || { echo "nothing extracted from $img"; exit 1; }
+}
+
 pull_fs() { # name dev fstype
 	local name=$1 dev=$2 fs=$3
 	[ -e "$S/$name/.done" ] && { echo "  $name: already pulled"; return; }
 	mkdir -p "$S/$name"
+	if [ -n "$FW_IMAGES" ]; then
+		img_extract "$FW_IMAGES/$name.img" $fs "$S/$name"
+		touch "$S/$name/.done"
+		echo "  $name: $(find "$S/$name" -type f | wc -l) files"
+		return
+	fi
 	ssh "${SSHO[@]}" "$PHONE" "set -e; m=\$(mktemp -d); mount -t $fs -o ro$( [ $fs = ext4 ] && echo ,noload ) /dev/$dev \$m; tar -C \$m -cf - .; umount \$m; rmdir \$m" | tar -C "$S/$name" -xf -
 	touch "$S/$name/.done"
 	echo "  $name: $(find "$S/$name" -type f | wc -l) files"
@@ -34,13 +61,17 @@ pull_fs dsp sda17 ext4
 echo "== pulling the sensor registry from persist (read-only)"
 if [ ! -e $S/persist/.done ]; then
 	mkdir -p $S/persist
-	ssh "${SSHO[@]}" "$PHONE" "set -e; m=\$(mktemp -d); mount -t ext4 -o ro,noload /dev/sda5 \$m; tar -C \$m -cf - sensors/registry; umount \$m; rmdir \$m" | tar -C $S/persist -xf -
+	if [ -n "$FW_IMAGES" ]; then mkdir -p $S/persist/sensors && img_extract "$FW_IMAGES/persist.img" ext4 $S/persist/sensors sensors/registry
+	else ssh "${SSHO[@]}" "$PHONE" "set -e; m=\$(mktemp -d); mount -t ext4 -o ro,noload /dev/sda5 \$m; tar -C \$m -cf - sensors/registry; umount \$m; rmdir \$m" | tar -C $S/persist -xf -
+	fi
 	touch $S/persist/.done
 fi
 
 echo "== pulling super (vendor) — ~8.4 GB"
 if [ ! -e $S/vendor/.done ]; then
-	[ -s $S/super.img ] || ssh "${SSHO[@]}" "$PHONE" "dd if=/dev/sda28 bs=4M 2>/dev/null" > $S/super.img
+	if [ -n "$FW_IMAGES" ]; then [ -e $S/super.img ] || ln -s "$FW_IMAGES/super.img" $S/super.img
+	else [ -s $S/super.img ] || ssh "${SSHO[@]}" "$PHONE" "dd if=/dev/sda28 bs=4M 2>/dev/null" > $S/super.img
+	fi
 	T=$(mktemp -d)
 	nix shell nixpkgs#android-tools -c lpunpack -p vendor $S/super.img "$T"
 	mkdir -p $S/vendor
@@ -48,7 +79,7 @@ if [ ! -e $S/vendor/.done ]; then
 	# dry-run fsck and dump the files we need one by one (dump.f2fs -> ./lost_found).
 	nix shell nixpkgs#f2fs-tools -c fsck.f2fs --dry-run -t "$T/vendor.img" > "$T/tree.txt" 2>&1 || true
 	for f in td4375_a23xq_boe.bin td4375_a23xq_tianma.bin apbtfw11.tlv apnv11.bin apnv11.b71 \
-		 crbtfw21.tlv crnv21.bin crnv21.b71 sns_reg_config; do
+		 crbtfw21.tlv crnv21.bin crnv21.b71 sns_reg_config a619_gmu.bin; do
 		ino=$(grep -m1 -- "-- $f <ino" "$T/tree.txt" | sed 's/.*<ino = \(0x[0-9a-f]*\)>.*/\1/')
 		[ -n "$ino" ] || { echo "  WARN: $f not in vendor"; continue; }
 		(cd "$T" && echo y | nix shell nixpkgs#f2fs-tools -c dump.f2fs -i $ino vendor.img >/dev/null 2>&1)
@@ -75,8 +106,10 @@ for f in wlanmdsp.mbn modemr.jsn adspr.jsn adsps.jsn adspua.jsn cdspr.jsn; do
 	p=$(findf $f); [ -n "$p" ] && cp "$p" $D/ && echo "  $f"
 done
 mp=$(find $S -type d -name modem_pr | head -n1); [ -n "$mp" ] && cp -r "$mp" $D/ && echo "  modem_pr/"
-# GPU GMU firmware for A619 (not in linux-firmware); taken from the early firmware backup
-mkdir -p $F/qcom && cp backup/firmware/a619_gmu.bin $F/qcom/ && echo "  qcom/a619_gmu.bin"
+# GPU GMU firmware for A619 (not in linux-firmware): from vendor/firmware, or the early firmware backup
+p=$(findf a619_gmu.bin); [ -n "$p" ] || p=backup/firmware/a619_gmu.bin
+[ -e "$p" ] || { echo "a619_gmu.bin not found (vendor/firmware)"; exit 1; }
+mkdir -p $F/qcom && cp "$p" $F/qcom/ && echo "  qcom/a619_gmu.bin"
 # GPU microcode (also in linux-firmware)
 p=$(findf a630_sqe.fw); [ -n "$p" ] && mkdir -p $F/qcom && cp "$p" $F/qcom/ && echo "  a630_sqe.fw"
 # Bluetooth NVM + rampatch (WCN3988)
