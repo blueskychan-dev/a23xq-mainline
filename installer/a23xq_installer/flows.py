@@ -19,6 +19,7 @@ import subprocess
 import tarfile
 import time
 import urllib.request
+import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -47,6 +48,7 @@ class Config:
     boot_image: Path | None = None
     build_boot: bool = False
     kernel_release: str | None = None
+    modules_dir: Path | None = None     # tree made by modules_install (has lib/modules/<release>)
     ssh_pubkey: str | None = None
     ssh_identity: Path | None = None
     firmware: bool = True
@@ -80,9 +82,18 @@ class Config:
     def raw_fw_dir(self) -> Path:
         return self.repo / "backup/stock-fw/raw"
 
-    @property
-    def modules_root(self) -> Path:
-        return self.repo / "out/modules/lib/modules"
+    def modules_root(self, rel: str | None = None) -> Path:
+        """lib/modules directory to install from. mkboot.sh writes out/modules by
+        default, but MODOUT= can put a build elsewhere (out/modules-*), so pick
+        the tree that holds the requested release."""
+        if self.modules_dir:
+            return Path(self.modules_dir) / "lib/modules"
+        default = self.repo / "out/modules/lib/modules"
+        if rel and not (default / rel).is_dir():
+            for d in sorted((self.repo / "out").glob("modules*/lib/modules")):
+                if (d / rel).is_dir():
+                    return d
+        return default
 
     @property
     def firmware_tree(self) -> Path:
@@ -97,14 +108,47 @@ class Config:
         return hashlib.sha256(f"{self.distro}|{self.shell}|{src}".encode()).hexdigest()[:16]
 
 
+def boot_image_release(path: Path) -> str | None:
+    """Kernel release ("Linux version X") of the kernel inside a boot image."""
+    try:
+        data = Path(path).read_bytes()
+    except OSError:
+        return None
+    if data[:8] != b"ANDROID!" or len(data) < 4096:
+        return None
+    ksize = int.from_bytes(data[8:12], "little")
+    kernel = data[4096:4096 + ksize]
+    if kernel[:2] == b"\x1f\x8b":
+        try:
+            kernel = zlib.decompressobj(31).decompress(kernel)
+        except zlib.error:
+            return None
+    m = re.search(rb"Linux version (\S+)", kernel)
+    return m.group(1).decode(errors="replace") if m else None
+
+
 def detect_kernel_release(cfg: Config) -> str | None:
+    """Release of the kernel that will boot: from the boot image if there is
+    one (--build-boot rebuilds it, so then the newest modules tree)."""
     if cfg.kernel_release:
         return cfg.kernel_release
-    if not cfg.modules_root.is_dir():
+    if not cfg.build_boot and cfg.boot_image:
+        rel = boot_image_release(cfg.boot_image)
+        if rel:
+            return rel
+    root = cfg.modules_root()
+    if not root.is_dir():
         return None
-    rels = sorted((p for p in cfg.modules_root.iterdir() if (p / "modules.order").exists() or p.is_dir()),
-                  key=lambda p: p.stat().st_mtime)
+    rels = sorted((p for p in root.iterdir() if p.is_dir()), key=lambda p: p.stat().st_mtime)
     return rels[-1].name if rels else None
+
+
+def modules_for(cfg: Config, rel: str | None) -> Path | None:
+    """The modules directory for release rel, or None if there is none."""
+    if not rel:
+        return None
+    d = cfg.modules_root(rel) / rel
+    return d if d.is_dir() else None
 
 
 def firmware_ready(cfg: Config) -> bool:
@@ -142,8 +186,11 @@ def preflight(cfg: Config, distro) -> list[Check]:
               "built automatically from github.com/linux-msm/pil-squasher if missing"),
     ]
     rel = detect_kernel_release(cfg)
-    c.append(Check("kernel modules (out/modules)", rel is not None, not cfg.build_boot,
-                   rel or "run scripts/mkboot.sh or use --build-boot"))
+    mods = modules_for(cfg, rel)
+    c.append(Check("kernel modules matching the boot image", mods is not None, not cfg.build_boot,
+                   f"{rel}: {mods.relative_to(cfg.repo) if mods.is_relative_to(cfg.repo) else mods}" if mods else
+                   f"none for {rel} in out/modules*/lib/modules (use --modules-dir)" if rel else
+                   "run scripts/mkboot.sh or use --build-boot"))
     if not cfg.build_boot:
         c.append(Check("boot image", Path(cfg.boot_image).exists(), True, str(cfg.boot_image)))
     return c
@@ -289,12 +336,15 @@ def boot_check_action(cfg: Config) -> Action:
         rel = detect_kernel_release(cfg)
         if not rel:
             raise InstallError("no kernel modules in out/modules/lib/modules (mkboot.sh makes them)")
+        if not modules_for(cfg, rel):
+            raise InstallError(f"the boot image runs {rel} but there are no modules for it in "
+                               "out/modules*/lib/modules (pass --modules-dir)")
         ctx.vars["kernel_release"] = rel
         ctx.vars["boot_sha"] = sha256_file(p)
         ctx.vars["boot_size"] = str(size)
         ctx.log.info(f"    {p.name}: {size} bytes, sha256 {ctx.vars['boot_sha']}, modules {rel}")
     return Py(f"check {cfg.boot_image}: 'ANDROID!' magic, header v2, <= 96 MiB; record its sha256; "
-              "kernel modules release from out/modules", check)
+              "kernel release from the image; matching modules must exist", check)
 
 
 # --- TWRP steps ------------------------------------------------------------------
@@ -570,7 +620,7 @@ def initramfs_steps(cfg: Config, distro) -> list[Step]:
              f"mkdir -p {D} {rx}")
     def module_entries(ctx):
         r = ctx.vars.get("kernel_release") or "<kernel_release>"
-        return [TarEntry(r, src=cfg.modules_root / r)]
+        return [TarEntry(r, src=cfg.modules_root(r) / r)]
     modules = DirTar("modules", module_entries)
     overlay = DirTar("overlay", lambda ctx: distro.overlay(cfg))
     steps = [

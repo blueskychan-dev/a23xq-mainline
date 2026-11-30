@@ -50,8 +50,9 @@ the `alarm` password, shows the plan, then asks you to type `ERASE`.
 
 1. **PC**: download `ArchLinuxARM-aarch64-latest.tar.gz` and check its GPG
    signature (key `68B3537F…BDBE6A6`, the Arch Linux ARM build key), or check
-   your local tarball. Check the boot image (header v2, ≤ 96 MiB) and the
-   modules in `out/modules`.
+   your local tarball. Check the boot image (header v2, ≤ 96 MiB), read the
+   kernel release from it and find the matching modules in `out/modules*`
+   (or `--modules-dir`). A mismatch stops the install.
 2. **TWRP** (adb):
    - back up `boot vendor_boot dtbo vbmeta efs sec_efs persist modemst1 modemst2 fsg fsc`
      to `backup/a23-backup/` with `adb exec-out dd`, each checked against

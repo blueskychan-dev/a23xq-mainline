@@ -63,6 +63,21 @@ class PlainUI:
         return chosen
 
 
+def reflow(text: str) -> str:
+    """Join hard-wrapped lines so dialog/whiptail can wrap them to the box.
+    Blank lines and lines starting a list item ("- ") start a new line."""
+    out: list[str] = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith("- ") or not out or not out[-1]:
+            out.append(s)
+        elif out[-1].endswith("-") and not out[-1].endswith(" -"):
+            out[-1] += s            # a word split across lines ("msm-firmware-\nloader")
+        else:
+            out[-1] += " " + s
+    return "\n".join(out)
+
+
 class DialogUI(PlainUI):
     def __init__(self, prog):
         self.prog = prog
@@ -79,7 +94,7 @@ class DialogUI(PlainUI):
 
     def msg(self, title, text):
         h, w = self._size()
-        self._run([title, "--msgbox", text, h, w])
+        self._run([title, "--msgbox", reflow(text), h, w])
 
     def yesno(self, title, text, default=True) -> bool:
         h, w = self._size()

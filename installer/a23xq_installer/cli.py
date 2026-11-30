@@ -10,7 +10,7 @@ from pathlib import Path
 from . import distros, ui as uimod
 from .distros import SHELL_NAMES
 from .engine import Context, Executor, InstallError, State
-from .flows import Config, build_plan, detect_kernel_release, phone_mode, preflight
+from .flows import Config, boot_image_release, build_plan, detect_kernel_release, phone_mode, preflight
 from .log import Log
 from .safety import UnsafeWrite
 from .transport import Adb, PhoneError, Ssh, Telnet
@@ -45,6 +45,8 @@ def parse_args(argv):
     p.add_argument("--rootfs-url", help="override the Arch download URL (a .sig must exist next to it)")
     p.add_argument("--rootfs-sha256", help="expected sha256 of the rootfs tarball")
     p.add_argument("--boot-image", type=Path, help="prebuilt boot image (default: out/boot-mainline.img)")
+    p.add_argument("--modules-dir", type=Path,
+                   help="modules_install tree for the boot image (default: the out/modules* one that matches it)")
     p.add_argument("--build-boot", action="store_true", help="build the boot image with scripts/mkboot.sh")
     p.add_argument("--kernel-release", help="modules directory name in out/modules/lib/modules")
     p.add_argument("--ssh-key", type=Path, help="SSH public key for root and alarm (default: ~/.ssh/id_ed25519.pub)")
@@ -74,6 +76,7 @@ def make_config(a) -> Config:
     cfg = Config(repo=a.repo, distro=a.distro or "arch", shell=a.shell or "phosh",
                  rootfs_file=a.rootfs_file, rootfs_url=a.rootfs_url, rootfs_sha256=a.rootfs_sha256,
                  boot_image=a.boot_image, build_boot=a.build_boot, kernel_release=a.kernel_release,
+                 modules_dir=a.modules_dir,
                  firmware=not a.no_firmware, refresh_firmware=a.refresh_firmware, macs=not a.no_macs,
                  sensors=a.sensors, proxy=not a.no_proxy, skip_backups=a.skip_backups)
     set_key(cfg, a.ssh_key or default_pubkey())
@@ -129,7 +132,7 @@ def wizard(ui, cfg: Config, a) -> None:
                             [(s, SHELL_NAMES[s]) for s in d.shells],
                             default=cfg.shell if cfg.shell in d.shells else d.shells[0])
     boot = ui.menu("Boot image", "Mainline boot image for the boot partition:", [
-        ("prebuilt", f"Use {cfg.boot_image}"),
+        ("prebuilt", f"Use {Path(cfg.boot_image).name} (kernel {boot_image_release(cfg.boot_image) or '?'})"),
         ("build", "Build it now with scripts/mkboot.sh (needs the kernel tree)")],
         default="build" if cfg.build_boot else "prebuilt")
     cfg.build_boot = boot == "build"
