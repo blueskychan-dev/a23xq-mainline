@@ -54,7 +54,7 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | Battery life in suspend | 🟡 | Not yet measured overnight; incoming call wake from suspend still to test |
 | Echo cancellation in calls | 🟡 | Off: the ECNS topologies need Android's ACDB calibration and output silence without it |
 | Sensors | 🟡 | Accelerometer, gyroscope and magnetometer through the ADSP sensor core (hexagonrpcd + libssc + iio-sensor-proxy, see `packages/`); the daemon is stopped for each suspend, because a DSP call during the s2idle freeze crashes the ADSP. There is no proximity or light sensor chip (Android uses the touchscreen for proximity) |
-| Rear camera | 🟡 | SK Hynix HI5021 50 MP (new driver), 4080×3060 at 30 fps binned, with a libcamera tuning file. The DW9825A focus motor works (`focus_absolute` on the lens subdev), but libcamera's software ISP has no autofocus algorithm yet, and the preview lags. Some units ship an S5KJN1 instead |
+| Rear camera | 🟡 | SK Hynix HI5021 50 MP (new driver), 4080×3060 at 30 fps binned, with a libcamera tuning file. The DW9825A focus motor works (`focus_absolute` on the lens subdev), but libcamera's software ISP has no autofocus algorithm yet. The GPU debayer runs 4080×3060 at 30 fps (it fails only for output widths that aren't a multiple of 16, e.g. 2040). Some units ship an S5KJN1 instead |
 | Audio after an ADSP crash | 🟡 | The sound card does not come back until a reboot |
 | Dual SIM | 🟡 | One SIM at a time: switch with the "SIM" quick setting in Plasma Mobile or `a23xq-sim 1\|2` (ModemManager can't run both at once) |
 

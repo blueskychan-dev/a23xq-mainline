@@ -132,7 +132,7 @@ Then:
   `out/hexagonfs/` (made by `pull-firmware.sh`) to `/`, and enable
   `hexagonrpcd-adsp-sensorspd` and `iio-sensor-proxy`.
 - **Cameras:** install `libcamera`, `libcamera-ipa` and `plasma-camera`. The
-  `rootfs/` files set up the dma-buf heap and libcamera's CPU debayer.
+  `rootfs/` files set up the dma-buf heap and the HI5021 tuning file.
 - **Factory MACs (optional):** put the Wi-Fi and Bluetooth factory addresses in
   `/etc/a23xq/macs` as `BT=..` and `WIFI=..`. They come from the efs backup. Keep this
   file on the phone, never in git.
