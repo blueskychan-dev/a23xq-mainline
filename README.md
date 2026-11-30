@@ -10,9 +10,9 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 - This repo holds the device tree, the boot-image tooling (the dtb-swap shim), the
   initramfs, the userspace config (UCM, systemd units, helper scripts) and the docs.
 
-> **Status: experimental.** Installing it wipes `userdata` (Android data is lost) and
-> needs a few manual steps. A TUI installer is planned; until then, see
-> [docs/INSTALL.md](docs/INSTALL.md).
+> **Status: experimental.** Installing it wipes `userdata` (Android data is lost).
+> Use the TUI installer (`installer/a23xq-install`, new and not yet tested on a
+> phone: dry-run it first) or the manual steps in [docs/INSTALL.md](docs/INSTALL.md).
 
 ## What works
 
@@ -78,6 +78,7 @@ phone as a daily-driver test system, with Plasma Mobile or Phosh.
 | `scripts/mkboot.sh` | Builds the kernel, modules and `out/boot-mainline.img` |
 | `scripts/pull-firmware.sh` | Copies the firmware from the phone's own Android partitions (read-only) |
 | `scripts/arch-setup.sh` | Sets up an Arch Linux ARM rootfs for the phone |
+| `installer/` | TUI installer: backups, boot image, rootfs, firmware and setup (see its README) |
 | `rootfs/` | Files installed into the rootfs: systemd units, `a23xq-*` helpers, WirePlumber config |
 | `ucm/` | ALSA UCM2 config for the sound card |
 | `packages/` | Arch PKGBUILDs for the sensor stack |

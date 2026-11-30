@@ -1,4 +1,22 @@
-# Install guide (manual, until the TUI installer exists)
+# Install guide
+
+## Using the installer
+
+`installer/a23xq-install` automates this whole guide: backups in TWRP, the boot
+image, userdata, the rootfs, firmware from your phone and the Arch setup. Boot the
+phone into TWRP, connect it, and run:
+
+```sh
+installer/a23xq-install --dry-run   # first: print every command, change nothing
+installer/a23xq-install             # the wizard
+```
+
+It writes only to `boot` and `userdata`, and can be re-run after a failure (finished
+steps are skipped). It is new and not yet tested on a phone, so read the dry run
+first. See [installer/README.md](../installer/README.md) for options, safety
+details and supported distros (Arch Linux ARM, or any rootfs tarball).
+
+## Manual install
 
 This is the manual path used to set up the test phone. It is for people who are
 comfortable with a shell, TWRP and recovering a Samsung phone with Odin.
